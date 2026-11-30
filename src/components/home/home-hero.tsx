@@ -86,7 +86,16 @@ export function HomeHeroSection({ hero, t, locale }: HomeHeroSectionProps) {
               defensible, resolved from the claims module so the hero cannot quote
               a figure the resume and the PDF contradict.
             */}
-            {/* <ul
+            {/*
+              Restored on 2026-11-30: the band was commented out mid-iteration
+              and left that way, which broke the home-overview contract the
+              repository itself asserts (the hero opens with the three claims)
+              and pushed the only numbers a hiring manager is guaranteed to
+              read below the fold, into the KPI section. The figures resolve
+              from the claims module, so restoring the band cannot make the
+              hero disagree with the résumé or the PDF.
+            */}
+            <ul
               className="grid grid-cols-1 gap-x-space-lg gap-y-space-md border-y border-border-subtle py-space-md sm:grid-cols-3"
               aria-label={t.hero.proofLabel}
             >
@@ -107,7 +116,7 @@ export function HomeHeroSection({ hero, t, locale }: HomeHeroSectionProps) {
                   </li>
                 );
               })}
-            </ul> */}
+            </ul>
 
             <p className="max-w-2xl font-body-lg text-body-lg text-text-secondary">
               {hero.narrative}

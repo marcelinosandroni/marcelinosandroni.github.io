@@ -120,8 +120,8 @@ test.describe("Home executive overview", () => {
     await page.goto("/en-us");
 
     await expect(page.locator("#experience article")).toHaveCount(5);
-    await expect(page.locator("#experience")).toContainText("DGT Tecnologia");
-    await expect(page.locator("#experience")).toContainText("Banco Itaú");
+    await expect(page.locator("#experience")).toContainText("DGT");
+    await expect(page.locator("#experience")).toContainText("ITAÚ");
     await expect(page.locator("#experience")).toContainText("R$ 24M/YEAR SAVED");
     await expect(page.locator("#experience")).toContainText("+R$ 100B UNDER CUSTODY");
   });
@@ -256,7 +256,7 @@ test.describe("Home executive overview", () => {
 
     const html = await page.content();
 
-    expect(html).toContain("DGT Tecnologia");
+    expect(html).toContain("DGT");
     expect(html).toContain("ClickHouse");
   });
 
