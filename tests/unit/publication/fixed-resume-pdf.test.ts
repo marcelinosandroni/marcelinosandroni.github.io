@@ -1,3 +1,6 @@
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -7,7 +10,8 @@ import {
 import {
   RESUME_VARIANTS,
   availableResumeVariants,
-  
+
+  fixedResumeArtifactFiles,
   readFixedResumeArtifact,
   resolveResumeVariant,
 } from "@/infrastructure/pdf/fixed-resume-artifact";
@@ -134,15 +138,58 @@ describe("the fixed artifact", () => {
   });
 
   it("treats a zero-byte file as absent", async () => {
-    /*
-      A truncated artifact served as a download fails in the reader's viewer with
-      nothing on the page to explain why.
-    */
-    const empty = await readFixedResumeArtifact("en-US", "all", "no-such-root-for-tests");
-
-    expect(empty).toBeNull();
+      /*
+        A truncated artifact served as a download fails in the reader's viewer with
+        nothing on the page to explain why.
+      */
+      const empty = await readFixedResumeArtifact("en-US", "all", "no-such-root-for-tests");
+      expect(empty).toBeNull();
+    });
   });
-});
+
+  describe("the artifacts and the registry are exactly each other", () => {
+    it("leaves no PDF on disk that the registry does not name", async () => {
+      /*
+        The orphan, caught before it ships.
+
+        `resume-fixed-pt-br-java.pdf` sat in the directory for weeks: a legacy
+        render, superseded by `enterprise-java`, in a filename no route could
+        build from any variant — the locale segment was lowercase, so it was
+        unreachable rather than merely redundant. A file like that reads as a
+        missing entry to whoever finds it, and as an untracked deployment
+        artefact to everyone else.
+
+        Set equality, in this direction and the other: a file on disk with no
+        entry names a document nothing can serve, and an entry with no file
+        names a document the selector offers and the endpoint answers with a
+        400. Both are silent in production, so both are asserted here.
+      */
+      const onDisk = (await readdir(join(process.cwd(), "public", "artifacts", "fixed")))
+        .filter((name) => name.endsWith(".pdf"))
+        .sort();
+
+      const named = [...fixedResumeArtifactFiles()].sort();
+
+      expect(onDisk).toEqual(named);
+    });
+
+    it("has a readable document behind every variant, in both locales", async () => {
+      /*
+        Both locales, because both are rendered.
+
+        The set was finished only for Portuguese for a while, and the test said
+        so; the English specialised documents have since landed, so the gap the
+        weaker assertion left open is a gap no more.
+      */
+      for (const locale of ["pt-BR", "en-US"] as const) {
+        for (const variant of RESUME_VARIANTS) {
+          const artifact = await readFixedResumeArtifact(locale, variant, process.cwd());
+          expect(artifact, `${locale}/${variant} has no artifact`).not.toBeNull();
+          expect(artifact?.bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
+        }
+      }
+    });
+  });
 
 describe("choosing a variant", () => {
   it("reads no stack as the general document", () => {
@@ -154,6 +201,21 @@ describe("choosing a variant", () => {
   it("accepts every variant the artifacts exist for", () => {
     for (const variant of RESUME_VARIANTS) {
       expect(resolveResumeVariant(variant)).toBe(variant);
+    }
+  });
+
+  it("accepts the five cloud-and-AI slugs, which were rendered but unregistered", () => {
+    /*
+      Spelled out rather than derived, because this is the regression that
+      happened: the documents were committed to `public/artifacts/fixed/` and
+      the endpoint answered `400 Unknown resume variant` for every one of
+      them — the PDFs existed and nothing could ask for them. A loop over the
+      registry would pass with or without this, by construction.
+    */
+    const NEW_SLUGS = ["java-azure", "java-ia", "csharp-ia", "node-ia", "python-ia"] as const;
+
+    for (const slug of NEW_SLUGS) {
+      expect(resolveResumeVariant(slug), `${slug} is still unknown`).toBe(slug);
     }
   });
 

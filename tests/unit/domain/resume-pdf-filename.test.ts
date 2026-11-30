@@ -185,6 +185,16 @@ describe("the scheme, spelled out", () => {
     ["en-US", "enterprise-dotnet-react", "Marcelino Sandroni - Software Engineer - C# and React.pdf"],
     ["pt-BR", "modern-web", "Marcelino Sandroni - Engenheiro de Software - Node e React.pdf"],
     ["en-US", "modern-web", "Marcelino Sandroni - Software Engineer - Node and React.pdf"],
+    ["pt-BR", "java-azure", "Marcelino Sandroni - Engenheiro de Software - Java e Azure.pdf"],
+    ["en-US", "java-azure", "Marcelino Sandroni - Software Engineer - Java and Azure.pdf"],
+    ["pt-BR", "java-ia", "Marcelino Sandroni - Engenheiro de Software - Java e IA.pdf"],
+    ["en-US", "java-ia", "Marcelino Sandroni - Software Engineer - Java and AI.pdf"],
+    ["pt-BR", "csharp-ia", "Marcelino Sandroni - Engenheiro de Software - C# e IA.pdf"],
+    ["en-US", "csharp-ia", "Marcelino Sandroni - Software Engineer - C# and AI.pdf"],
+    ["pt-BR", "node-ia", "Marcelino Sandroni - Engenheiro de Software - Node e IA.pdf"],
+    ["en-US", "node-ia", "Marcelino Sandroni - Software Engineer - Node and AI.pdf"],
+    ["pt-BR", "python-ia", "Marcelino Sandroni - Engenheiro de Software - Python e IA.pdf"],
+    ["en-US", "python-ia", "Marcelino Sandroni - Software Engineer - Python and AI.pdf"],
   ];
 
   it("is `Name - Role` or `Name - Role - Backend and Frontend`", () => {
