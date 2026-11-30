@@ -336,4 +336,74 @@ export const articlesEnUS: BlogArticle[] = [
       },
     ],
   },
+  {
+    id: "3f8c1d72-4e6a-4b29-9c05-7a1e2f6d8b44",
+    locale: "en-US",
+    slug: "privacy-by-schema",
+    category: "data-platforms",
+    status: "published",
+    title: "Privacy by schema: the analytics table with no IP column",
+    excerpt:
+      "A click-map can be re-identification-free by construction, not by policy — when the schema literally cannot hold the columns that would identify anyone.",
+    readingTimeMinutes: 7,
+    publishedAt: "2026-11-28",
+    updatedAt: null,
+    featured: false,
+    tags: ["privacy", "analytics", "PostgreSQL", "RLS", "schema design"],
+    body: [
+      {
+        type: "paragraph",
+        text: "Every product analytics conversation starts the same way: someone proposes capturing clicks, and someone else asks whether that is legal. The usual answer is a policy document — what we may collect, how long we keep it, who can read it. A policy is a promise about behavior. This article is about the alternative: designing the table so the forbidden data cannot exist in it, and then writing the test that keeps it that way.",
+      },
+      { type: "heading", level: 2, text: "What the schema refuses to store" },
+      {
+        type: "paragraph",
+        text: "The click counter on this site starts from a list of things that will never be columns. Not forbidden by convention — absent. There is no coordinate column, no viewport, no IP, no user agent, no referrer, no session identifier and no cookie identifier. If a future migration adds one, the test suite fails, because the assertion reads the migration SQL itself rather than a description of it.",
+      },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "No coordinate, viewport, IP, user agent, referrer, session or cookie column exists — not as a policy, as a schema.",
+          "There is no per-event table at all: a click is folded into a counter at write time, so the granularity required to re-identify a person never lands on disk.",
+          "The element identifier is a constrained enum. The signal set cannot grow by accident, and an unrecognised element is refused rather than stored.",
+          "Row Level Security grants the anonymous role read-only. Writes happen server-side behind a service-role key, so a scraper cannot inflate the counters.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Fold at write time, not at read time" },
+      {
+        type: "paragraph",
+        text: "Aggregation is usually a read-time concern: store the events, summarise when someone opens a dashboard. That ordering is exactly what makes re-identification possible. Here the fold happens on the write path — the counter increments inside the same statement that receives the event, and the event itself is never persisted.",
+      },
+      {
+        type: "code",
+        language: "sql",
+        code: [
+          "insert into public.click_counts (element, count)",
+          "values ('download-pdf', 1)",
+          "on conflict (element)",
+          "do update set count = click_counts.count + 1;",
+        ].join("\n"),
+      },
+      {
+        type: "paragraph",
+        text: "The consequence is a feature you give up, stated honestly: there are no funnels, no session replays, no per-visitor journeys. A heat map still works, because the rectangles are measured with getBoundingClientRect in the browser itself and never transmitted. Only the counters travel.",
+      },
+      { type: "heading", level: 2, text: "The test is the guarantee" },
+      {
+        type: "paragraph",
+        text: "A design decision documented in a README decays the first time someone is under pressure to ship a feature. The durable form is an executable invariant: a test that reads the migration file, extracts the column list of the analytics tables, and fails if any identifier column appears. The privacy claim moves from prose to CI — the same bar this repository holds its numbers to.",
+      },
+      {
+        type: "callout",
+        tone: "primary",
+        title: "Rule of thumb",
+        text: "If the data you would need to answer a question could identify one person, you have answered the privacy question by collecting it. Decide what the aggregate answer requires, and store only that.",
+      },
+      {
+        type: "paragraph",
+        text: "None of this is novel database engineering. The point is the order of operations: decide what is impossible first, then build what is possible inside that boundary. Analytics that cannot hold personal data is a schema decision, and schema decisions are the cheapest place to be strict.",
+      },
+    ],
+  },
 ];

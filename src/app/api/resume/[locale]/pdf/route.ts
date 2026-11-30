@@ -29,6 +29,7 @@ import {
 } from "@/infrastructure/pdf/fixed-resume-artifact";
 import { resumePdfFilename } from "@/domain/publication/resume-pdf-filename";
 import { resolveResumeVariant } from "@/domain/publication/resume-variant";
+import { toLocale } from "@/domain/i18n";
 import { resolveResumePdfSource } from "@/domain/publication/resume-pdf-source";
 import {
   InvalidLocaleError,
@@ -91,11 +92,23 @@ export async function GET(
 
     const { locale } = await params;
 
-    if (locale !== "pt-BR" && locale !== "en-US") {
+    /*
+      The URL segment is not the canonical tag, by construction.
+
+      The request names the locale the way the site's own URLs do — `/en-us`,
+      lowercase — because that is the segment the router matched and the segment
+      a reader copies out of the address bar. Comparing it against the canonical
+      BCP-47 tag (`en-US`) refuses the site's own convention, so the segment is
+      resolved through the same lenient lookup every page route uses, and only a
+      locale that resolves to nothing is refused.
+    */
+    const canonicalLocale = toLocale(locale);
+
+    if (canonicalLocale === null) {
       throw new InvalidLocaleError(`Invalid locale: ${locale}`, { providedLocale: locale });
     }
 
-    const normalizedLocale = locale as "pt-BR" | "en-US";
+    const normalizedLocale = canonicalLocale;
     const requestedTemplate = request.nextUrl.searchParams.get("template");
     const templateId = resolveResumeTemplateId(requestedTemplate);
 

@@ -357,4 +357,74 @@ export const articlesPtBR: BlogArticle[] = [
       },
     ],
   },
+  {
+    id: "8d2b5f19-2c74-4e81-a365-1f9c3e7b0d52",
+    locale: "pt-BR",
+    slug: "privacy-by-schema",
+    category: "data-platforms",
+    status: "published",
+    title: "Privacidade pelo schema: a tabela de analytics sem coluna de IP",
+    excerpt:
+      "Um mapa de cliques pode ser livre de reidentificação por construção, não por política — quando o schema simplesmente não pode guardar as colunas que identificariam alguém.",
+    readingTimeMinutes: 7,
+    publishedAt: "2026-11-28",
+    updatedAt: null,
+    featured: false,
+    tags: ["privacidade", "analytics", "PostgreSQL", "RLS", "modelagem de schema"],
+    body: [
+      {
+        type: "paragraph",
+        text: "Toda conversa sobre analytics de produto começa do mesmo jeito: alguém propõe capturar cliques e alguém pergunta se isso é legal. A resposta costuma ser um documento de política — o que podemos coletar, por quanto tempo guardamos, quem pode ler. Política é uma promessa sobre comportamento. Este artigo é sobre a alternativa: modelar a tabela para que o dado proibido não possa existir nela, e escrever o teste que mantém isso verdade.",
+      },
+      { type: "heading", level: 2, text: "O que o schema se recusa a guardar" },
+      {
+        type: "paragraph",
+        text: "O contador de cliques deste site começa por uma lista de coisas que nunca serão colunas. Não proibidas por convenção — ausentes. Não existe coluna de coordenada, de viewport, de IP, de user agent, de referrer, de identificador de sessão nem de cookie. Se uma migração futura criar uma, a suíte de testes falha, porque a asserção lê o SQL da migração em si, não uma descrição dela.",
+      },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "Nenhuma coluna de coordenada, viewport, IP, user agent, referrer, sessão ou cookie existe — não como política, como schema.",
+          "Não existe tabela de evento individual: o clique é dobrado em um contador no momento da escrita, então a granularidade que permitiria reidentificar uma pessoa nunca chega ao disco.",
+          "O identificador do elemento é um enum com conjunto fechado. O conjunto de sinais não pode crescer por acidente, e um elemento desconhecido é recusado, não armazenado.",
+          "O Row Level Security dá à role anônima apenas leitura. A escrita acontece no servidor, atrás de uma chave de service-role, então um scraper não consegue inflar os contadores.",
+        ],
+      },
+      { type: "heading", level: 2, text: "Dobrar na escrita, não na leitura" },
+      {
+        type: "paragraph",
+        text: "Agregação costuma ser preocupação de leitura: guarda os eventos e resume quando alguém abre o dashboard. É justamente essa ordem que torna a reidentificação possível. Aqui a dobra acontece no caminho da escrita — o contador incrementa dentro do mesmo statement que recebe o evento, e o evento em si nunca é persistido.",
+      },
+      {
+        type: "code",
+        language: "sql",
+        code: [
+          "insert into public.click_counts (element, count)",
+          "values ('download-pdf', 1)",
+          "on conflict (element)",
+          "do update set count = click_counts.count + 1;",
+        ].join("\n"),
+      },
+      {
+        type: "paragraph",
+        text: "A consequência é uma funcionalidade que se abre mão, dita com honestidade: não existem funis, sessões gravadas nem jornadas por visitante. O mapa de calor continua funcionando, porque os retângulos são medidos com getBoundingClientRect no próprio navegador do visitante e nunca são transmitidos. Só os contadores viajam.",
+      },
+      { type: "heading", level: 2, text: "O teste é a garantia" },
+      {
+        type: "paragraph",
+        text: "Uma decisão de design documentada em README se degrada na primeira vez que alguém está sob pressão para entregar uma feature. A forma durável é um invariante executável: um teste que lê o arquivo de migração, extrai a lista de colunas das tabelas de analytics e falha se qualquer coluna identificadora aparecer. A afirmação de privacidade sai da prosa e vai para o CI — a mesma régua que este repositório aplica aos seus números.",
+      },
+      {
+        type: "callout",
+        tone: "primary",
+        title: "Regra de bolso",
+        text: "Se o dado de que você precisaria para responder a uma pergunta puder identificar uma pessoa, você já respondeu à pergunta sobre privacidade no momento em que coletou. Decida o que a resposta agregada exige e guarde apenas isso.",
+      },
+      {
+        type: "paragraph",
+        text: "Nada disso é engenharia de banco inédita. O ponto é a ordem das operações: decidir primeiro o que é impossível, e então construir o que é possível dentro dessa fronteira. Analytics que não podem guardar dado pessoal são uma decisão de schema, e decisão de schema é o lugar mais barato para ser rigoroso.",
+      },
+    ],
+  },
 ];
