@@ -154,13 +154,13 @@ This is the part a reviewer can check mechanically, so it is worth being precise
 | Practice | Where it is enforced |
 |---|---|
 | Strict TypeScript, no `any` | `tsconfig.json`, 0 lint errors |
-| Tests written against behaviour | 339 unit + 80 e2e |
+| Tests written against behaviour | 1304 unit + 316 e2e |
 | Bilingual content parity as a **build gate** | PT-BR is the source of truth; every figure, date and count is asserted |
 | No visible string outside a catalog | Enforced by test, including for PDF headings |
 | Accessibility | Semantic landmarks, real accessible names, keyboard-operable, `prefers-reduced-motion` |
 | Privacy by schema, not by promise | Asserted against the migration SQL |
 | No credential in the client bundle | Asserted by test; content reads stay behind RLS |
-| Version derived from commits, never typed | `semantic-release` on every merge to `main`; one source, `package.json` |
+| Version derived from commits, never typed | `semantic-release` on every push to `main`; one source, `package.json` |
 
 A few examples of tests that are worth more than their line count:
 
@@ -171,13 +171,16 @@ A few examples of tests that are worth more than their line count:
 
 ## How a version happens
 
-The footer shows `v0.1.5` and links to the release that produced it. Nobody edits
-that number. On every merge to `main`, `semantic-release` reads the commits since
-the last tag, maps the Conventional Commit type to a SemVer bump, writes the new
-number to `package.json`, commits it, tags `vX.Y.Z`, and opens the GitHub
-Release with a changelog. `feat` is a minor bump, `fix` and `perf` are patch, a
+The footer shows `v0.44.0` and links to the release that produced it. Nobody edits
+that number. On every push to `main`, the **Release** workflow runs
+`semantic-release`, which reads the commits since the last tag, maps the
+Conventional Commit type to a SemVer bump, writes the new number to
+`package.json`, commits it, tags `vX.Y.Z`, and opens the GitHub Release with a
+changelog. `feat` is a minor bump, `fix` and `perf` are patch, a
 `BREAKING CHANGE:` is major. `chore`, `ci`, `docs`, `refactor`, `test` and
-`build` are recorded in the history and do not move the number.
+`build` are recorded in the history and do not move the number. The same
+workflow also accepts a manual run, with `dry-run` on by default, which reports
+the next version without changing anything.
 
 There is no release pull request waiting for someone to merge it, because that
 step is where the previous setup stopped: the repository used release-please,
