@@ -112,6 +112,50 @@ function orNull(value: string | undefined): string | null {
   return trimmed !== undefined && trimmed.length > 0 ? trimmed : null;
 }
 
+/**
+ * The month a build ran, in the `YYYY.MM` form the résumé page renders.
+ *
+ * ## Why the content period is derived from the build
+ *
+ * Because a freshness date typed into a file is a promise nobody keeps. The
+ * period used to be a constant that survived two content updates, which is the
+ * worst possible state: a reader checking it is told the content is older than
+ * it is, and the page is wrong in the direction nobody verifies. Deriving it
+ * from the build stamp makes the number track the deployment, so the claim and
+ * the artefact cannot drift apart.
+ *
+ * ## Why the fallback is a parameter and not a constant here
+ *
+ * Because the number a credential-less or unreachable build should print is a
+ * product decision — the last month the content was actually verified — and
+ * product decisions belong to the caller. This module stays as free of the
+ * filesystem as `BuildInfo` does: stamp in, period out.
+ *
+ * ## Why a malformed stamp returns the fallback instead of throwing
+ *
+ * Because a stamp is a build's own name, not a validated date. A build that
+ * produced a shape this parser does not recognise must print the fallback,
+ * never a crash and never a month like `2026.13`.
+ */
+export function resolveContentPeriod(
+  stamp: string | null | undefined,
+  fallback: string,
+): string {
+  const match = /^(\d{4})(\d{2})\d{2}-\d{4}Z$/.exec(stamp ?? "");
+
+  if (match === null) {
+    return fallback;
+  }
+
+  const month = Number(match[2]);
+
+  if (month < 1 || month > 12) {
+    return fallback;
+  }
+
+  return `${match[1]}.${match[2]}`;
+}
+
 export function resolveBuildInfo(env: BuildEnvironment, release: string): BuildInfo {
   return {
     environment: resolveDeploymentEnvironment(env),

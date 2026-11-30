@@ -13,7 +13,7 @@ import { version as packageVersion } from "../../../package.json";
 export const SITE_VERSION: string = packageVersion;
 
 import type { BuildInfo } from "@/domain/site/build-info";
-import { resolveBuildInfo } from "@/domain/site/build-info";
+import { resolveBuildInfo, resolveContentPeriod } from "@/domain/site/build-info";
 
 /**
  * What is currently deployed, resolved once here and nowhere else.
@@ -101,8 +101,31 @@ export const SITE_OWNER = {
  */
 export const SITE_RELEASE_URL = `${SITE_OWNER.github}/${SITE_REPOSITORY}/releases/tag/v${SITE_VERSION}`;
 
+/**
+ * The month the résumé content is fresh as of, shown in the hero (YYYY.MM).
+ *
+ * ## Why this is derived and not typed
+ *
+ * It used to be the constant `2026.08`, and it survived two content updates —
+ * a freshness claim that contradicts the artefact is worse than no claim, and
+ * it is the first thing a reviewer checks. The number now comes from the
+ * build's own stamp (see `build-info.ts`), so it moves with every deployment
+ * instead of waiting for someone to remember a file.
+ *
+ * ## Why there is still a constant
+ *
+ * Because a build that produced no recognisable stamp — a credential-less
+ * environment, a hand-rolled start — must not print a fabricated date. The
+ * fallback is the last month the content was actually verified, and updating
+ * it is the one manual step the derivation leaves behind.
+ */
+const CONTENT_PERIOD_FALLBACK = "2026.11";
+
 /** Content freshness stamp shown in the hero (YYYY.MM). */
-export const CONTENT_PERIOD = "2026.08";
+export const CONTENT_PERIOD: string = resolveContentPeriod(
+  SITE_BUILD.stamp,
+  CONTENT_PERIOD_FALLBACK,
+);
 
 export const COPYRIGHT_YEAR = 2026;
 

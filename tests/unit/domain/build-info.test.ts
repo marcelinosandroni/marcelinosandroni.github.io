@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { resolveBuildInfo, resolveDeploymentEnvironment } from "@/domain/site/build-info";
+import { resolveBuildInfo, resolveContentPeriod, resolveDeploymentEnvironment } from "@/domain/site/build-info";
 
 /*
  * The precedence is the whole claim, and it is the part a real deployment never
@@ -114,5 +114,47 @@ describe("resolving the readout", () => {
     expect(rebuilt.release).toBe(first.release);
     expect(rebuilt.stamp).not.toBe(first.stamp);
     expect(rebuilt.deploymentId).not.toBe(first.deploymentId);
+  });
+});
+
+/*
+ * The content period is a claim about freshness, and the stamp is the one input
+ * that cannot be typed in and forgotten. It was a hard-coded `2026.08` while
+ * the last content update was two months later, which is the kind of lie a
+ * reviewer checks first. Deriving it from the build month makes the number move
+ * with the deployment; the fallback is what an unreachable build prints instead
+ * of a fabricated date.
+ */
+describe("deriving the content period from the build stamp", () => {
+  it("reads the year and month out of the stamp", () => {
+    expect(resolveContentPeriod("20261130-0942Z", "2026.08")).toBe("2026.11");
+    expect(resolveContentPeriod("20260814-2210Z", "2026.08")).toBe("2026.08");
+  });
+
+  it("falls back when there is no stamp to read", () => {
+    // Every flavour of "this build produced no stamp" prints the same honest
+    // answer rather than inventing a date.
+    expect(resolveContentPeriod(null, "2026.08")).toBe("2026.08");
+    expect(resolveContentPeriod(undefined, "2026.08")).toBe("2026.08");
+    expect(resolveContentPeriod("", "2026.08")).toBe("2026.08");
+    expect(resolveContentPeriod("   ", "2026.08")).toBe("2026.08");
+  });
+
+  it("falls back rather than printing a month that does not exist", () => {
+    // A stamp is a build's own name; a malformed one must not become a date
+    // like `2026.13` on the page.
+    expect(resolveContentPeriod("20261301-0000Z", "2026.08")).toBe("2026.08");
+    expect(resolveContentPeriod("20260001-0000Z", "2026.08")).toBe("2026.08");
+  });
+
+  it("falls back on any shape the stamp does not have", () => {
+    expect(resolveContentPeriod("not-a-stamp", "2026.08")).toBe("2026.08");
+    expect(resolveContentPeriod("20261130", "2026.08")).toBe("2026.08");
+    expect(resolveContentPeriod("20261130-0942", "2026.08")).toBe("2026.08");
+  });
+
+  it("always answers in the YYYY.MM form the page renders", () => {
+    expect(resolveContentPeriod("20261201-0001Z", "2026.08")).toMatch(/^\d{4}\.\d{2}$/);
+    expect(resolveContentPeriod(null, "2026.08")).toMatch(/^\d{4}\.\d{2}$/);
   });
 });
