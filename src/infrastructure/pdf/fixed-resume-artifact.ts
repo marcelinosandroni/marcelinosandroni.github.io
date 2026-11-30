@@ -59,6 +59,11 @@ const FILENAMES: Record<Locale, Record<ResumeVariant, string>> = {
     "enterprise-dotnet": "resume-fixed-pt-BR-enterprise-dotnet.pdf",
     "enterprise-dotnet-react": "resume-fixed-pt-BR-enterprise-dotnet-react.pdf",
     "modern-web": "resume-fixed-pt-BR-modern-web.pdf",
+    "java-azure": "resume-fixed-pt-BR-java-azure.pdf",
+    "java-ia": "resume-fixed-pt-BR-java-ia.pdf",
+    "csharp-ia": "resume-fixed-pt-BR-csharp-ia.pdf",
+    "node-ia": "resume-fixed-pt-BR-node-ia.pdf",
+    "python-ia": "resume-fixed-pt-BR-python-ia.pdf",
   },
   "en-US": {
     all: "resume-fixed-en-US.pdf",
@@ -67,8 +72,33 @@ const FILENAMES: Record<Locale, Record<ResumeVariant, string>> = {
     "enterprise-dotnet": "resume-fixed-en-US-enterprise-dotnet.pdf",
     "enterprise-dotnet-react": "resume-fixed-en-US-enterprise-dotnet-react.pdf",
     "modern-web": "resume-fixed-en-US-modern-web.pdf",
+    "java-azure": "resume-fixed-en-US-java-azure.pdf",
+    "java-ia": "resume-fixed-en-US-java-ia.pdf",
+    "csharp-ia": "resume-fixed-en-US-csharp-ia.pdf",
+    "node-ia": "resume-fixed-en-US-node-ia.pdf",
+    "python-ia": "resume-fixed-en-US-python-ia.pdf",
   },
 };
+
+/**
+ * Every filename the registry names, in both locales.
+ *
+ * For the test that pins the artifact directory to the registry in both
+ * directions — a file on disk with no entry names a document no route can
+ * serve, and an entry with no file names a document the selector offers and
+ * the endpoint 400s. Disk and table are meant to be exactly each other.
+ */
+export function fixedResumeArtifactFiles(): ReadonlyArray<string> {
+  const files: string[] = [];
+
+  for (const locale of ["pt-BR", "en-US"] as const) {
+    for (const variant of RESUME_VARIANTS) {
+      files.push(FILENAMES[locale][variant]);
+    }
+  }
+
+  return files;
+}
 
 /**
  * The variants that actually have a rendered document in a locale.

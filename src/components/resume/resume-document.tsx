@@ -1,6 +1,4 @@
-import { DownloadPDFButton } from "@/components/download-pdf-button";
 import { CaseStudyGallery } from "@/components/resume/case-study-gallery";
-import { StackProfileSelector } from "@/components/resume/stack-profile-selector";
 import { SiteHeader } from "@/components/site/site-header";
 import { Icon } from "@/components/ui/icon";
 import { CONTENT_PERIOD, SITE_VERSION } from "@/domain/site/site-info";
@@ -17,30 +15,18 @@ export interface ResumeDocumentProps {
   locale: Locale;
   resume: ResumeContent;
   /**
-   * The stack profiles offered below the download button.
+   * The interactive region — the download button, the way back to the
+   * overview, and the stack selector.
    *
-   * Absent when the database has none — a deployment before the profiles
-   * migration, or one whose owner has not created any. The selector then renders
-   * nothing and the document is the generic résumé, which is the default view
-   * and is always correct. An empty `<select>` would be worse: it would offer a
-   * choice between nothing and nothing.
+   * Passed in rather than rendered here because every one of those reads the
+   * URL's `?stack=`, which is a client-side question: it chooses which PDF the
+   * download button fetches and which selector entry is current, and this page
+   * renders the same general document whatever it says. A server component that
+   * read the parameter to decide any of that would render per request; the
+   * island in `ResumeView` keeps the document itself a single prerendered
+   * artefact.
    */
-  profiles?: ReadonlyArray<{ slug: string; label: string; description: string }>;
-  /** The profile in force, or `null` for the generic résumé. */
-  selectedProfile?: string | null;
-  /**
-   * The document already narrowed to the selected profile.
-   *
-   * Passed in rather than derived here, because narrowing is a graph walk and
-   * this component is a server component that renders whatever it is given. A
-   * reader of the résumé should not be able to make the page disagree with the
-   * PDF by opening a second copy of the walk in a second file.
-   */
-  focused?: ResumeContent;
-  /** How many roles the narrowing changed, so the page can say so. */
-  narrowedRoles?: number;
-  /** How many untagged bullets were dropped, so the page can say so. */
-  untaggedDropped?: number;
+  controls?: React.ReactNode;
 }
 
 /**
@@ -59,23 +45,22 @@ export interface ResumeDocumentProps {
 export async function ResumeDocument({
   locale,
   resume,
-  profiles = [],
-  selectedProfile = null,
-  focused,
-  narrowedRoles = 0,
-  untaggedDropped = 0,
+  controls,
 }: ResumeDocumentProps) {
   const t = await getDictionary(locale);
 
   /*
-    The narrowed document when there is one, the full document otherwise.
+    The general document, always.
 
-    Defaulting to `resume` rather than guarding the whole component: every
-    renderer below takes its document from this one variable, so there is a
-    single decision and no section that can be served the un-narrowed document
-    while another is served the narrowed one.
+    The stack in the URL chooses the download and highlights the selector, both
+    of which live in the client island below; it never chooses which document
+    this page renders. The narrowing that used to happen here read
+    `searchParams` server-side, and that read is what made the whole route
+    dynamic — a page view spent re-rendering a document its URL does not
+    change. Every renderer below therefore takes the one document this
+    component was given.
   */
-  const document_ = focused ?? resume;
+  const document_ = resume;
 
   /*
    * Anchors first, then the routes. The summary sits at the top of the page and
@@ -144,96 +129,17 @@ export async function ResumeDocument({
           <p className="font-label-mono text-label-mono text-text-muted">
             {formatMessage(t.hero.liveResume, { version: SITE_VERSION, period: CONTENT_PERIOD })}
           </p>
-          <div className="flex flex-wrap items-center gap-space-md pt-space-sm">
-            {/*
-              `NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD`, off unless set. The button is
-              not rendered at all rather than rendered disabled: a greyed-out
-              download is an invitation to ask why, and the answer ("it is off in
-              this environment") is not something a reader needs. The route is
-              gated separately, because a hidden button over a live endpoint is
-              not a disabled feature.
-            */}
-            {isFeatureEnabled("resumeDownload") ? (
-              <DownloadPDFButton
-                locale={locale}
-                /*
-                  The stack travels into the PDF request.
-
-                  Without it the download is always the generic résumé while the
-                  page shows the Angular + Java one — and a recruiter who reads the
-                  narrowed page and then downloads gets a different document. There
-                  is no second control: the choice was made by the selector above,
-                  as a URL, so it is shareable and this button only has to follow it.
-                */
-                stack={selectedProfile}
-                messages={{
-                  download: t.pdf.download,
-                  generating: t.pdf.generating,
-                  failed: t.pdf.failed,
-                  unknownError: t.pdf.unknownError,
-                }}
-              />
-            ) : null}
-            <a href={homePath(locale)} className="button button-quiet">
-              <Icon name="arrow-back" size={18} />
-              {t.hero.backToOverview}
-            </a>
-          </div>
-
           {/*
-            Below the download, as asked.
+            The interactive region — download button, way back, stack selector.
 
-            The download is the primary action, so the selector sits under it
-            rather than competing with it above: a reader who wants the whole
-            document should reach for the button without having to pass a choice.
+            Its own client island rather than server markup, because each of
+            those reads the URL's `?stack=`, and a query parameter read during
+            prerender is what made this route dynamic. The page renders the
+            same general document whatever the parameter says; the island
+            follows it. See `ResumeView`.
           */}
-          <div className="pt-space-sm">
-            <StackProfileSelector
-              locale={locale}
-              profiles={profiles}
-              selected={selectedProfile}
-              showAllLink={!profiles.some((profile) => profile.slug === "all")}
-              labels={{
-                all: t.resume.stackAll,
-                choose: t.resume.stackChoose,
-                focusedOn: t.resume.stackFocusedOn,
-                narrowed: t.resume.stackNarrowed,
-              }}
-            />
-          </div>
+          {controls}
         </header>
-
-        {/*
-          What the narrowing actually did, stated plainly.
-
-          Not decoration: a reader who sees fewer bullets needs to know whether
-          that is the profile working or a page that failed to load. And the
-          untagged count is the honest signal that tagging is still in progress —
-          without it, an unfinished tagging pass looks exactly like a deliberate
-          short résumé.
-        */}
-        {/*
-          Only when something was actually removed.
-
-          This notice exists to explain a shortened résumé, so on the fixed source -
-          where a stack picks the PDF the download button fetches and leaves the
-          page itself untouched - it was rendering "0 cargo(s) ... foram omitidos"
-          under a heading saying "Esta versão foi filtrada". Nothing was filtered,
-          and the sentence told the reader their document had been cut when it had
-          not, which is worse than saying nothing.
-
-          Zero of both is therefore silence: there is no narrowing to account for.
-        */}
-        {selectedProfile === null || (narrowedRoles === 0 && untaggedDropped === 0) ? null : (
-          <p
-            role="status"
-            className="mb-space-md border border-border-subtle bg-surface-raised p-space-sm text-body-sm text-text-secondary"
-          >
-            {t.resume.stackNarrowedSummary
-              .replace("{roles}", String(narrowedRoles))
-              .replace("{bullets}", String(untaggedDropped))}
-          </p>
-        )}
 
         <ResumeExperienceList experiences={document_.experiences} t={t} />
         <ResumeSkills resume={document_} t={t} locale={locale} />

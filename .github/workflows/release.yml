@@ -1,16 +1,31 @@
 name: Release
 
-# Runs on merge to main, not on a pull request. semantic-release reads the
-# commit range since the last tag, computes the next SemVer from the Conventional
-# Commit types, writes it back to package.json, tags, and opens the GitHub
-# Release — in one pass, with no pull request waiting for a human.
+# Runs when CI has finished on main, not on a pull request and not on the raw
+# push. semantic-release reads the commit range since the last tag, computes the
+# next SemVer from the Conventional Commit types, writes it back to
+# package.json, tags, and opens the GitHub Release — in one pass, with no pull
+# request waiting for a human.
+#
+# The `workflow_run` trigger is the gate: the previous `push` trigger meant the
+# release of a merge started while that merge's own typecheck, lint, unit tests
+# and e2e suite were still running — a red build could be halfway to a version
+# number before anyone saw it. Now a release only starts when the CI run for
+# the commit on main has reported success.
+#
+# The triggering commit is checked out by SHA rather than by branch. A
+# `workflow_run` event is delivered against the default branch's *current*
+# head, so a second push landing while the CI run was in flight would
+# otherwise be released on a build that never saw it — the gate would name one
+# commit and release the next one.
 #
 # This replaces release-please, which was configured in this repository and
 # produced nothing: six consecutive runs reported success while collecting zero
 # commits (`Set(0) {}`), so no release PR, tag, GitHub Release or CHANGELOG.md
 # was ever created and the version sat at 0.1.5 indefinitely.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -35,6 +50,14 @@ concurrency:
 
 jobs:
   release:
+    # After CI says yes, or when a human says run it.
+    #
+    # The `workflow_run` event fires on every completion — success, failure
+    # and cancellation alike — so the conclusion is checked here rather than
+    # assumed. A manual dispatch is its own path and is not gated on anything:
+    # the dry-run input defaults to true precisely so an accidental run
+    # reports a version and changes nothing.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -45,6 +68,15 @@ jobs:
           # Full history: semantic-release needs the commits since the last tag,
           # and a shallow clone makes it see none of them.
           fetch-depth: 0
+          # The commit CI verified, not the branch as it stands now.
+          #
+          # A `workflow_run` event is delivered against the default branch,
+          # whose head has moved on if anything was pushed while this run's
+          # trigger was still going. Left implicit, the release would cut a
+          # version from a commit whose tests have not finished. The expression
+          # is empty on a manual dispatch, where the dispatched ref is the
+          # intended one.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           # The release commit is pushed by the job itself. Without this, a
           # personal fork's token cannot push to the branch it is releasing.
           persist-credentials: true

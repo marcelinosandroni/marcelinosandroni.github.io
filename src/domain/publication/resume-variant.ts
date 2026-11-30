@@ -22,6 +22,11 @@ export const RESUME_VARIANTS = [
   "enterprise-dotnet",
   "enterprise-dotnet-react",
   "modern-web",
+  "java-azure",
+  "java-ia",
+  "csharp-ia",
+  "node-ia",
+  "python-ia",
 ] as const;
 
 export type ResumeVariant = (typeof RESUME_VARIANTS)[number];
@@ -64,6 +69,27 @@ export const RESUME_VARIANT_STACKS: Record<
   "enterprise-dotnet": { "pt-BR": "C# e Angular", "en-US": "C# and Angular" },
   "enterprise-dotnet-react": { "pt-BR": "C# e React", "en-US": "C# and React" },
   "modern-web": { "pt-BR": "Node e React", "en-US": "Node and React" },
+  /*
+    The cloud-and-AI set, and why it is named the way it is.
+
+    Each of these is the same engineer argued for one backend, with the
+    headline saying so directly — the documents' own subtitles read
+    `Java + IA`, `C# + IA`, `Node.js + IA`, `Python + IA` and
+    `Angular + Java + AI`. The label keeps the two parts a reader scans for and
+    drops the rest, exactly as `modern-web` drops Go from a document that
+    covers Node, Go and React.
+
+    `java-azure` is the one worth a second look: it is the Java document with
+    the Azure ecosystem first-class, and `Java e Azure` is what separates it
+    from `enterprise-java`'s `Java e Angular`. Same frontend, different
+    platform — and a label that repeated `Java e Angular` would be a selector
+    offering the same choice twice.
+  */
+  "java-azure": { "pt-BR": "Java e Azure", "en-US": "Java and Azure" },
+  "java-ia": { "pt-BR": "Java e IA", "en-US": "Java and AI" },
+  "csharp-ia": { "pt-BR": "C# e IA", "en-US": "C# and AI" },
+  "node-ia": { "pt-BR": "Node e IA", "en-US": "Node and AI" },
+  "python-ia": { "pt-BR": "Python e IA", "en-US": "Python and AI" },
 };
 
 /** The stack a variant is written for, or `null` for the general document. */

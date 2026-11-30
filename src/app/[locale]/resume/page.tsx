@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { ResumeDocument } from "@/components/resume/resume-document";
+import { ResumeView } from "@/components/resume/resume-view";
 import {
   LOCALE_SEGMENTS,
   getAlternateLanguageMap,
@@ -8,6 +9,7 @@ import {
   toLocale,
   toOpenGraphLocale,
 } from "@/domain/i18n";
+import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
 import { readResume, readResolvedProfiles } from "@/infrastructure/repositories";
 import { resolveResumePdfSource } from "@/domain/publication/resume-pdf-source";
 import {
@@ -15,7 +17,6 @@ import {
   type ResumeVariant,
 } from "@/infrastructure/pdf/fixed-resume-artifact";
 import { resumeVariantLabel } from "@/domain/publication/resume-variant";
-import { applyFocus, narrowDocument, type FocusExpansion } from "@/domain/resume/focus";
 import { getDictionary } from "@/i18n";
 import { AdminEditIndicator } from "@/components/admin/admin-edit-indicator";
 
@@ -38,7 +39,7 @@ const SUFFIX = "/resume";
 export const revalidate = 3_600;
 
 /**
- * Resume document route.
+ * Resume document route metadata.
  *
  * This route is the document of record: every role, deliverable and measured
  * outcome from the original resume content, in full. The home route summarises
@@ -79,20 +80,24 @@ export async function generateMetadata({
 }
 
 /**
- * The stack to narrow to, from `?stack=`.
+ * The page no longer reads `?stack=`, and that is the whole point.
  *
- * Read through `searchParams` rather than a typed segment, and that is not an
- * oversight: the stack is a *query parameter* so a narrowed résumé is one
- * addressable URL rather than a client-side variant of a page. A URL that can be
- * pasted into a follow-up email is the entire reason for the feature; a
- * `<select>` holding the choice in component state would lose it on reload.
+ * It used to take the stack out of `searchParams` here, which is a dynamic
+ * read: a server component answering a query parameter has a different answer
+ * for every URL, so Next rendered the route per request and served it
+ * `no-store` — the hourly revalidation above never applied, and a recruiter
+ * paid a full render for every view of a page whose content does not depend on
+ * the parameter.
+ *
+ * On the fixed source the parameter chooses which PDF the download button
+ * fetches, not which document this page renders — the specialised versions are
+ * separate files, and this page is always the general one. So the read moved to
+ * `ResumeView`, a client component inside a Suspense boundary, where a query
+ * parameter is free: the URL stays exactly as shareable as it was and the page
+ * around it is one prerendered artefact again.
  */
-export default async function Page({
-  params,
-  searchParams,
-}: PageProps<"/[locale]/resume"> & { searchParams: Promise<{ stack?: string }> }) {
+export default async function Page({ params }: PageProps<"/[locale]/resume">) {
   const { locale: segment } = await params;
-  const { stack } = await searchParams;
   const locale = toLocale(segment);
 
   if (!locale) {
@@ -111,19 +116,6 @@ export default async function Page({
   */
   const focusable = resolveResumePdfSource() === "fixed";
 
-  /*
-    One element type for both sources, so `find` returns a single shape rather
-    than a union. `focus` is present only on the database path, which is what
-    makes "can this stack narrow the page" a question about the value instead of
-    about the type it came from.
-  */
-  type PageProfile = {
-    readonly slug: string;
-    readonly label: string;
-    readonly description: string;
-    readonly focus?: FocusExpansion;
-  };
-
   const t = await getDictionary(locale);
 
   /*
@@ -140,15 +132,17 @@ export default async function Page({
     two ways on one page: the button says one thing and the file it produces is
     called something else.
   */
-  const profiles: ReadonlyArray<{ profile: PageProfile }> = focusable
+  const profiles: ReadonlyArray<{ slug: string; label: string; description: string }> = focusable
     ? (await availableResumeVariants(locale)).map((slug: ResumeVariant) => ({
-        profile: {
-          slug,
-          label: resumeVariantLabel(locale, slug, t.resume.stackComplete),
-          description: "",
-        },
+        slug,
+        label: resumeVariantLabel(locale, slug, t.resume.stackComplete),
+        description: "",
       }))
-    : (await readResolvedProfiles(locale)).map((entry) => ({ profile: entry.profile }));
+    : (await readResolvedProfiles(locale)).map((entry) => ({
+        slug: entry.profile.slug,
+        label: entry.profile.label,
+        description: entry.profile.description,
+      }));
 
   /*
     A selector with one entry is not a choice.
@@ -159,93 +153,49 @@ export default async function Page({
     until a second document exists, and then appears on its own.
 
     On the database path the selector stays a single-entry control as before: there
-    it drives narrowing as well as the download, so it keeps its own history.
+    it drives the download, so it keeps its own history.
   */
   const selectable = focusable && profiles.length < 2 ? [] : profiles;
-
-  /*
-    An unrecognised `stack` falls back to the generic résumé rather than 404ing.
-
-    Three reasons, and the third is the one that settles it. A shareable URL must
-    not break when a profile is renamed; the generic view is the default and is
-    always correct, so it is a safe answer rather than a wrong one; and a 404 on
-    a query parameter teaches a reader that this page has rules, which invites
-    them to guess at others.
-
-    The selector below the download button always offers "all", so the generic
-    view is one click away from anywhere.
-  */
-  const selected = profiles.find((entry) => entry.profile.slug === stack);
 
   /*
     `"resume"` rather than `"both"`: this is the document of record, so every row
     the owner has written appears here regardless of where it is also shown. A
     role marked résumé-only is invisible for exactly this reason — it is not on
     the summary and it does not belong to be removed from the document.
+
+    The general document, whatever the URL says. The stack chooses the download
+    and highlights the selector — both client-side, in `ResumeView` — and never
+    changes which document this page renders. That is what keeps the page one
+    cached artefact: the narrowing the database path used to do here read
+    `searchParams` server-side, which is what made the route dynamic.
   */
   const resume = await readResume(locale, "resume");
-
-  /*
-    Narrowing is the domain's, not the page's.
-
-    `applyFocus` reads positions out of `stackIndex` and returns them; turning
-    those positions back into a `ResumeContent` is the one piece of assembly that
-    lives here, because it is the only place that has both the document and the
-    result. Doing it in the domain would mean the domain could rebuild a document
-    it was only ever given positions into.
-  */
-  let narrowed: ReturnType<typeof applyFocus> | null = null;
-
-  /*
-    Narrowing exists only on the database path, where the stack index can actually
-    decide which roles and bullets belong. On the fixed path the specialised
-    documents are separate files, and narrowing this page would produce a third
-    thing that is neither.
-  */
-  if (!focusable && selected !== undefined && selected.profile.focus !== undefined) {
-    narrowed =
-      resume.stackIndex === undefined
-        ? null
-        : applyFocus(resume.stackIndex, resume, selected.profile.focus);
-  }
-
-  /*
-    The same `narrowDocument` the PDF route uses.
-
-    Two copies of this would agree today and drift the first time one gained a
-    field, and the drift would be a download that is not the page the reader was
-    looking at — with nothing in either to say so.
-  */
-  const focused = narrowed === null ? undefined : narrowDocument(resume, narrowed);
-
-  /*
-    On the fixed source the page shows the general document whatever stack is
-    selected.
-
-    The specialised versions are separate documents, not narrowed views of this
-    one, so narrowing this page by the stack index would produce a *third* thing:
-    neither the general résumé nor the specialised one. It would look like the
-    choice worked while the download returned something else entirely.
-
-    So the selector here chooses the download, and this page stays the general
-    document - which is also the honest reading, since it is the complete record.
-  */
-  const focusedForPage = narrowed === null ? undefined : narrowDocument(resume, narrowed);
 
   return (
     <>
       <ResumeDocument
         locale={locale}
         resume={resume}
-        profiles={selectable.map((entry) => ({
-          slug: entry.profile.slug,
-          label: entry.profile.label,
-          description: entry.profile.description,
-        }))}
-        selectedProfile={selected?.profile.slug ?? null}
-        focused={focusedForPage}
-        narrowedRoles={narrowed?.narrowedRoles ?? 0}
-        untaggedDropped={narrowed?.untaggedDropped ?? 0}
+        controls={
+          <ResumeView
+            locale={locale}
+            profiles={selectable}
+            downloadEnabled={isFeatureEnabled("resumeDownload")}
+            selectorLabels={{
+              all: t.resume.stackAll,
+              choose: t.resume.stackChoose,
+              focusedOn: t.resume.stackFocusedOn,
+              narrowed: t.resume.stackNarrowed,
+            }}
+            pdfMessages={{
+              download: t.pdf.download,
+              generating: t.pdf.generating,
+              failed: t.pdf.failed,
+              unknownError: t.pdf.unknownError,
+            }}
+            backToOverview={t.hero.backToOverview}
+          />
+        }
       />
       <AdminEditIndicator section="resume" label="Edit Resume" />
     </>

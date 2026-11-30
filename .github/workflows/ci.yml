@@ -4,8 +4,16 @@ name: CI
 # runs on tags, and `Release`, which runs on main. Vercel built the app, so a
 # broken test suite or a failed typecheck surfaced as a red preview deployment
 # rather than as a blocked pull request.
+#
+# `main` is in the trigger list as well, and for one reason: the release is
+# gated on this workflow completing successfully (see release.yml), so a merge
+# has to produce a run of it on main or there is nothing to wait for. The push
+# run is the same job description as the pull request one — nothing here is
+# weaker because the trigger differs.
 on:
   pull_request:
+    branches: [main]
+  push:
     branches: [main]
 
 # Read-only. CI reports; it never writes to the repository.
@@ -43,7 +51,30 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Lint commit messages
-        run: npm run lint:commit -- --from origin/${{ github.base_ref }} --to HEAD
+        # The pushed commits, not the whole history.
+        #
+        # On a pull request the range is the merge base against the base
+        # branch, which is what the branch is going to contribute. On a push
+        # to main there is no base branch: `github.base_ref` is empty and
+        # `origin/` is not a ref, so the range comes from the push payload
+        # instead — `before` is the tip main had before the push and `after`
+        # is the tip it has now, which is exactly the range the push
+        # introduced.
+        #
+        # A forced push or a recreated branch reports an all-zero `before`,
+        # and no range can be counted from a SHA that does not exist, so the
+        # single pushed commit is linted in that case.
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            npm run lint:commit -- --from origin/${{ github.base_ref }} --to HEAD
+          else
+            BEFORE="${{ github.event.before }}"
+            case "$BEFORE" in
+              0000*) FROM="HEAD^" ;;
+              *) FROM="$BEFORE" ;;
+            esac
+            npm run lint:commit -- --from "$FROM" --to HEAD
+          fi
 
       - name: Typecheck
         run: npm run typecheck
