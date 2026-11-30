@@ -68,6 +68,45 @@ test.describe("Owner admin area", () => {
 });
 
 /**
+ * The inline edit affordance on the résumé pages.
+ *
+ * The component asks `/api/admin/status`, and that endpoint answers `200` with
+ * a body in every case — the status code is deliberately not the signal,
+ * because a 401 would tell a scanner the endpoint exists and that the visitor
+ * is not the owner. So the client has to read `{ admin }` from the body.
+ *
+ * Reading `response.ok` instead made every anonymous visitor look like the
+ * owner: the endpoint says yes with 200, the component heard "yes", and the
+ * whole internet got an edit badge on the corner of the page.
+ */
+test.describe("Inline edit indicator", () => {
+  test("stays hidden for an anonymous visitor on the résumé", async ({ page }) => {
+    await page.goto("/en-us/resume");
+
+    /*
+     * Wait for the component's own status request before asserting absence.
+     *
+     * The badge renders only after that fetch resolves, so an assertion made
+     * immediately after `goto` passes against the not-yet-hydrated document —
+     * which is a pass that proves nothing. Waiting for the response means the
+     * check has run; `toHaveCount(0)` then retries against the page the
+     * component actually produced.
+     */
+    await page.waitForResponse((response) => response.url().includes("/api/admin/status"));
+
+    await expect(page.getByRole("link", { name: /edit this page/i })).toHaveCount(0);
+  });
+
+  test("is driven by the response body, not the status code", async ({ request }) => {
+    const response = await request.get("/api/admin/status");
+
+    // A 200 here is the contract, not the answer. The answer is the body.
+    expect(response.status()).toBe(200);
+    expect(await response.json()).toEqual({ admin: false });
+  });
+});
+
+/**
  * The sign-in endpoint is the boundary, so it is tested as one.
  *
  * These run against a deployment with no Supabase credentials, which is the

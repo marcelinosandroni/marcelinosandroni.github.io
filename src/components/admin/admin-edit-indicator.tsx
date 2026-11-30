@@ -34,7 +34,12 @@ export function AdminEditIndicator({
     const checkAdmin = async () => {
       try {
         const response = await fetch("/api/admin/status", { credentials: "include" });
-        setIsAdmin(response.ok);
+        // The answer is in the body, not in the status: the endpoint always
+        // answers 200, so that a 401 cannot tell a scanner the difference
+        // between "not you" and "not a real endpoint". Reading `response.ok`
+        // here showed the badge to every visitor on the internet.
+        const { admin } = (await response.json()) as { admin?: boolean };
+        setIsAdmin(admin === true);
       } catch {
         setIsAdmin(false);
       }
