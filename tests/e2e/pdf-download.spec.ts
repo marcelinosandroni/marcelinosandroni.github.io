@@ -63,6 +63,24 @@ test.describe("Localized routing and PDF download", () => {
     expect(download.suggestedFilename()).toBe("Marcelino Sandroni - Engenheiro de Software.pdf");
   });
 
+  test("serves the PDF for the URL segment the site itself uses", async ({ request }) => {
+    /*
+      The route takes the locale from the same segment the pages use — `/en-us`,
+      lowercase — because that is what the address bar shows and what a reader
+      copies into a follow-up email. The canonical tag (`en-US`) also works, but
+      a reader is never asked to know the difference.
+    */
+    const segment = await request.get("/api/resume/en-us/pdf");
+    expect(segment.status(), "the site's own segment must resolve").toBe(200);
+    expect(segment.headers()["content-type"]).toContain("application/pdf");
+
+    const canonical = await request.get("/api/resume/en-US/pdf");
+    expect(canonical.status()).toBe(200);
+
+    const unsupported = await request.get("/api/resume/xx-XX/pdf");
+    expect(unsupported.status()).toBe(400);
+  });
+
   test("navigates between locales through the switcher link", async ({ page }) => {
     await page.goto("/en-us");
 
