@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import "@testing-library/jest-dom";
 
 import type { Locale } from "@/domain/i18n";
 
@@ -18,8 +17,8 @@ describe("ProjetosList", () => {
       const { getByText } = render(<ProjetosList locale={locale} />);
 
       for (const projeto of projetos) {
-        expect(getByText(projeto.nome)).toBeInTheDocument();
-        expect(getByText(projeto.descricao)).toBeInTheDocument();
+        expect(getByText(projeto.nome)).not.toBeNull();
+        expect(getByText(projeto.descricao)).not.toBeNull();
       }
     }
   });
@@ -33,15 +32,15 @@ describe("ProjetosList", () => {
     );
     if (!consigport) throw new Error("consigport não encontrado");
 
-    expect(getByText(consigport.nome)).toBeInTheDocument();
-    expect(getByText(consigport.stack[0])).toBeInTheDocument();
+    expect(getByText(consigport.nome)).not.toBeNull();
+    expect(getByText(consigport.stack[0])).not.toBeNull();
 
     // Portfolio não tem domínio próprio, apenas repositório
     const portfolio = PROJETOS.find(
       (p: typeof PROJETOS[number]) => p.id === "portfolio",
     );
     if (!portfolio) throw new Error("portfolio não encontrado");
-    expect(getByText(portfolio.nome)).toBeInTheDocument();
+    expect(getByText(portfolio.nome)).not.toBeNull();
   });
 
   it("não renderiza projetos de outro idioma", () => {
@@ -51,7 +50,7 @@ describe("ProjetosList", () => {
       (p: typeof PROJETOS[number]) => p.locale === "en-US",
     );
     for (const projeto of enProjects) {
-      expect(queryByText(projeto.nome)).not.toBeInTheDocument();
+      expect(queryByText(projeto.nome)).toBeNull();
     }
   });
 
@@ -64,7 +63,7 @@ describe("ProjetosList", () => {
     if (!consigport) throw new Error("consigport não encontrado");
 
     for (const tecnologia of consigport.stack) {
-      expect(getByText(tecnologia)).toBeInTheDocument();
+      expect(getByText(tecnologia)).not.toBeNull();
     }
   });
 });
