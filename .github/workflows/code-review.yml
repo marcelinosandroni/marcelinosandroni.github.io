@@ -25,6 +25,9 @@ jobs:
           node-version: '20'
           cache: 'pnpm'
 
+      - name: Instalar pnpm
+        run: npm install -g pnpm
+
       - name: Instalar dependências
         id: deps
         continue-on-error: true
