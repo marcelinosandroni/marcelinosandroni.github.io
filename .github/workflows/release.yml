@@ -86,6 +86,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install pnpm
+        run: npm install -g pnpm
+
       # The dependency tree has to exist before semantic-release starts.
       #
       # semantic-release installs its own `@semantic-release/*` plugins on
