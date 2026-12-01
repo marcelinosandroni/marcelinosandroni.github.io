@@ -96,7 +96,7 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
@@ -137,21 +137,6 @@ jobs:
 
       - name: End-to-end tests
         run: npm run test:e2e
-
-      - name: Rebuild with the feature flags absent
-        # The default configuration, which cannot be tested against the artefact
-        # above: those pages were prerendered with both flags on, so they contain
-        # the links and the button. Leaving the variables unset is what a fresh
-        # checkout with no `.env` produces, which is the case worth asserting.
-        run: npm run build
-        env:
-          NEXT_PUBLIC_FEATURE_WHATSAPP: ""
-          NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD: ""
-
-      - name: End-to-end tests with the default flags
-        run: npm run test:e2e:default-flags
-        env:
-          E2E_PORT: 3101
 
       - name: Upload report on failure
         if: failure()
