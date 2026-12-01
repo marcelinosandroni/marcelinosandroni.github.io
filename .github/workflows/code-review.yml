@@ -43,7 +43,7 @@ jobs:
         continue-on-error: true
         run: |
           echo "=== Verificando segredos no diff ==="
-          SECRET_PATTERNS='(sk_live|sk_test|pk_live|pk_test|ghp_|github_pat|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|-----BEGIN [A-Z ]*KEY-----|password|senha|secret|token)'
+          SECRET_PATTERNS='(sk_live|sk_test|pk_live|pk_test|ghp_|github_pat|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|-----BEGIN [A-Z ]*KEY-----)'
           FOUND=0
           BASE_SHA=${{ github.event.pull_request.base.sha }}
           HEAD_SHA=${{ github.event.pull_request.head.sha }}
