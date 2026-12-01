@@ -69,7 +69,7 @@ export default async function Page({ params }: PageProps<"/[locale]/blog">) {
   const sections = [
     { key: "overview", label: t.nav.home, href: homePath(locale) },
     { key: "resume", label: t.nav.resume, href: resumePath(locale) },
-    { key: "projects", label: t.nav.projetos, href: `/${locale}/projetos` },
+    { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
     { key: "writing", label: t.nav.blog, href: `/${LOCALE_SEGMENTS[locale]}${SUFFIX}` },
     { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
   ];
