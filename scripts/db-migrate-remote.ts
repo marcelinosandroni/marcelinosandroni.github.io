@@ -72,7 +72,7 @@ async function main(): Promise<void> {
         "select 1 from supabase_migrations.schema_migrations where version = $1",
         [version],
       );
-      if (already.rowCount > 0) {
+      if ((already.rowCount ?? 0) > 0) {
         process.stdout.write(`  ${file} ... skipped (already applied)\n`);
         skipped += 1;
         continue;
