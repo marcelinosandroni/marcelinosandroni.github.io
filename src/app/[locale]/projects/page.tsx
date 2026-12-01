@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { ProjetosList } from "@/components/projetos/ProjetosList";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/site-header";
 import {
   LOCALE_SEGMENTS,
   getAlternateLanguageMap,
@@ -8,6 +10,9 @@ import {
   toLocale,
   toOpenGraphLocale,
 } from "@/domain/i18n";
+import { homePath, resumePath } from "@/domain/site/routes";
+import { getResumeContent } from "@/infrastructure/content";
+import { getHomeContent } from "@/infrastructure/content/home";
 import { getDictionary } from "@/i18n";
 
 const SUFFIX = "/projects";
@@ -55,19 +60,55 @@ export default async function Page({
   }
 
   const t = await getDictionary(locale);
+  const home = getHomeContent(locale);
+  const resume = getResumeContent(locale);
+
+  const sections = [
+    { key: "overview", label: t.nav.home, href: homePath(locale) },
+    { key: "contact", label: t.nav.contact, href: `#${home.contact.id}` },
+    { key: "stack", label: t.nav.arsenal, href: `#${home.stack.id}` },
+    { key: "experience", label: t.nav.experience, href: `#${home.trackRecord.id}` },
+    { key: "resume", label: t.nav.resume, href: resumePath(locale) },
+    { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
+    { key: "writing", label: t.nav.blog, href: `/${locale}/blog` },
+    { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
+  ];
 
   return (
     <>
-      <header className="mb-space-xl">
-        <h1 className="text-heading-xl font-heading-bold text-text-primary">
-          {t.projetos.heroTitle}
-        </h1>
-        <p className="mt-space-sm text-body-lg text-text-secondary">
-          {t.projetos.heroSubtitle}
-        </p>
-      </header>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded focus:bg-surface-overlay focus:px-space-md focus:py-space-sm focus:font-label-mono focus:text-label-mono focus:text-primary-container"
+      >
+        {t.a11y.skipToContent}
+      </a>
 
-      <ProjetosList locale={locale} />
+      <SiteHeader locale={locale} t={t} sections={sections} />
+
+      <main
+        id="main"
+        aria-label={t.a11y.mainContent}
+        className="mx-auto w-full max-w-[1320px] px-margin py-space-2xl md:px-margin-tablet lg:px-margin-desktop lg:py-space-3xl"
+      >
+        <header className="mb-space-xl">
+          <h1 className="text-heading-xl font-heading-bold text-text-primary">
+            {t.projetos.heroTitle}
+          </h1>
+          <p className="mt-space-sm text-body-lg text-text-secondary">
+            {t.projetos.heroSubtitle}
+          </p>
+        </header>
+
+        <ProjetosList locale={locale} />
+      </main>
+
+      <SiteFooter
+        footer={home.footer}
+        locale={locale}
+        t={t}
+        email={resume.contact.email}
+        phone={resume.contact.phone}
+      />
     </>
   );
 }
