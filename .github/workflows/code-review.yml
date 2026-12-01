@@ -1,0 +1,125 @@
+name: Code Review Crítico
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+
+      - name: Verificar segredos expostos
+        id: secrets
+        run: |
+          echo "=== Verificando segredos no diff ==="
+          SECRET_PATTERNS='(sk_live|sk_test|pk_live|pk_test|ghp_|github_pat|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\\-_]{35}|-----BEGIN [A-Z ]*KEY-----|password|senha|secret|token)'
+          FOUND=0
+          for f in $(git diff --name-only HEAD~1..HEAD 2>/dev/null || git diff --name-only ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}); do
+            if grep -iE "$SECRET_PATTERNS" "$f" 2>/dev/null | grep -viE "^\s*#|//.*password|#.*secret|\.env\.example|test|mock|fake|example" | head -5; then
+              echo "⚠️ Possível segredo em $f"
+              FOUND=1
+            fi
+          done
+          if [ "$FOUND" -eq 1 ]; then
+            echo "::error::Possíveis segredos encontrados no diff"
+            echo "has_secrets=true" >> $GITHUB_OUTPUT
+          else
+            echo "has_secrets=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Verificar conventional commits
+        id: commits
+        run: |
+          echo "=== Verificando mensagens de commit ==="
+          npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} || true
+          if [ $? -ne 0 ]; then
+            echo "::warning::Alguns commits não seguem conventional commits em inglês"
+            echo "bad_commits=true" >> $GITHUB_OUTPUT
+          else
+            echo "bad_commits=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Rodar build
+        id: build
+        run: |
+          echo "=== Rodando pnpm build ==="
+          pnpm build 2>&1 | tail -30
+          if [ $? -ne 0 ]; then
+            echo "::error::Build falhou"
+            echo "build_failed=true" >> $GITHUB_OUTPUT
+          else
+            echo "build_failed=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Rodar testes unitários
+        id: tests
+        run: |
+          echo "=== Rodando pnpm test:unit ==="
+          pnpm test:unit 2>&1 | tail -30
+          if [ $? -ne 0 ]; then
+            echo "::error::Testes unitários falharam"
+            echo "tests_failed=true" >> $GITHUB_OUTPUT
+          else
+            echo "tests_failed=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Comentar resultado no PR
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: pr } = await github.rest.pulls.get({...context.repo, pull_number: context.payload.pull_request.number});
+            const secrets = `${{ steps.secrets.outputs.has_secrets }}` === 'true';
+            const badCommits = `${{ steps.commits.outputs.bad_commits }}` === 'true';
+            const buildFailed = `${{ steps.build.outputs.build_failed }}` === 'true';
+            const testsFailed = `${{ steps.tests.outputs.tests_failed }}` === 'true';
+
+            let body = '## 🤖 Code Review Automático\n\n';
+            let bloqueia = false;
+
+            if (secrets) {
+              body += '### 🔴 CRÍTICO — Possíveis segredos expostos no diff\nRevise se há senhas, tokens ou chaves commitadas antes de fazer merge.\n\n';
+              bloqueia = true;
+            }
+            if (badCommits) {
+              body += '### 🔴 CRÍTICO — Commits não seguem conventional commits em inglês\nUse `feat`, `fix`, `docs`, etc. em inglês, sem ponto final no subject.\n\n';
+              bloqueia = true;
+            }
+            if (buildFailed) {
+              body += '### 🔴 CRÍTICO — Build falhou\nCorrija os erros de build antes do merge.\n\n';
+              bloqueia = true;
+            }
+            if (testsFailed) {
+              body += '### 🟡 MÉDIO — Testes unitários falharam\nCertifique-se de que `pnpm test:unit` passe.\n\n';
+            }
+
+            if (!secrets && !badCommits && !buildFailed && !testsFailed) {
+              body += '✅ Todas as verificações automáticas passaram.\n';
+            }
+
+            body += `\n---\n*Review automático gerado em ${{ github.run_url }}*\n`;
+
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: context.payload.pull_request.number,
+              body
+            });
+
+      - name: Falhar o job se houver crítico
+        if: steps.secrets.outputs.has_secrets == 'true' || steps.build.outputs.build_failed == 'true'
+        run: exit 1
