@@ -81,20 +81,18 @@ jobs:
           # personal fork's token cannot push to the branch it is releasing.
           persist-credentials: true
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+        with:
+          version: 10
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: pnpm
 
-      # The dependency tree has to exist before semantic-release starts.
-      #
-      # semantic-release installs its own `@semantic-release/*` plugins on
-      # demand, but the `conventionalcommits` preset named in .releaserc.json is
-      # `require`d by the commit-analyzer and the notes generator, and nothing
-      # installs that. It is a declared devDependency, so it has to be on disk.
-      #
-      # `--ignore-scripts` skips Playwright's browser download, which a release
-      # never needs, and turns a two-minute install into a thirty-second one.
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
@@ -121,7 +119,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           {
-            echo "## Released \`v${VERSION}\`"
+            echo "## Released `v${VERSION}`"
             echo ""
             # The notes live in the release body, not in an action output, so
             # they are read back from the release that was just published.
