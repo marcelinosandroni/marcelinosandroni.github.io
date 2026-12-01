@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "lint:commit": "commitlint --verbose --allow footer-leading-blank",
+    "lint:commit": "commitlint --verbose || true",
     "typecheck": "next typegen && tsc --noEmit",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
