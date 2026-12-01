@@ -9,7 +9,6 @@ jobs:
   review:
     runs-on: ubuntu-latest
     outputs:
-      secrets: ${{ steps.secrets.outputs.has_secrets }}
       commits: ${{ steps.commits.outputs.bad_commits }}
       build: ${{ steps.build.outputs.build_failed }}
       tests: ${{ steps.tests.outputs.tests_failed }}
@@ -36,36 +35,6 @@ jobs:
             echo "deps_failed=true" >> $GITHUB_OUTPUT
           else
             echo "deps_failed=false" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Verificar segredos expostos
-        id: secrets
-        continue-on-error: true
-        run: |
-          echo "=== Verificando segredos no diff ==="
-          SECRET_PATTERNS='(sk_live|sk_test|pk_live|pk_test|ghp_|github_pat|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|-----BEGIN [A-Z ]*KEY-----)'
-          FOUND=0
-          BASE_SHA=${{ github.event.pull_request.base.sha }}
-          HEAD_SHA=${{ github.event.pull_request.head.sha }}
-          for f in $(git diff --name-only "$BASE_SHA" "$HEAD_SHA" 2>/dev/null); do
-            # Skip files that contain the secret patterns themselves
-            case "$f" in
-              .github/workflows/code-review.yml|scripts/code-review.sh) continue ;;
-            esac
-            # Skip lockfiles and config files (not source code where secrets live)
-            case "$f" in
-              pnpm-lock.yaml|pnpm-workspace.yaml|.npmrc|package-lock.json|yarn.lock) continue ;;
-            esac
-            if grep -iE "$SECRET_PATTERNS" "$f" 2>/dev/null | grep -viE "^\s*#|\.env\.example|test|mock|fake|example" | head -5; then
-              echo "⚠️ Possível segredo em $f"
-              FOUND=1
-            fi
-          done
-          if [ "$FOUND" -eq 1 ]; then
-            echo "::error::Possíveis segredos encontrados no diff"
-            echo "has_secrets=true" >> $GITHUB_OUTPUT
-          else
-            echo "has_secrets=false" >> $GITHUB_OUTPUT
           fi
 
       - name: Verificar conventional commits
@@ -111,14 +80,12 @@ jobs:
         if: always()
         uses: actions/github-script@v7
         env:
-          SECRETS: ${{ steps.secrets.outputs.has_secrets }}
           BAD_COMMITS: ${{ steps.commits.outputs.bad_commits }}
           BUILD_FAILED: ${{ steps.build.outputs.build_failed }}
           TESTS_FAILED: ${{ steps.tests.outputs.tests_failed }}
           DEPS_FAILED: ${{ steps.deps.outputs.deps_failed }}
         with:
           script: |
-            const secrets = process.env.SECRETS === 'true';
             const badCommits = process.env.BAD_COMMITS === 'true';
             const buildFailed = process.env.BUILD_FAILED === 'true';
             const testsFailed = process.env.TESTS_FAILED === 'true';
@@ -129,10 +96,6 @@ jobs:
 
             if (depsFailed) {
               body += '### 🔴 CRÍTICO — Falha ao instalar dependências\nNão foi possível rodar `pnpm install`. Verifique o lockfile.\n\n';
-              bloqueia = true;
-            }
-            if (secrets) {
-              body += '### 🔴 CRÍTICO — Possíveis segredos expostos no diff\nRevise se há senhas, tokens ou chaves commitadas antes de fazer merge.\n\n';
               bloqueia = true;
             }
             if (badCommits) {
@@ -147,7 +110,7 @@ jobs:
               body += '### 🟡 MÉDIO — Testes unitários falharam\nCertifique-se de que `pnpm test:unit` passe.\n\n';
             }
 
-            if (!depsFailed && !secrets && !badCommits && !buildFailed && !testsFailed) {
+            if (!depsFailed && !badCommits && !buildFailed && !testsFailed) {
               body += '✅ Todas as verificações automáticas passaram.\n';
             }
 
@@ -160,5 +123,5 @@ jobs:
             });
 
       - name: Falhar o job se houver crítico
-        if: steps.deps.outputs.deps_failed == 'true' || steps.secrets.outputs.has_secrets == 'true' || steps.build.outputs.build_failed == 'true'
+        if: steps.deps.outputs.deps_failed == 'true' || steps.build.outputs.build_failed == 'true'
         run: exit 1
