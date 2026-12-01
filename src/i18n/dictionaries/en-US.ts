@@ -117,6 +117,7 @@ export const enUS = {
     blog: "Writing",
     resume: "Resume",
     contact: "Contact",
+    projetos: "Projects",
   },
   hero: {
     liveResume: "Live Resume · v{version} · Updated {period}",
@@ -684,6 +685,17 @@ If you did not ask for it, ignore this message — nothing was changed.`,
       "ai-ml": "AI & ML",
       fintech: "Fintech",
     },
+  },
+  projetos: {
+    title: "Projects",
+    subtitle: "Selected work — systems I built, shipped and measured.",
+    heroTitle: "Projetos",
+    heroSubtitle: "Selecionados",
+    destaque: "Destaque",
+    outros: "Outros projetos",
+    accessGitHub: "Repositório GitHub do {nome}",
+    acessar: "Acessar {nome} no próprio domínio",
+    semDominio: "Sem domínio próprio",
   },
 };
 

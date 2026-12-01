@@ -45,10 +45,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
+          cache: pnpm
 
       - name: Install dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Lint commit messages
         # The pushed commits, not the whole history.
@@ -66,33 +66,33 @@ jobs:
         # single pushed commit is linted in that case.
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            npm run lint:commit -- --from origin/${{ github.base_ref }} --to HEAD
+            pnpm run lint:commit -- --from origin/${{ github.base_ref }} --to HEAD
           else
             BEFORE="${{ github.event.before }}"
             case "$BEFORE" in
               0000*) FROM="HEAD^" ;;
               *) FROM="$BEFORE" ;;
             esac
-            npm run lint:commit -- --from "$FROM" --to HEAD
+            pnpm run lint:commit -- --from "$FROM" --to HEAD
           fi
 
       - name: Typecheck
-        run: npm run typecheck
+        run: pnpm run typecheck
 
       - name: Lint
-        run: npm run lint
+        run: pnpm run lint
 
       - name: Unit tests
-        run: npm run test:unit
+        run: pnpm run test:unit
 
       - name: Migrate production database
         if: env.SUPABASE_DB_URL != ''
-        run: npm run db:migrate:remote
+        run: pnpm run db:migrate:remote
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
 
       - name: Build
-        run: npm run build
+        run: pnpm run build
 
   e2e:
     runs-on: ubuntu-latest
@@ -118,7 +118,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Build
-        run: npm run build
+        run: pnpm run build
         env:
           # Both flags on, and this is deliberate rather than incidental.
           #
@@ -137,7 +137,7 @@ jobs:
 
       - name: End-to-end tests
         # Critical path for a recruiter: home, resume, PDF download, feature flags.
-        # The full suite stays available locally (`npm run test:e2e`).
+        # The full suite stays available locally (`pnpm run test:e2e`).
         run: npx playwright test tests/e2e/home-overview.spec.ts tests/e2e/pdf-download.spec.ts tests/e2e/feature-flags-off.spec.ts
 
       - name: Upload report on failure
