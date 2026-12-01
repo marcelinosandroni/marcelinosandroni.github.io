@@ -67,9 +67,11 @@ export default async function Page({ params }: PageProps<"/[locale]/blog">) {
   const articles = await (await getListArticles()).execute({ locale });
 
   const sections = [
-    { key: "resume", label: t.nav.resume, href: resumePath(locale) },
-    { key: "blog", label: t.nav.blog, href: `/${LOCALE_SEGMENTS[locale]}${SUFFIX}` },
     { key: "overview", label: t.nav.home, href: homePath(locale) },
+    { key: "resume", label: t.nav.resume, href: resumePath(locale) },
+    { key: "projects", label: t.nav.projetos, href: `/${locale}/projetos` },
+    { key: "writing", label: t.nav.blog, href: `/${LOCALE_SEGMENTS[locale]}${SUFFIX}` },
+    { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
   ];
 
   return (
