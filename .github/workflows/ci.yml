@@ -85,6 +85,12 @@ jobs:
       - name: Unit tests
         run: npm run test:unit
 
+      - name: Migrate production database
+        if: env.SUPABASE_DB_URL != ''
+        run: npm run db:migrate:remote
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+
       - name: Build
         run: npm run build
 

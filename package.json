@@ -44,6 +44,7 @@
     "db:reset": "docker compose -f docker-compose.supabase.yml down -v",
     "db:keys": "tsx scripts/db-local-keys.ts",
     "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:migrate:remote": "tsx scripts/db-migrate-remote.ts",
     "db:bootstrap": "tsx scripts/db-seed-resume.ts",
     "db:sync": "tsx scripts/db-sync.ts",
     "db:sync:dry": "tsx scripts/db-sync.ts --dry",
