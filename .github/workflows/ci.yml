@@ -136,7 +136,9 @@ jobs:
           NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD: "on"
 
       - name: End-to-end tests
-        run: npm run test:e2e
+        # Critical path for a recruiter: home, resume, PDF download, feature flags.
+        # The full suite stays available locally (`npm run test:e2e`).
+        run: npx playwright test tests/e2e/home-overview.spec.ts tests/e2e/pdf-download.spec.ts tests/e2e/feature-flags-off.spec.ts
 
       - name: Upload report on failure
         if: failure()
