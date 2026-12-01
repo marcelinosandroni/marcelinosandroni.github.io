@@ -73,7 +73,7 @@ export async function ResumeDocument({
     { key: "stack", label: t.nav.arsenal, href: "#skills" },
     { key: "experience", label: t.nav.experience, href: "#experience" },
     { key: "resume", label: t.nav.resume, href: "#summary" },
-    { key: "projects", label: t.nav.projetos, href: `/${locale}/projetos` },
+    { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
     { key: "writing", label: t.nav.blog, href: blogPath(locale) },
     { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
   ];
