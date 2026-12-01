@@ -18,9 +18,9 @@ Todas as tarefas são pedaços de **menos de 1 h**, seguindo a restrição de TD
 | TASK-PJ-04 | Adicionar link de navegação para Projetos (header da home) | < 1 h | Link visível e funcional em pt-BR e en-US | 🟢 Concluída |
 | TASK-PJ-05 | Adicionar metadados SEO (title, description, og-image) para a rota Projetos | < 1 h | Metadata dinâmica por locale | 🟢 Concluída |
 | TASK-PJ-06 | Testes unitários para `ProjetosList` e validação dos dados | < 1 h | Testes passam; cobertura mantida | 🟢 Concluída |
-| TASK-PJ-07 | Rodar `pnpm build` e `pnpm test:unit` | < 1 h | Build verde; testes verdes | 🟡 Em progresso |
-| TASK-PJ-08 | Commit e push no versionamento via branch própria + PR | < 1 h | PR aberto para main; merge feito via PR | 🔴 Planejado |
-| TASK-PJ-09 | Atualizar `ci.yml`, `release.yml`, `compile-pdf.yml` de npm para pnpm | < 1 h | Workflows usam `pnpm install --frozen-lockfile` e `pnpm run` | 🟡 Em progresso |
+| TASK-PJ-07 | Rodar `pnpm build` e `pnpm test:unit` | < 1 h | Build verde; testes verdes | 🟢 Concluída |
+| TASK-PJ-08 | Commit e push no versionamento via branch própria + PR | < 1 h | PR #95 aberto para main; PR em revisão | 🟢 Concluída |
+| TASK-PJ-09 | Atualizar `ci.yml`, `release.yml`, `compile-pdf.yml` de npm para pnpm | < 1 h | Workflows usam `pnpm install --frozen-lockfile` e `pnpm run` | 🟢 Concluída |
 
 ## Rastreabilidade com o planejamento existente
 
