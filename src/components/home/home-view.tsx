@@ -86,8 +86,8 @@ export async function HomeView({
   };
 
   const sections = [
-    { key: "contact", label: t.nav.contact, href: `#${home.contact.id}` },
     { key: "overview", label: t.nav.home, href: homePath(locale) },
+    { key: "contact", label: t.nav.contact, href: `#${home.contact.id}` },
     { key: "stack", label: t.nav.arsenal, href: `#${home.stack.id}` },
     { key: "experience", label: t.nav.experience, href: `#${home.trackRecord.id}` },
     { key: "resume", label: t.nav.resume, href: resumePath(locale) },

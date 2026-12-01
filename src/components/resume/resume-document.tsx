@@ -68,8 +68,8 @@ export async function ResumeDocument({
    * would appear twice with two different targets.
    */
   const sections = [
-    { key: "contact", label: t.nav.contact, href: homePath(locale) },
     { key: "overview", label: t.nav.home, href: homePath(locale) },
+    { key: "contact", label: t.nav.contact, href: homePath(locale) },
     { key: "stack", label: t.nav.arsenal, href: "#skills" },
     { key: "experience", label: t.nav.experience, href: "#experience" },
     { key: "resume", label: t.nav.resume, href: "#summary" },
