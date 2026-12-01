@@ -68,11 +68,14 @@ export async function ResumeDocument({
    * would appear twice with two different targets.
    */
   const sections = [
-    { key: "experience", label: t.nav.experience, href: "#experience" },
-    { key: "skills", label: t.nav.skills, href: "#skills" },
-    { key: "education", label: t.nav.education, href: "#education" },
-    { key: "blog", label: t.nav.blog, href: blogPath(locale) },
+    { key: "contact", label: t.nav.contact, href: homePath(locale) },
     { key: "overview", label: t.nav.home, href: homePath(locale) },
+    { key: "stack", label: t.nav.arsenal, href: "#skills" },
+    { key: "experience", label: t.nav.experience, href: "#experience" },
+    { key: "resume", label: t.nav.resume, href: "#summary" },
+    { key: "projects", label: t.nav.projetos, href: `/${locale}/projetos` },
+    { key: "writing", label: t.nav.blog, href: blogPath(locale) },
+    { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
   ];
 
   return (
@@ -102,7 +105,7 @@ export async function ResumeDocument({
         locale={locale}
         t={t}
         sections={sections}
-        brandHref={`${resumePath(locale)}#summary`}
+        brandHref={homePath(locale)}
       />
 
       <main

@@ -19,7 +19,7 @@ import type {
   HomeStackSection,
 } from "@/domain/portfolio";
 import type { ResumeContent } from "@/domain/resume/types";
-import { blogPath, resumePath } from "@/domain/site/routes";
+import { blogPath, homePath, resumePath } from "@/domain/site/routes";
 import { SITE_OWNER } from "@/domain/site/site-info";
 import { getDictionary } from "@/i18n";
 import { getHomeContent } from "@/infrastructure/content/home";
@@ -73,14 +73,7 @@ export async function HomeView({
   const t = await getDictionary(locale);
   const typed = getHomeContent(locale);
 
-  /*
-    The database wins where it answered, and the typed catalog answers everywhere
-    else. Merged field by field rather than replaced wholesale, because the
-    section *prose* — the kicker, the title, the sentence that introduces the
-    cluster — is editorial and belongs to the page, while the rows are facts the
-    owner edits. Swapping the whole object would hand a content edit authority
-    over the sentence that frames it.
-  */
+  /* The database wins where it answered, and the typed catalog answers everywhere else. */
   const home = {
     ...typed,
     stack: stack === null || stack === undefined
@@ -93,23 +86,14 @@ export async function HomeView({
   };
 
   const sections = [
-    /*
-      Contact leads, and it is not a styling preference.
-      It used to be last, on the reasoning that the reader works down the page and
-      arrives at it having been convinced. That is how a portfolio is read by
-      somebody evaluating it. It is not how a hiring manager reads one: they arrive
-      from a link, they decide in seconds whether to keep reading, and the question
-      in their head is "can I contact this person". Making that the first tab means
-      it is answered before they have to look for it.
-    */
     { key: "contact", label: t.nav.contact, href: `#${home.contact.id}` },
-    { key: "kpis", label: t.nav.home, href: `#${home.kpis.id}` },
-    { key: "arsenal", label: t.nav.arsenal, href: `#${home.stack.id}` },
+    { key: "overview", label: t.nav.home, href: homePath(locale) },
+    { key: "stack", label: t.nav.arsenal, href: `#${home.stack.id}` },
     { key: "experience", label: t.nav.experience, href: `#${home.trackRecord.id}` },
-    { key: "blog", label: t.nav.blog, href: blogPath(locale) },
     { key: "resume", label: t.nav.resume, href: resumePath(locale) },
+    { key: "projects", label: t.nav.projetos, href: `/${locale}/projetos` },
+    { key: "writing", label: t.nav.blog, href: blogPath(locale) },
     { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
-    { key: "projetos", label: t.nav.projetos, href: `/${locale}/projetos` },
   ];
 
   return (
@@ -121,17 +105,7 @@ export async function HomeView({
         {t.a11y.skipToContent}
       </a>
 
-      {/*
-        The arrival, for a reader who has not been here before. It replaces the
-        old boot sequence rather than sitting in front of it: two full-screen
-        openings on one page is one too many, and the old one told the reader
-        nothing except that the site had a splash screen.
-
-        It contains no photograph. The rain resolves into the reader's name and the
-        curtain rises, which means the hero's portrait is never a duplicate of
-        something the reader has just watched appear — see `first-visit-intro.tsx`
-        for why that was worth removing rather than animating harder.
-      */}
+      {/* The arrival, for a reader who has not been here before. */}
       <FirstVisitIntro name={SITE_OWNER.introName} />
 
       <SiteHeader locale={locale} t={t} sections={sections} />
@@ -148,28 +122,13 @@ export async function HomeView({
         />
         <HowILeadSection section={home.leadership} />
 
-        {/*
-          After the leadership section and before the copilot: a reference is the
-          answer to "can I trust this person", and that question follows "what is
-          it like to work with them" rather than preceding it.
-        */}
+        {/* After the leadership section and before the copilot: a reference is the answer to "can I trust this person" */}
         <TestimonialSection
           testimonials={testimonials}
           enabled={testimonialsEnabled}
           labels={t.testimonials}
         />
         <ResumeCopilot locale={locale} labels={t.copilot} />
-        {/*
-          The visitor's side of the conversation, and it renders nothing at all
-          until the owner has actually opened a conversation with that visitor.
-          That is the product rule — a chat nobody has asked for is an
-          interruption — so mounting it here is what costs a heartbeat and no
-          visible surface.
-
-          No `locale` prop: the component reads it from the document, so a
-          conversation started in one locale and continued in the other does not
-          silently switch the language of the owner's own replies.
-        */}
         <VisitorChat labels={t.chat} />
         <BlogPreviewSection section={home.blog} locale={locale} t={t} />
         <ContactGatewaySection
