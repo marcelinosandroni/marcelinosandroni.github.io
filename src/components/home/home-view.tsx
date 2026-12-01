@@ -109,6 +109,7 @@ export async function HomeView({
     { key: "blog", label: t.nav.blog, href: blogPath(locale) },
     { key: "resume", label: t.nav.resume, href: resumePath(locale) },
     { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
+    { key: "projetos", label: t.nav.projetos, href: `/${locale}/projetos` },
   ];
 
   return (
