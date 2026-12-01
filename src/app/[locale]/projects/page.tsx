@@ -10,7 +10,7 @@ import {
 } from "@/domain/i18n";
 import { getDictionary } from "@/i18n";
 
-const SUFFIX = "/projetos";
+const SUFFIX = "/projects";
 
 export const revalidate = 3_600;
 

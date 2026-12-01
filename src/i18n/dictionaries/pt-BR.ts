@@ -101,7 +101,7 @@ export const ptBR: Dictionary = {
     blog: "blog",
     resume: "Currículo",
     contact: "Contato",
-    projetos: "Projetos",
+    projects: "Projetos",
   },
   hero: {
     liveResume: "Currículo vivo · v{version} · Atualizado em {period}",

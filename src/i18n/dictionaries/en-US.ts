@@ -117,7 +117,7 @@ export const enUS = {
     blog: "Writing",
     resume: "Resume",
     contact: "Contact",
-    projetos: "Projects",
+    projects: "Projects",
   },
   hero: {
     liveResume: "Live Resume · v{version} · Updated {period}",
