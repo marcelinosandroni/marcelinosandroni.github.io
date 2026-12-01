@@ -48,6 +48,10 @@ jobs:
           BASE_SHA=${{ github.event.pull_request.base.sha }}
           HEAD_SHA=${{ github.event.pull_request.head.sha }}
           for f in $(git diff --name-only "$BASE_SHA" "$HEAD_SHA" 2>/dev/null); do
+            # Skip files that contain the secret patterns themselves (workflow, local script)
+            case "$f" in
+              .github/workflows/code-review.yml|scripts/code-review.sh) continue ;;
+            esac
             if grep -iE "$SECRET_PATTERNS" "$f" 2>/dev/null | grep -viE "^\s*#|\.env\.example|test|mock|fake|example" | head -5; then
               echo "⚠️ Possível segredo em $f"
               FOUND=1
