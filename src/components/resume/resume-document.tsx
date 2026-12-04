@@ -75,7 +75,7 @@ export async function ResumeDocument({
     { key: "resume", label: t.nav.resume, href: "#summary" },
     { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
     { key: "writing", label: t.nav.blog, href: blogPath(locale) },
-    { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
+    { key: "cheatsheet", label: "Cheatsheet", href: `https://cheatsheet.marcelinosandroni.com/${locale}` },
   ];
 
   return (
@@ -355,7 +355,7 @@ function ResumeSkills({ resume, t, locale }: { resume: ResumeContent; t: Diction
               {group.skills.map((skill) => (
                 <a
                   key={skill.label}
-                  href={skill.cheatsheetSlug ? `/${locale}/cheatsheet#${skill.cheatsheetSlug}` : `/${locale}/cheatsheet`}
+                  href={skill.cheatsheetSlug ? `https://cheatsheet.marcelinosandroni.com/${locale}#${skill.cheatsheetSlug}` : `https://cheatsheet.marcelinosandroni.com/${locale}`}
                   title={skill.description ?? skill.label}
                   className="rounded border border-border-subtle bg-surface-overlay px-2 py-0.5 font-label-mono text-[10px] uppercase text-text-secondary transition-colors hover:border-primary-container hover:text-primary-container"
                 >

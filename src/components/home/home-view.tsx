@@ -93,7 +93,7 @@ export async function HomeView({
     { key: "resume", label: t.nav.resume, href: resumePath(locale) },
     { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
     { key: "writing", label: t.nav.blog, href: blogPath(locale) },
-    { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
+    { key: "cheatsheet", label: "Cheatsheet", href: `https://cheatsheet.marcelinosandroni.com/${locale}` },
   ];
 
   return (
