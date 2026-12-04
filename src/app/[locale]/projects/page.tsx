@@ -64,6 +64,11 @@ export default async function Page({
   const home = getHomeContent(locale);
   const resume = getResumeContent(locale);
 
+  // Detecta ambiente de desenvolvimento pelo hostname da requisição.
+  // Quando rodando no domínio dev.marcelinosandroni.com, usa dominiosDev.
+  const isDev = typeof process !== "undefined" &&
+    process.env.NEXT_PUBLIC_VERCEL_URL === "dev.marcelinosandroni.com";
+
   const sections = [
     { key: "overview", label: t.nav.home, href: homePath(locale) },
     { key: "contact", label: t.nav.contact, href: `#${home.contact.id}` },
@@ -100,7 +105,7 @@ export default async function Page({
           </p>
         </header>
 
-        <ProjetosList locale={locale} />
+        <ProjetosList locale={locale} isDev={isDev} />
       </main>
 
       <SiteFooter

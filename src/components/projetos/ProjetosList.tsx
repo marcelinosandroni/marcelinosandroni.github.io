@@ -14,6 +14,7 @@ import { ProjetoCard } from "@/components/projetos/ProjetoCard";
 
 interface ProjetosListProps {
   locale: Locale;
+  isDev: boolean;
 }
 
 /**
@@ -22,7 +23,7 @@ interface ProjetosListProps {
  * Sempre renderiza todos os projetos do idioma; o parâmetro `foco` opcional
  * destaca um só (usado quando o leitor chega de um link direto).
  */
-export function ProjetosList({ locale }: ProjetosListProps): React.ReactNode {
+export function ProjetosList({ locale, isDev }: ProjetosListProps): React.ReactNode {
   const projetos: readonly Projeto[] = PROJETOS.filter(
     (p: Projeto) => p.locale === locale,
   );
@@ -43,7 +44,7 @@ export function ProjetosList({ locale }: ProjetosListProps): React.ReactNode {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
               {destaques.map((projeto: Projeto) => (
-                <ProjetoCard key={projeto.id} projeto={projeto} />
+                <ProjetoCard key={projeto.id} projeto={projeto} isDev={isDev} />
               ))}
             </div>
           </div>
@@ -55,7 +56,7 @@ export function ProjetosList({ locale }: ProjetosListProps): React.ReactNode {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
               {outros.map((projeto: Projeto) => (
-                <ProjetoCard key={projeto.id} projeto={projeto} />
+                <ProjetoCard key={projeto.id} projeto={projeto} isDev={isDev} />
               ))}
             </div>
           </div>

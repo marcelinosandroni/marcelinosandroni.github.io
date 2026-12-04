@@ -6,13 +6,24 @@
  * Renderiza nome, descrição, stack (como pills), link para o domínio próprio
  * quando existe e link para o repositório. Nunca inventa dados: campos
  * ausentes simplesmente não renderizam.
+ * 
+ * O parâmetro `isDev` controla qual domínio é exibido: em desenvolvimento
+ * usa `dominioDev` quando disponível, senão cai de volta para `dominioProd`.
  */
 
 import Link from "next/link";
 
-import type { Projeto } from "@/domain/projetos";
+import { dominioProjeto, type Projeto } from "@/domain/projetos";
 
-export function ProjetoCard({ projeto }: { projeto: Projeto }): React.ReactNode {
+export function ProjetoCard({
+  projeto,
+  isDev,
+}: {
+  projeto: Projeto;
+  isDev: boolean;
+}): React.ReactNode {
+  const dominio = dominioProjeto(projeto, isDev);
+
   return (
     <article className="group relative rounded-xl border border-border-subtle bg-surface-base p-space-lg transition-all duration-200 hover:border-primary-container hover:shadow-sm">
       <div className="flex flex-col gap-space-sm">
@@ -20,7 +31,7 @@ export function ProjetoCard({ projeto }: { projeto: Projeto }): React.ReactNode 
           <h3 className="text-heading-lg font-heading-bold text-text-primary leading-tight">
             {projeto.nome}
           </h3>
-          {projeto.dominioProprio ? (
+          {dominio ? (
             <span className="inline-flex items-center rounded-full border border-border-subtle bg-surface-muted px-space-xs py-space-xxs text-caption text-text-muted">
               <span className="mr-space-xs">🌐</span>
               Domínio próprio
@@ -55,9 +66,9 @@ export function ProjetoCard({ projeto }: { projeto: Projeto }): React.ReactNode 
           <span className="mr-space-xs">↗</span>
           GitHub
         </Link>
-        {projeto.dominioProprio ? (
+        {dominio ? (
           <Link
-            href={projeto.dominioProprio}
+            href={dominio}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-space-xs rounded-full border border-primary-container bg-surface-base px-space-sm py-space-xxs text-caption text-text-primary hover:bg-surface-muted transition-colors"
