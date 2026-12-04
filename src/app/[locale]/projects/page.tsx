@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 
 import { ProjetosList } from "@/components/projetos/ProjetosList";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -64,9 +65,11 @@ export default async function Page({
   const home = getHomeContent(locale);
   const resume = getResumeContent(locale);
 
-  // Detecta ambiente de desenvolvimento pela variável de ambiente
-  // configurada na Vercel (apenas no preview/dev).
-  const isDev = process.env.NEXT_PUBLIC_IS_DEV === "true";
+  // Detecta ambiente de desenvolvimento pelo host da requisição.
+  // Quando acessado via dev.marcelinosandroni.com, usa dominiosDev.
+  const headersList = await headers();
+  const host = headersList.get("host") ?? "";
+  const isDev = host === "dev.marcelinosandroni.com";
 
   const sections = [
     { key: "overview", label: t.nav.home, href: homePath(locale) },
