@@ -5,7 +5,7 @@ import { CONTENT_PERIOD, SITE_VERSION } from "@/domain/site/site-info";
 import { blogPath, homePath, resumePath } from "@/domain/site/routes";
 import { toWhatsAppHref } from "@/domain/portfolio";
 import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
-import { toLocaleSegment, type Locale } from "@/domain/i18n";
+import { DEFAULT_LOCALE, toLocale, toLocaleSegment, type Locale } from "@/domain/i18n";
 import type { ResumeContent, ResumeExperience, ResumeEducation } from "@/domain/resume/types";
 
 import { getDictionary, type Dictionary } from "@/i18n";
@@ -355,7 +355,7 @@ function ResumeSkills({ resume, t, locale }: { resume: ResumeContent; t: Diction
               {group.skills.map((skill) => (
                 <a
                   key={skill.label}
-                  href={skill.cheatsheetSlug ? `https://cheatsheet.dev.marcelinosandroni.com/${toLocaleSegment(locale)}#${skill.cheatsheetSlug}` : `https://cheatsheet.dev.marcelinosandroni.com/${toLocaleSegment(locale)}`}
+                  href={skill.cheatsheetSlug ? `https://cheatsheet.dev.marcelinosandroni.com/${toLocaleSegment(toLocale(locale) ?? DEFAULT_LOCALE)}#${skill.cheatsheetSlug}` : `https://cheatsheet.dev.marcelinosandroni.com/${toLocaleSegment(toLocale(locale) ?? DEFAULT_LOCALE)}`}
                   title={skill.description ?? skill.label}
                   className="rounded border border-border-subtle bg-surface-overlay px-2 py-0.5 font-label-mono text-[10px] uppercase text-text-secondary transition-colors hover:border-primary-container hover:text-primary-container"
                 >

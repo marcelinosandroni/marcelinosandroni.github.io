@@ -5,15 +5,22 @@ import {
   PROJETOS_COM_DOMINIO,
   PROJETOS_DESTAQUE,
   buscarProjeto,
+  dominioProjeto,
   projetosPorLocale,
 } from "@/domain/projetos";
 
 describe("projetos.data", () => {
-  it("exporta quatro projetos bilíngues com dados verdadeiros", () => {
-    expect(PROJETOS).toHaveLength(8);
+  it("exporta dez projetos bilíngues com dados verdadeiros", () => {
+    expect(PROJETOS).toHaveLength(10);
     const idsUnicos = new Set(PROJETOS.map((p) => p.id));
-    expect(idsUnicos.size).toBe(4);
-    expect([...idsUnicos].sort()).toEqual(["bench-hub", "consigport", "portfolio", "sdd-ai-stack"]);
+    expect(idsUnicos.size).toBe(5);
+    expect([...idsUnicos].sort()).toEqual([
+      "bench-hub",
+      "consigport",
+      "portfolio",
+      "prato-feito",
+      "sdd-ai-stack",
+    ]);
   });
 
   it("todos os projetos têm id, nome, descrição, stack, repositório e locale", () => {
@@ -29,12 +36,12 @@ describe("projetos.data", () => {
 
   it("projetos com domínio próprio usam HTTPS", () => {
     for (const projeto of PROJETOS_COM_DOMINIO) {
-      expect(projeto.dominioProprio).toMatch(/^https:\/\//);
+      expect(projeto.dominioProd).toMatch(/^https:\/\//);
     }
   });
 
   it("PROJETOS_COM_DOMINIO contém apenas projetos com domínio", () => {
-    const comDominio = PROJETOS.filter((p) => p.dominioProprio);
+    const comDominio = PROJETOS.filter((p) => p.dominioProd);
     expect(PROJETOS_COM_DOMINIO.map((p) => p.id)).toEqual(
       comDominio.map((p) => p.id),
     );
@@ -54,7 +61,7 @@ describe("projetos.data", () => {
   it("buscarProjeto retorna o projeto correto por id", () => {
     const projeto = buscarProjeto("consigport");
     expect(projeto.nome).toBe("ConsigPort");
-    expect(projeto.dominioProprio).toBe("https://consigport.marcelinosandroni.com");
+    expect(projeto.dominioProd).toBe("https://consigport.marcelinosandroni.com");
   });
 
   it("projetosPorLocale filtra pelo idioma", () => {

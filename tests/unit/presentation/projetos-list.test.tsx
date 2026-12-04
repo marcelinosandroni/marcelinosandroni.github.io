@@ -14,7 +14,7 @@ describe("ProjetosList", () => {
       const projetos: typeof PROJETOS[number][] = PROJETOS.filter(
         (p: typeof PROJETOS[number]) => p.locale === locale,
       );
-      const { getByText } = render(<ProjetosList locale={locale} />);
+      const { getByText } = render(<ProjetosList locale={locale} isDev={false} />);
 
       for (const projeto of projetos) {
         expect(getByText(projeto.nome)).not.toBeNull();
@@ -24,7 +24,7 @@ describe("ProjetosList", () => {
   });
 
   it("renderiza os links de GitHub e domínio próprio", () => {
-    const { getByText } = render(<ProjetosList locale="pt-BR" />);
+    const { getByText } = render(<ProjetosList locale="pt-BR" isDev={false} />);
 
     // Consigport tem domínio próprio e repositório
     const consigport = PROJETOS.find(
@@ -44,7 +44,7 @@ describe("ProjetosList", () => {
   });
 
   it("não renderiza projetos de outro idioma", () => {
-    const { queryByText } = render(<ProjetosList locale="pt-BR" />);
+    const { queryByText } = render(<ProjetosList locale="pt-BR" isDev={false} />);
 
     const enProjects: typeof PROJETOS[number][] = PROJETOS.filter(
       (p: typeof PROJETOS[number]) => p.locale === "en-US",
@@ -55,7 +55,7 @@ describe("ProjetosList", () => {
   });
 
   it("renderiza a stack de cada projeto", () => {
-    const { getByText } = render(<ProjetosList locale="pt-BR" />);
+    const { getByText } = render(<ProjetosList locale="pt-BR" isDev={false} />);
 
     const consigport = PROJETOS.find(
       (p: typeof PROJETOS[number]) => p.id === "consigport",
