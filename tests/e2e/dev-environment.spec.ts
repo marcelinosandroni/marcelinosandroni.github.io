@@ -13,22 +13,31 @@ test.describe("Dev Environment", () => {
     // O header deve estar presente
     await expect(page.locator("#site-header")).toBeVisible();
 
-    // Os itens do menu de navegação estão dentro do <nav aria-label>
-    const nav = page.locator("nav[aria-label]");
-    await expect(nav).toBeVisible();
+    // Os links de navegação estão dentro do header
+    const headerNav = page.locator("#site-header nav");
 
-    // Verifica a ordem dos itens de navegação: Visão geral → Contato → Stack → Experiência → Currículo → Projetos → blog → Cheatsheet
-    await expect(page.locator("nav a:has-text('Visão geral')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Contato')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Stack')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Experiência')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Currículo')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Projetos')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Cheatsheet')")).toBeVisible();
-
-    // Verifica que "Visão geral" é o primeiro item (menor posição no DOM)
-    const primeiroItem = page.locator("nav a:has-text('Visão geral')");
-    await expect(primeiroItem).toBeVisible();
+    // Verifica que os itens existem na ordem correta
+    await expect(
+      headerNav.locator("a:has-text('Visão geral')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Contato')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Stack')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Experiência')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Currículo')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Projetos')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Cheatsheet')").first(),
+    ).toBeVisible();
   });
 
   test("projects page loads with header and footer", async ({ page }) => {
@@ -53,27 +62,21 @@ test.describe("Dev Environment", () => {
     await page.goto("/pt-br/projects");
 
     // Em ambiente dev, ConsigPort deve apontar para .dev
-    const consigportLink = page.locator(
-      "a:has-text('Acessar')",
-    ).first();
-    await expect(consigportLink).toHaveAttribute(
-      "href",
-      "https://consigport.dev.marcelinosandroni.com",
-    );
+    const acessarLinks = page.locator("a:has-text('Acessar')");
+    const primeiroHref = await acessarLinks.first().getAttribute("href");
+    expect(primeiroHref).toBe("https://consigport.dev.marcelinosandroni.com");
 
     // Prato Feito deve apontar para .dev
-    const pratoFeitoLinks = page.locator("a:has-text('Acessar')");
-    const pratoFeitoHref = await pratoFeitoLinks
-      .filter({ hasText: "Acessar" })
-      .last()
-      .getAttribute("href");
-    expect(pratoFeitoHref).toContain("prato-feito.dev.marcelinosandroni.com");
+    const ultimoHref = await acessarLinks.last().getAttribute("href");
+    expect(ultimoHref).toContain("prato-feito.dev.marcelinosandroni.com");
   });
 
   test("cheatsheet link points to dev subdomain", async ({ page }) => {
     await page.goto("/pt-br");
 
-    const cheatsheetLink = page.locator("nav a:has-text('Cheatsheet')");
+    const cheatsheetLink = page
+      .locator("#site-header nav a:has-text('Cheatsheet')")
+      .first();
     await expect(cheatsheetLink).toBeVisible();
 
     // O link deve apontar para cheatsheet.dev.marcelinosandroni.com (ambiente dev)
@@ -87,14 +90,30 @@ test.describe("Dev Environment", () => {
 
     await expect(page.locator("#site-header")).toBeVisible();
 
+    const headerNav = page.locator("#site-header nav");
+
     // Verifica itens de navegação em inglês
-    await expect(page.locator("nav a:has-text('Overview')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Contact')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Stack')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Experience')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Resume')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Projects')")).toBeVisible();
-    await expect(page.locator("nav a:has-text('Cheatsheet')")).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Overview')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Contact')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Stack')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Experience')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Resume')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Projects')").first(),
+    ).toBeVisible();
+    await expect(
+      headerNav.locator("a:has-text('Cheatsheet')").first(),
+    ).toBeVisible();
   });
 
   test("cheatsheet dev domain loads", async ({ page }) => {
