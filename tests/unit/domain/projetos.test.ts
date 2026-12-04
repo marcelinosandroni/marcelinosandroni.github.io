@@ -10,12 +10,13 @@ import {
 } from "@/domain/projetos";
 
 describe("projetos.data", () => {
-  it("exporta dez projetos bilíngues com dados verdadeiros", () => {
-    expect(PROJETOS).toHaveLength(10);
+  it("exporta doze projetos bilíngues com dados verdadeiros", () => {
+    expect(PROJETOS).toHaveLength(12);
     const idsUnicos = new Set(PROJETOS.map((p) => p.id));
-    expect(idsUnicos.size).toBe(5);
+    expect(idsUnicos.size).toBe(6);
     expect([...idsUnicos].sort()).toEqual([
       "bench-hub",
+      "cheatsheet",
       "consigport",
       "portfolio",
       "prato-feito",

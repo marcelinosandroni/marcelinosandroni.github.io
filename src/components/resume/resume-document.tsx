@@ -75,7 +75,6 @@ export async function ResumeDocument({
     { key: "resume", label: t.nav.resume, href: "#summary" },
     { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
     { key: "writing", label: t.nav.blog, href: blogPath(locale) },
-    { key: "cheatsheet", label: "Cheatsheet", href: `https://cheatsheet.dev.marcelinosandroni.com/${toLocaleSegment(locale)}` },
   ];
 
   return (

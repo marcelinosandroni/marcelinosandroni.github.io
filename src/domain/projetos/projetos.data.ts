@@ -164,6 +164,30 @@ export const PROJETOS: readonly Projeto[] = [
     repositorio: "https://github.com/marcelinosandroni/prato-cheio",
     destaque: false,
   },
+  {
+    id: "cheatsheet",
+    locale: "pt-BR",
+    nome: "Cheatsheet",
+    descricao:
+      "Guia rápido de termos, conceitos e arquiteturas de engenharia de software. Leitura direta, referência pronta para SREs, desenvolvedores backend e AI Engineers.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Vercel"],
+    dominioProd: "https://cheatsheet.marcelinosandroni.com",
+    dominioDev: "https://cheatsheet.dev.marcelinosandroni.com",
+    repositorio: "https://github.com/marcelinosandroni/cheatsheet",
+    destaque: false,
+  },
+  {
+    id: "cheatsheet",
+    locale: "en-US",
+    nome: "Cheatsheet",
+    descricao:
+      "Quick reference of software engineering terms, concepts and architectures. Direct reading, ready reference for SREs, backend developers and AI Engineers.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Vercel"],
+    dominioProd: "https://cheatsheet.marcelinosandroni.com",
+    dominioDev: "https://cheatsheet.dev.marcelinosandroni.com",
+    repositorio: "https://github.com/marcelinosandroni/cheatsheet",
+    destaque: false,
+  },
 ];
 
 /** Projetos com domínio próprio, na ordem de renderização. */
