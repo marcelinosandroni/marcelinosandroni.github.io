@@ -11,7 +11,7 @@ import { TestimonialSection } from "@/components/home/testimonials";
 import { FirstVisitIntro } from "@/components/site/first-visit-intro";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import type { Locale } from "@/domain/i18n";
+import { toLocaleSegment, type Locale } from "@/domain/i18n";
 import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
 import type { ResumeTestimonial } from "@/domain/resume/resume-repository";
 import type {
@@ -93,7 +93,7 @@ export async function HomeView({
     { key: "resume", label: t.nav.resume, href: resumePath(locale) },
     { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
     { key: "writing", label: t.nav.blog, href: blogPath(locale) },
-    { key: "cheatsheet", label: "Cheatsheet", href: `https://cheatsheet.dev.marcelinosandroni.com/${locale}` },
+    { key: "cheatsheet", label: "Cheatsheet", href: `https://cheatsheet.dev.marcelinosandroni.com/${toLocaleSegment(locale)}` },
   ];
 
   return (
