@@ -64,10 +64,9 @@ export default async function Page({
   const home = getHomeContent(locale);
   const resume = getResumeContent(locale);
 
-  // Detecta ambiente de desenvolvimento pelo hostname da requisição.
-  // Quando rodando no domínio dev.marcelinosandroni.com, usa dominiosDev.
-  const isDev = typeof process !== "undefined" &&
-    process.env.NEXT_PUBLIC_VERCEL_URL === "dev.marcelinosandroni.com";
+  // Detecta ambiente de desenvolvimento pela variável de ambiente
+  // configurada na Vercel (apenas no preview/dev).
+  const isDev = process.env.NEXT_PUBLIC_IS_DEV === "true";
 
   const sections = [
     { key: "overview", label: t.nav.home, href: homePath(locale) },
