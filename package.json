@@ -81,7 +81,7 @@
     "pg": "^8.23.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "typescript": "^5.0.0",
     "vitest": "^5.1.2"
   },
   "allowScripts": {
