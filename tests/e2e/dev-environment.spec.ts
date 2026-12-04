@@ -7,14 +7,55 @@ import { test, expect } from "@playwright/test";
  * qualquer promoção para main. Nunca testam contra main — apenas contra dev.
  */
 test.describe("Dev Environment", () => {
-  test("home page loads with correct navigation order", async ({ page }) => {
+  test("home page loads successfully (pt-BR)", async ({ page }) => {
+    const response = await page.goto("/pt-br");
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("#site-header")).toBeVisible();
+    await expect(page.locator("main")).toBeVisible();
+    await expect(page.locator("footer")).toBeVisible();
+  });
+
+  test("home page loads successfully (en-US)", async ({ page }) => {
+    const response = await page.goto("/en-us");
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("#site-header")).toBeVisible();
+    await expect(page.locator("main")).toBeVisible();
+    await expect(page.locator("footer")).toBeVisible();
+  });
+
+  test("projects page loads successfully (pt-BR)", async ({ page }) => {
+    const response = await page.goto("/pt-br/projects");
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("#site-header")).toBeVisible();
+    await expect(page.locator("main")).toBeVisible();
+    await expect(page.locator("footer")).toBeVisible();
+    await expect(page.locator("h1")).toContainText("Projetos");
+  });
+
+  test("projects page loads successfully (en-US)", async ({ page }) => {
+    const response = await page.goto("/en-us/projects");
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("h1")).toContainText("Projects");
+  });
+
+  test("projects show dev domain links", async ({ page }) => {
+    await page.goto("/pt-br/projects");
+
+    // Em ambiente dev, ConsigPort deve apontar para .dev
+    const acessarLinks = page.locator("a:has-text('Acessar')");
+    const primeiroHref = await acessarLinks.first().getAttribute("href");
+    expect(primeiroHref).toBe("https://consigport.dev.marcelinosandroni.com");
+
+    // Prato Feito deve apontar para .dev
+    const ultimoHref = await acessarLinks.last().getAttribute("href");
+    expect(ultimoHref).toContain("prato-feito.dev.marcelinosandroni.com");
+  });
+
+  test("navigation menu has correct order (pt-BR)", async ({ page }) => {
     await page.goto("/pt-br");
 
-    // O header deve estar presente
-    await expect(page.locator("#site-header")).toBeVisible();
-
-    // Os links de navegação estão dentro do header
     const headerNav = page.locator("#site-header nav");
+    await expect(headerNav).toBeVisible();
 
     // Verifica que os itens existem na ordem correta
     await expect(
@@ -40,59 +81,12 @@ test.describe("Dev Environment", () => {
     ).toBeVisible();
   });
 
-  test("projects page loads with header and footer", async ({ page }) => {
-    await page.goto("/pt-br/projects");
-
-    // Header deve estar presente
-    await expect(page.locator("#site-header")).toBeVisible();
-
-    // Conteúdo principal deve estar presente
-    await expect(page.locator("main")).toBeVisible();
-
-    // Footer deve estar presente
-    await expect(page.locator("footer")).toBeVisible();
-
-    // Título da página
-    await expect(page.locator("h1")).toContainText("Projetos");
-  });
-
-  test("projects show dev domains for ConsigPort and Prato Feito", async ({
-    page,
-  }) => {
-    await page.goto("/pt-br/projects");
-
-    // Em ambiente dev, ConsigPort deve apontar para .dev
-    const acessarLinks = page.locator("a:has-text('Acessar')");
-    const primeiroHref = await acessarLinks.first().getAttribute("href");
-    expect(primeiroHref).toBe("https://consigport.dev.marcelinosandroni.com");
-
-    // Prato Feito deve apontar para .dev
-    const ultimoHref = await acessarLinks.last().getAttribute("href");
-    expect(ultimoHref).toContain("prato-feito.dev.marcelinosandroni.com");
-  });
-
-  test("cheatsheet link points to dev subdomain", async ({ page }) => {
-    await page.goto("/pt-br");
-
-    const cheatsheetLink = page
-      .locator("#site-header nav a:has-text('Cheatsheet')")
-      .first();
-    await expect(cheatsheetLink).toBeVisible();
-
-    // O link deve apontar para cheatsheet.dev.marcelinosandroni.com (ambiente dev)
-    const href = await cheatsheetLink.getAttribute("href");
-    expect(href).toContain("cheatsheet.dev.marcelinosandroni.com");
-    expect(href).not.toContain("cheatsheet.marcelinosandroni.com");
-  });
-
-  test("en-us home page loads with English navigation", async ({ page }) => {
+  test("navigation menu has correct order (en-US)", async ({ page }) => {
     await page.goto("/en-us");
 
-    await expect(page.locator("#site-header")).toBeVisible();
-
     const headerNav = page.locator("#site-header nav");
+    await expect(headerNav).toBeVisible();
 
-    // Verifica itens de navegação em inglês
     await expect(
       headerNav.locator("a:has-text('Overview')").first(),
     ).toBeVisible();
@@ -116,9 +110,24 @@ test.describe("Dev Environment", () => {
     ).toBeVisible();
   });
 
+  test("cheatsheet link points to dev subdomain", async ({ page }) => {
+    await page.goto("/pt-br");
+
+    const cheatsheetLink = page
+      .locator("#site-header nav a:has-text('Cheatsheet')")
+      .first();
+    await expect(cheatsheetLink).toBeVisible();
+
+    const href = await cheatsheetLink.getAttribute("href");
+    expect(href).toContain("cheatsheet.dev.marcelinosandroni.com");
+    expect(href).not.toContain("cheatsheet.marcelinosandroni.com");
+  });
+
   test("cheatsheet dev domain loads", async ({ page }) => {
-    // Testa diretamente o domínio dev do cheatsheet
-    await page.goto("https://cheatsheet.dev.marcelinosandroni.com/pt-br");
+    const response = await page.goto(
+      "https://cheatsheet.dev.marcelinosandroni.com/pt-br",
+    );
+    expect(response?.status()).toBe(200);
     await expect(page.locator("h1")).toContainText("Cheatsheet SRE");
   });
 });
