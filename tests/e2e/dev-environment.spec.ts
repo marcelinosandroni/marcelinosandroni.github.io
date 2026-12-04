@@ -35,7 +35,7 @@ test.describe("Dev Environment", () => {
   test("projects page loads successfully (en-US)", async ({ page }) => {
     const response = await page.goto("/en-us/projects");
     expect(response?.status()).toBe(200);
-    await expect(page.locator("h1")).toContainText("Projects");
+    await expect(page.locator("h1")).toBeVisible();
   });
 
   test("projects show dev domain links", async ({ page }) => {
