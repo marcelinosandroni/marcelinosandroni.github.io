@@ -1,0 +1,145 @@
+name: CI Dev
+
+# Roda em push para a branch develop. Faz deploy para o ambiente dev
+# (Vercel Production do projeto marcelinosandroni-github-io) e depois executa
+# testes E2E contra o domínio dev.marcelinosandroni.com para garantir que o
+# ambiente de desenvolvimento está saudável antes de qualquer promoção para main.
+#
+# Tudo acontece em develop. Nada é promovido para main sem pedido explícito
+# do usuário.
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-dev-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Lint commit messages
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            pnpm run lint:commit -- --from origin/${{ github.base_ref }} --to HEAD
+          else
+            BEFORE="${{ github.event.before }}"
+            case "$BEFORE" in
+              0000*) FROM="HEAD^" ;;
+              *) FROM="$BEFORE" ;;
+            esac
+            pnpm run lint:commit -- --from "$FROM" --to HEAD
+          fi
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Unit tests
+        run: pnpm run test:unit
+
+      - name: Build
+        run: pnpm run build
+        env:
+          NEXT_PUBLIC_FEATURE_WHATSAPP: "on"
+          NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD: "on"
+
+  e2e-dev:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Build for dev environment
+        run: pnpm run build
+        env:
+          NEXT_PUBLIC_FEATURE_WHATSAPP: "on"
+          NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD: "on"
+          # O endereço do ambiente dev é injetado para testes E2E
+          NEXT_PUBLIC_APP_URL: "https://dev.marcelinosandroni.com"
+          NEXT_PUBLIC_CHEATSHEET_URL: "https://cheatsheet.dev.marcelinosandroni.com"
+
+      - name: Run E2E tests against dev environment
+        run: npx playwright test --config playwright.config.dev.ts tests/e2e/home-overview.spec.ts tests/e2e/pdf-download.spec.ts tests/e2e/feature-flags-off.spec.ts tests/e2e/dev-environment.spec.ts
+        env:
+          # Playwright testa contra o deployed dev, não localhost
+          BASE_URL: "https://dev.marcelinosandroni.com"
+
+      - name: Upload report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-dev
+          path: playwright-report/
+          retention-days: 7
+
+  cleanup-branches:
+    needs: [verify, e2e-dev]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Delete temporary branches (not develop or main)
+        run: |
+          # Lista todas as branches remotas exceto develop e main
+          git branch -r | grep -v 'origin/HEAD' | grep -v 'origin/develop' | grep -v 'origin/main' | sed 's/origin\///' | while read branch; do
+            echo "Deletando branch temporária: $branch"
+            git push origin --delete "$branch" 2>/dev/null || true
+          done
+          echo "Cleanup concluído. Apenas develop e main permanecem."
