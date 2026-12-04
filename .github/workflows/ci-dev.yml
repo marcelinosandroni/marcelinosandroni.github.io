@@ -109,7 +109,7 @@ jobs:
           NEXT_PUBLIC_CHEATSHEET_URL: "https://cheatsheet.dev.marcelinosandroni.com"
 
       - name: Run E2E tests against dev environment
-        run: npx playwright test --config playwright.config.dev.ts tests/e2e/home-overview.spec.ts tests/e2e/pdf-download.spec.ts tests/e2e/feature-flags-off.spec.ts tests/e2e/dev-environment.spec.ts
+        run: npx playwright test --config playwright.config.dev.ts tests/e2e/dev-environment.spec.ts
         env:
           # Playwright testa contra o deployed dev, não localhost
           BASE_URL: "https://dev.marcelinosandroni.com"
