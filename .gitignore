@@ -82,3 +82,4 @@ supabase/.temp/
 # a serverless function, so the conversion happens ahead of time and the result is
 # committed. Regenerate with `npm run pdf:fixed`.
 !public/artifacts/fixed/*.pdf
+.vercel
