@@ -1,0 +1,89 @@
+name: Release Dev
+
+# Gera versão automaticamente em develop (patch/minor) após o CI Dev passar.
+# NÃO cria GitHub Release. NÃO envia nada para main.
+# Em main (prod), o release.yml cuida do release completo com GitHub Release.
+#
+# Fluxo:
+#   1. PR mergeado em develop
+#   2. CI Dev roda (verify → e2e-dev → cleanup-branches)
+#   3. Release Dev gera versão com semantic-release
+#   4. Tag `dev-vX.Y.Z` criada, package.json atualizado, commit de release
+on:
+  workflow_run:
+    workflows: ["CI Dev"]
+    types: [completed]
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Report the next version without changing anything"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-dev
+  cancel-in-progress: false
+
+jobs:
+  release-dev:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Determine dev version
+        id: release
+        uses: cycjimmy/semantic-release-action@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          config_file: .releaserc.dev.json
+          dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run || false }}
+
+      - name: Summary
+        if: steps.release.outputs.new_release_version != ''
+        env:
+          VERSION: ${{ steps.release.outputs.new_release_version }}
+        run: |
+          {
+            echo "## Dev version \`v${VERSION}\`"
+            echo ""
+            echo "Versão gerada automaticamente na branch \`develop\`."
+            echo "Nenhum GitHub Release foi criado (isso só acontece em main)."
+            echo ""
+            echo "Tag criada: \`dev-v${VERSION}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report that nothing needed a release
+        if: steps.release.outputs.new_release_version == ''
+        run: |
+          {
+            echo "## No release"
+            echo ""
+            echo "Nenhum commit desde a última tag dev- tem \`feat\`, \`fix\`, \`perf\` ou \`refactor\`."
+          } >> "$GITHUB_STEP_SUMMARY"
