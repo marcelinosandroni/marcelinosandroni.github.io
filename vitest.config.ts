@@ -28,14 +28,9 @@ export default defineConfig({
         "src/domain/portfolio/home-content.ts",
         "**/index.ts",
       ],
-      /*
-       * Meta de 95% global exige cobrir as funções restantes de application/ e
-       * domain/ (não as do login — owner-session, server e os adapters de email
-       * estão em 100%). O gate fica no valor que o repo atinge hoje para o CI
-       * de develop ficar verde; subir para 95% é um passo dedicado a essas
-       * camadas. Os módulos de auth/email/supabase acima ampliam o gate.
-       */
-      thresholds: { lines: 91, functions: 91, branches: 92, statements: 93 },
+      /* Gate de qualidade: 95% em todas as métricas (módulos de auth/email/supabase
+       * incluídos acima; foco, resume-audience e playback cobertos para fechar). */
+      thresholds: { lines: 95, functions: 95, branches: 95, statements: 95 },
     },
   },
 });
