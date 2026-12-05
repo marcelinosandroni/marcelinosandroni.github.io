@@ -6,9 +6,8 @@ import { defineConfig, devices } from "@playwright/test";
  *
  * Não inicia webServer local — testa contra o deployment já feito na Vercel.
  */
-// O ambiente de dev é auto-hospedado na VM (Caddy em HTTP, :80). HTTPS exigiria
-// certificado ACME no Caddy — por isso a URL base é HTTP aqui.
-const baseURL = process.env.BASE_URL ?? "http://dev.marcelinosandroni.com";
+// dev é auto-hospedado na VM, agora com HTTPS (ACME Let's Encrypt no Caddy).
+const baseURL = process.env.BASE_URL ?? "https://dev.marcelinosandroni.com";
 
 export default defineConfig({
   testDir: "./tests/e2e",

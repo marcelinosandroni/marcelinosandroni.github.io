@@ -81,7 +81,9 @@ test("informar o e-mail e enviar gera um magic link entregue (endereço @marceli
   // Primeiro acesso chega como type=signup (confirmação); retorno como
   // type=magiclink. Os dois são links de autenticação válidos do GoTrue.
   expect(link).toMatch(/type=(magiclink|signup)/);
-  expect(link).toContain("redirect_to=http://dev.marcelinosandroni.com/api/auth/callback");
+  // Aceita http e https: o ambiente dev passou a servir HTTPS (ACME), e o
+  // redir http->https é automático.
+  expect(link).toMatch(/redirect_to=https?:\/\/dev\.marcelinosandroni\.com\/api\/auth\/callback/);
 });
 
 test("login completo: o magic link autentica e entrega o painel do owner", async ({

@@ -112,7 +112,7 @@ jobs:
         run: npx playwright test --config playwright.config.dev.ts tests/e2e/dev-environment.spec.ts
         env:
           # Playwright testa contra o deployed dev, não localhost
-          BASE_URL: "http://dev.marcelinosandroni.com"
+          BASE_URL: "https://dev.marcelinosandroni.com"
 
       - name: Upload report on failure
         if: failure()
