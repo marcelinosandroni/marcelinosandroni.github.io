@@ -23,11 +23,11 @@ export default defineConfig({
     baseURL,
     ignoreHTTPSErrors: true,
     screenshot: "only-on-failure",
-    launchOptions: {
-      args: [
-        "--host-resolver-rules=MAP dev.marcelinosandroni.com 127.0.0.1",
-      ],
-    },
+    // Por padrão mapeia dev->127.0.0.1 (não depende do DNS público). Com
+    // DNS_PUBLIC=1 usa o DNS real (que já aponta para a VM) —evidência "host real".
+    launchOptions: process.env.DNS_PUBLIC
+      ? undefined
+      : { args: ["--host-resolver-rules=MAP dev.marcelinosandroni.com 127.0.0.1"] },
   },
   timeout: 60_000,
   projects: [
