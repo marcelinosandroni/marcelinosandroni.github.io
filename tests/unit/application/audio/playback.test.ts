@@ -39,16 +39,18 @@ class FakeAudio {
 }
 
 let last: FakeAudio | null = null;
-class TrackedAudio extends FakeAudio {
-  constructor() {
-    super();
-    last = this;
-  }
-}
+// `function` regular (não arrow) porque startFilePlayback faz `new Audio()` e
+// uma arrow não é construível. Retorna a instância e a guarda em `last`.
+const AudioStub = vi.fn(function makeAudio() {
+  const created = new FakeAudio();
+  last = created;
+  return created;
+});
 
 beforeEach(() => {
   last = null;
-  vi.stubGlobal("Audio", TrackedAudio);
+  AudioStub.mockClear();
+  vi.stubGlobal("Audio", AudioStub);
 });
 afterEach(() => {
   vi.unstubAllGlobals();
