@@ -178,11 +178,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
+      # A action lê o .releaserc.json padrão; copiamos o config de dev
+      # sobre ele para que o semantic-release use branches: ["develop"].
+      - name: Use dev release config
+        run: cp .releaserc.dev.json .releaserc.json
+
       - name: Determine dev version
         id: release
         uses: cycjimmy/semantic-release-action@v6
-        with:
-          config_file: .releaserc.dev.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
