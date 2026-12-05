@@ -1,9 +1,9 @@
 name: CI Dev
 
-# Roda em push para a branch develop. Faz deploy para o ambiente dev
-# (Vercel Production do projeto marcelinosandroni-github-io) e depois executa
-# testes E2E contra o domínio dev.marcelinosandroni.com para garantir que o
-# ambiente de desenvolvimento está saudável antes de qualquer promoção para main.
+# Roda em push para a branch develop. Executa verify → e2e-dev → cleanup-branches
+# → release-dev. Os testes E2E rodam contra dev.marcelinosandroni.com (VM local
+# atrás do Caddy) para garantir que o ambiente dev está saudável antes de qualquer
+# promoção para main. O release-dev gera versão patch/minor sem GitHub Release.
 #
 # Tudo acontece em develop. Nada é promovido para main sem pedido explícito
 # do usuário.
