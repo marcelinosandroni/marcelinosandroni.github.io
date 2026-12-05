@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
-import { getOwnerSession } from "@/infrastructure/auth/owner-session";
+import { getOwnerSession, isAuthEnabled } from "@/infrastructure/auth/owner-session";
 import { GetThemeFeedback } from "@/application/feedback/theme-feedback";
 import { getThemeFeedbackRepository } from "@/infrastructure/feedback/repository";
 import type { FeedbackCounts } from "@/domain/feedback/theme-feedback";
 import { getDictionary } from "@/i18n";
 import { DEFAULT_LOCALE } from "@/domain/i18n";
-// AdminSignIn removed: unauthenticated case handled by AdminDashboard's parent.
+import { AdminSignIn } from "@/components/admin/admin-sign-in";
 import { AdminDashboard } from "@/components/admin/admin-dashboard";
 import {
   databaseStatusClient,
@@ -66,12 +66,25 @@ export default async function AdminPage() {
   const session = await getOwnerSession();
 
   if (session === null) {
+    /*
+     * With auth configured, offer the real passwordless sign-in form so the
+     * owner can type the allowlisted address and receive the link. Only a
+     * deployment without Supabase credentials gets the configuration message.
+     *
+     * The AdminSignIn had been orphaned by a refactor that "removed" it here
+     * and delegated the unauthenticated case to a parent that never rendered
+     * it — which left /admin with no email field at all. This restores it.
+     */
     return (
       <main className="mx-auto w-full max-w-[1320px] px-margin py-space-lg md:px-margin-tablet lg:px-margin-desktop">
-        <p className="text-body-sm text-text-secondary">
-          Sign in required. Configure <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> or use{" "}
-          <code>ADMIN_AUTH_BYPASS=1</code> for local development.
-        </p>
+        {isAuthEnabled() ? (
+          <AdminSignIn t={t} isConfigured />
+        ) : (
+          <p className="text-body-sm text-text-secondary">
+            Sign in required. Configure <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> or use{" "}
+            <code>ADMIN_AUTH_BYPASS=1</code> for local development.
+          </p>
+        )}
       </main>
     );
   }
