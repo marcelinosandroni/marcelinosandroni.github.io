@@ -46,9 +46,9 @@ test.describe("Dev Environment", () => {
     const primeiroHref = await acessarLinks.first().getAttribute("href");
     expect(primeiroHref).toBe("https://consigport.dev.marcelinosandroni.com");
 
-    // Prato Feito deve apontar para .dev
+    // O último card (Cheatsheet) deve apontar para .dev
     const ultimoHref = await acessarLinks.last().getAttribute("href");
-    expect(ultimoHref).toContain("prato-feito.dev.marcelinosandroni.com");
+    expect(ultimoHref).toContain("cheatsheet.dev.marcelinosandroni.com");
   });
 
   test("navigation menu has correct order (pt-BR)", async ({ page }) => {
@@ -76,9 +76,7 @@ test.describe("Dev Environment", () => {
     await expect(
       headerNav.locator("a:has-text('Projetos')").first(),
     ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Cheatsheet')").first(),
-    ).toBeVisible();
+    // Cheatsheet não está mais no header — virou projeto em /projects.
   });
 
   test("navigation menu has correct order (en-US)", async ({ page }) => {
@@ -105,23 +103,11 @@ test.describe("Dev Environment", () => {
     await expect(
       headerNav.locator("a:has-text('Projects')").first(),
     ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Cheatsheet')").first(),
-    ).toBeVisible();
+    // Cheatsheet não está mais no header — virou projeto em /projects.
   });
 
-  test("cheatsheet link points to dev subdomain", async ({ page }) => {
-    await page.goto("/pt-br");
-
-    const cheatsheetLink = page
-      .locator("#site-header nav a:has-text('Cheatsheet')")
-      .first();
-    await expect(cheatsheetLink).toBeVisible();
-
-    const href = await cheatsheetLink.getAttribute("href");
-    expect(href).toContain("cheatsheet.dev.marcelinosandroni.com");
-    expect(href).not.toContain("cheatsheet.marcelinosandroni.com");
-  });
+  // Cheatsheet saiu do header (virou um projeto em /projects); o link .dev é
+  // coberto por "projects show dev domain links".
 
   test("cheatsheet dev domain loads", async ({ page }) => {
     const response = await page.goto(
