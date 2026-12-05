@@ -143,3 +143,59 @@ jobs:
             git push origin --delete "$branch" 2>/dev/null || true
           done
           echo "Cleanup concluído. Apenas develop e main permanecem."
+
+  # Gera versão automaticamente em develop (patch/minor) após CI passar.
+  # Só roda em push direto (merge de PR), não em pull_request.
+  # NÃO cria GitHub Release. NÃO envia nada para main.
+  # breaking changes em develop geram minor (nunca major) — dev só tem
+  # implementações novas e correções.
+  release-dev:
+    needs: [verify, e2e-dev]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Determine dev version
+        id: release
+        uses: cycjimmy/semantic-release-action@v6
+        with:
+          config_file: .releaserc.dev.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Summary
+        if: steps.release.outputs.new_release_version != ''
+        env:
+          VERSION: ${{ steps.release.outputs.new_release_version }}
+        run: |
+          {
+            echo "## Dev version \`v${VERSION}\`"
+            echo ""
+            echo "Versão gerada automaticamente na branch \`develop\`."
+            echo "Nenhum GitHub Release foi criado (isso só acontece em main)."
+            echo ""
+            echo "Tag criada: \`dev-v${VERSION}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
