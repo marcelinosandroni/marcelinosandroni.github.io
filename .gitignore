@@ -83,3 +83,8 @@ supabase/.temp/
 # committed. Regenerate with `npm run pdf:fixed`.
 !public/artifacts/fixed/*.pdf
 .vercel
+
+# Debug scripts left at the repository root (probe.tmp.mjs, probe2.tmp.mjs, ...).
+# `*.tmp` above only matches a name that *ends* in .tmp.
+probe*.tmp.mjs
+probe*.tmp.ts
