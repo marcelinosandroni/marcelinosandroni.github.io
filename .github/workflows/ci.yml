@@ -44,13 +44,10 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
-        with:
-          version: 10
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "lts/*"
           cache: pnpm
 
       - name: Install dependencies
@@ -85,11 +82,20 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
+      # `tsc` do projeto exclui scripts/**, e é justamente ali que moram os
+      # geradores de PDF e de variantes. Sem este passo, um erro de tipo neles
+      # só aparecia quando alguém rodava o script.
+      - name: Typecheck scripts
+        run: pnpm run typecheck:scripts
+
       - name: Lint
         run: pnpm run lint
 
       - name: Unit tests
-        run: pnpm run test:unit
+        # `test:unit` sem `--coverage` roda os testes mas ignora os thresholds
+        # do vitest.config.ts — ou seja, o gate de 95% existiria no papel. Este
+        # é o passo que faz o gate valer.
+        run: pnpm run test:unit:coverage
 
       - name: Migrate production database
         if: env.SUPABASE_DB_URL != ''
@@ -111,13 +117,10 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
-        with:
-          version: 10
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "lts/*"
           cache: pnpm
 
       - name: Install dependencies

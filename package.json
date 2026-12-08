@@ -2,6 +2,10 @@
   "name": "marcelino-resume-platform",
   "version": "0.46.2",
   "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,6 +13,7 @@
     "lint": "eslint",
     "lint:commit": "commitlint --verbose || true",
     "typecheck": "next typegen && tsc --noEmit",
+    "typecheck:scripts": "tsc --noEmit -p tsconfig.scripts.json",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "test:unit:coverage": "vitest run --coverage",

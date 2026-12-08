@@ -1,4 +1,4 @@
-import { chromium } from "playwright";
+import { chromium } from "@playwright/test";
 
 /**
  * Flows a document's blocks into as many sheets as it needs.
