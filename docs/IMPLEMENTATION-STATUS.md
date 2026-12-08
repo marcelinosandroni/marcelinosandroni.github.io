@@ -1,13 +1,13 @@
 # Implementation Status
 
-**Reconciliado com o código em 2026-10-02.** As seções de números abaixo são
+**Reconciliado com o código em 2026-12-08.** As seções de números abaixo são
 medidas; as de estado são verificadas contra a árvore de arquivos.
 
 ## Estado por User Story
 
 | User Story | Descrição | Status | Validação |
 |:-----------|:----------|:-------|:----------|
-| **US-01** | Visualizar currículo com perfil, experiência, habilidades e formação | 🟢 Completa | 1026 testes unitários + e2e |
+| **US-01** | Visualizar currículo com perfil, experiência, habilidades e formação | 🟢 Completa | 1.385 testes unitários + e2e |
 | **US-02** | Alternar idioma entre PT-BR e EN-US com URL compartilhável | 🟢 Completa | `dictionaries.test.ts`, `content-locale.test.ts`, e2e |
 | **US-03** | Explorar trajetória com navegação por teclado e design responsivo | 🟢 Completa | `mobile.spec.ts`, e2e de teclado e foco |
 | **US-04** | Baixar currículo em PDF no idioma selecionado | 🟢 Completa | `pdf-download.spec.ts` compila e confere o arquivo real |
@@ -28,32 +28,35 @@ TASK-044 (testes de integração, que nunca exercitaram RLS).
 
 ## Números
 
-Medidos em 2026-10-02, contra o build de produção.
+Medidos em 2026-12-08, contra o build de produção.
 
 ```
-Unit tests         1.047 em 61 arquivos          ~2,5s
-E2E (Playwright)     311 em 24 arquivos          ~11min
-Cobertura (gate)     96,56%  linhas, funcs, branches, statements
-Cobertura (escopo)   src/domain + src/application (limiar 90% em vitest.config.ts)
-TypeScript           0 erros
-ESLint               0 erros, 3 warnings pré-existentes
-Build               sucesso, Next.js 16.3.4
+Unit tests         1.385 em 93 arquivos          ~2,5s
+Cobertura (gate)     95%    linhas, funcs, branches, statements (vitest.config.ts)
+Cobertura (medida)   97,99% linhas · 95,31% branches · 96,69% funcs · 97,77% stmts
+Cobertura (escopo)   src/domain, src/application, auth, email, supabase server/origin
+TypeScript           0 erros (+ 0 em scripts/, via tsconfig.scripts.json)
+ESLint               0 erros, 0 warnings
+Build               sucesso, Next.js 16.5.0
+Node                 lts/* (26.x) — .nvmrc, engines e CI no mesmo pin
+pnpm                 12.15.0, via campo packageManager (lockfile único)
 ```
 
-### Duas ressalvas sobre esses números
+### O gate agora roda no CI
 
-**O gate de cobertura não roda no CI.** `.github/workflows/ci.yml` executa
-`npm run test:unit`, que é `vitest run` **sem** `--coverage`. Os limiares estão
-declarados em `vitest.config.ts` mas nada no pipeline os exercita, então a
-cobertura pode cair abaixo de 90% num build verde. Correção de uma linha, não
-aplicada aqui porque altera o gate do CI.
+`ci-dev.yml` e `ci.yml` executam `test:unit:coverage`, não `test:unit`. Sem o
+`--coverage` os limiares de `vitest.config.ts` não são avaliados e um build verde
+não diria nada sobre cobertura — era o estado anterior.
+
+O mesmo pipeline roda `typecheck:scripts`. O `tsconfig.json` exclui `scripts/**`,
+e é ali que moram os geradores de PDF e de variantes; antes, um erro de tipo neles
+só aparecia quando alguém executava o script.
 
 **As feature flags precisam estar ligadas para o e2e passar.** `test:e2e` roda
 com `NEXT_PUBLIC_FEATURE_WHATSAPP` e `NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD` em
 `on`; o estado padrão é verificado por `test:e2e:default-flags`. Um
-`npm run build` manual sem essas variáveis produz um build que falha 8 testes de
-PDF e WhatsApp sem que nada esteja errado — foi o que aconteceu durante o
-desenvolvimento desta revisão.
+`npm run build` manual sem essas variáveis produz um build que falha os testes de
+PDF e WhatsApp sem que nada esteja errado.
 
 ## O que foi entregue, por área
 
