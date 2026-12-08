@@ -85,7 +85,7 @@ export const homeContentPtBR: HomeContent = {
       },
     ],
     portrait: {
-      src: "/portrait.jpg",
+      src: "/portrait-1280.webp",
       alt: "Retrato de Marcelino Sandroni Dias, Tech Lead e Arquiteto de Software",
       cornerMarks: ["// ID: MSD-01", "[NOMINAL]", "// STACK: FULL", "LATÊNCIA < 0.1ms"],
       badge: "ASSERTIVIDADE 100%",
