@@ -75,7 +75,6 @@ test("informar o e-mail e enviar gera um magic link entregue (endereço @marceli
 
   const id = await waitMessageFor(request, email);
   const link = await extractVerifyLink(request, id);
-  // eslint-disable-next-line no-console
   console.log("MAGIC_LINK_CAPTURADO:", link);
 
   // Primeiro acesso chega como type=signup (confirmação); retorno como
@@ -98,7 +97,6 @@ test("login completo: o magic link autentica e entrega o painel do owner", async
 
   const id = await waitMessageFor(request, email);
   const link = await extractVerifyLink(request, id);
-  // eslint-disable-next-line no-console
   console.log("LOGOUT_LINK:", link);
 
   await page.goto(link);

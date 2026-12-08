@@ -11,8 +11,7 @@ import { TestimonialSection } from "@/components/home/testimonials";
 import { FirstVisitIntro } from "@/components/site/first-visit-intro";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { toLocaleSegment, type Locale } from "@/domain/i18n";
-import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
+import { type Locale } from "@/domain/i18n";
 import type { ResumeTestimonial } from "@/domain/resume/resume-repository";
 import type {
   HomeExperienceAnnotation,

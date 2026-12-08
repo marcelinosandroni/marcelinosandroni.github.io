@@ -92,8 +92,8 @@ export function TechnologyCatalogEditor({
   locale: string;
 }): React.ReactElement {
   const [catalog, setCatalog] = useState(initialCatalog);
-  const [pending, startTransition] = useTransition();
-  const { status, pending: writing, notify, write } = useAdminWrite();
+  const [pending] = useTransition();
+  const { status, notify, write } = useAdminWrite();
 
   const [draft, setDraft] = useState({
     label: "",
@@ -105,8 +105,6 @@ export function TechnologyCatalogEditor({
     () => suspectedDuplicates(initialCatalog.technologies.map((entry) => ({ label: entry.label }))),
     [initialCatalog.technologies],
   );
-
-  const busy = pending || writing;
 
   const addTechnology = (): void => {
     const label = draft.label.trim();

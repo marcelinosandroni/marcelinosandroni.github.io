@@ -129,7 +129,6 @@ export class PdfKitPDFCompiler implements PDFCompiler {
     const body = bodyMatch[1];
     const lines = body.split(/\r?\n/);
 
-    let inList = false;
     let inTabular = false;
     let currentParagraph = "";
 
@@ -203,7 +202,6 @@ export class PdfKitPDFCompiler implements PDFCompiler {
       if (sectionMatch) {
         flushParagraph();
         entries.push({ type: "section", value: this.normalizeLatexText(sectionMatch[1]) });
-        inList = false;
         inTabular = false;
         continue;
       }
@@ -243,13 +241,11 @@ export class PdfKitPDFCompiler implements PDFCompiler {
 
       // Itemize environment
       if (line === "\\begin{itemize}") {
-        inList = true;
         flushParagraph();
         continue;
       }
 
       if (line === "\\end{itemize}") {
-        inList = false;
         flushParagraph();
         continue;
       }

@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { join, dirname } from "node:path";
+import { join } from "node:path";
 import { readFileSync, mkdirSync } from "node:fs";
 import { decideResumePdfResponse } from "@/application/publication/resume-pdf-response";
 import { CURRENT_RESUME_VERSION } from "@/domain/publication/current-resume-version";
@@ -15,7 +15,6 @@ import { applyFocus, narrowDocument } from "@/domain/resume/focus";
 import { getDictionary } from "@/i18n";
 import { getPdfSectionLabels } from "@/infrastructure/pdf/pdf-section-labels";
 import {
-  DEFAULT_RESUME_TEMPLATE,
   DOWNLOADABLE_RESUME_TEMPLATE_IDS,
   resolveResumeTemplateId,
   type ResumeTemplateId,
@@ -34,7 +33,6 @@ import { resolveResumePdfSource } from "@/domain/publication/resume-pdf-source";
 import {
   InvalidLocaleError,
   InvalidTemplateError,
-  PdfGenerationError,
   ResumeVariantNotRenderedError,
   UnknownResumeVariantError,
 } from "@/domain/errors";

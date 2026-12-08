@@ -2,7 +2,7 @@ import { CaseStudyGallery } from "@/components/resume/case-study-gallery";
 import { SiteHeader } from "@/components/site/site-header";
 import { Icon } from "@/components/ui/icon";
 import { CONTENT_PERIOD, SITE_VERSION } from "@/domain/site/site-info";
-import { blogPath, homePath, resumePath } from "@/domain/site/routes";
+import { blogPath, homePath } from "@/domain/site/routes";
 import { toWhatsAppHref } from "@/domain/portfolio";
 import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
 import { DEFAULT_LOCALE, toLocale, toLocaleSegment, type Locale } from "@/domain/i18n";

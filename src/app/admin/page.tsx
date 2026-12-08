@@ -302,7 +302,7 @@ export default async function AdminPage() {
   let profiles: StackProfileSummary[] | null = null;
 
   try {
-    profiles = await readStackProfileEditor(DEFAULT_LOCALE);
+    profiles = await readStackProfileEditor();
   } catch {
     profiles = null;
   }

@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, renameSync, unlinkSync } from "node:fs";
+import { existsSync, renameSync } from "node:fs";
 
 /**
  * Runs the e2e suite with `.env.local` set aside.

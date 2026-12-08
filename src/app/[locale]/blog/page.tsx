@@ -8,7 +8,6 @@ import {
   getAlternateLanguageMap,
   getAlternateOpenGraphLocales,
   toLocale,
-  toLocaleSegment,
   toOpenGraphLocale,
 } from "@/domain/i18n";
 import { homePath, resumePath } from "@/domain/site/routes";

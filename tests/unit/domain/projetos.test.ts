@@ -5,7 +5,6 @@ import {
   PROJETOS_COM_DOMINIO,
   PROJETOS_DESTAQUE,
   buscarProjeto,
-  dominioProjeto,
   projetosPorLocale,
 } from "@/domain/projetos";
 

@@ -47,7 +47,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { getResumeContent } from "../src/infrastructure/content";
 import { getHomeContent } from "../src/infrastructure/content/home";
 import { technologySlug } from "../src/domain/resume/technology";
-import { BULLET_TERMS, PROFILES, RELATIONS, bulletsMention, classifyKind, describe, normalizeLabel } from "./technology-descriptions";
+import { PROFILES, RELATIONS, bulletsMention, classifyKind, describe, normalizeLabel } from "./technology-descriptions";
 import { CATEGORIES, FALLBACK_CATEGORY, LANGUAGES, classify, sameTool } from "./technology-taxonomy";
 import { SUPPORTED_LOCALES, type Locale } from "../src/domain/i18n";
 
@@ -638,7 +638,6 @@ async function bootstrapTechnologyCatalog(locale: Locale): Promise<void> {
     also what lets a re-run pick up a description the owner rewrote, provided
     the patch never overwrites a non-empty one.
   */
-  let shaped = 0;
 
   for (const row of technologyRows) {
     const label = String(row["label"] ?? "");
@@ -661,7 +660,6 @@ async function bootstrapTechnologyCatalog(locale: Locale): Promise<void> {
     }
 
     await patch("technology", String(row["id"]), values);
-    shaped++;
   }
 
   /*

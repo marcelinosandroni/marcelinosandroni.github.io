@@ -11,7 +11,6 @@ import {
   getAlternateLanguageMap,
   getAlternateOpenGraphLocales,
   toLocale,
-  toLocaleSegment,
   toOpenGraphLocale,
 } from "@/domain/i18n";
 import { ArticleSlug, InvalidArticleSlugError } from "@/domain/blog";
