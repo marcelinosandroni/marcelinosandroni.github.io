@@ -31,6 +31,7 @@ Documentação técnica detalhada e guias específicos:
 | [`variant-content-prompt.md`](./variant-content-prompt.md) | Prompt pronto para escrever o conteúdo de uma variante, gerado do contrato de layout |
 | [`latex-template-authoring.md`](./latex-template-authoring.md) | Guia para criação de templates LaTeX |
 | [`release-process.md`](./release-process.md) | Processo de release e versionamento |
+| [`hermes-code-review.md`](./hermes-code-review.md) | Code review por webhook no Hermes da VM: rota, secrets e assinatura |
 | [`supabase-setup.md`](./supabase-setup.md) | Variáveis, autenticação do dono e analytics |
 | [`soundtrack.md`](./soundtrack.md) | Trilha sonora: como plugar um arquivo de áudio no lugar da sintetizada |
 | [`section-artwork.md`](./section-artwork.md) | Arte por seção: a fenda opcional, a regra de nomenclatura do arquivo e a exigência de crédito |

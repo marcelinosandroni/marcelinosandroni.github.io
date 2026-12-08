@@ -1,0 +1,128 @@
+name: Hermes Review
+
+# O code review NÃO roda no runner do GitHub.
+#
+# Quem revisa é o Hermes Agent que vive na VM (EC2), que tem o repositório
+# clonado, os perfis de modelo e o histórico das sessões. Este workflow é só o
+# carteiro: pega o evento `pull_request`, assina com HMAC e entrega no endpoint
+# de webhook do Hermes.
+#
+# ## Por que não rodar build e testes aqui
+#
+# O `ci-dev.yml` já roda typecheck, lint, cobertura e build no mesmo PR. Repetir
+# custava dois builds completos por push e o resultado não era lido por ninguém:
+# a versão anterior deste arquivo testava `$?` depois de um pipe (`| tail`), o
+# que devolve o status do `tail` — sempre 0 — e por isso `build_failed`,
+# `tests_failed` e `bad_commits` nunca eram verdadeiros. O job ficava verde
+# independentemente do que acontecesse.
+#
+# ## O que falha aqui é a entrega, não o review
+#
+# Se o segredo não estiver configurado, ou a VM não responder, este workflow
+# falha de propósito. É a única coisa que ele pode afirmar com certeza. O
+# resultado do review chega como comentário no PR, escrito pelo Hermes.
+#
+# ## Setup (uma vez por repositório)
+#
+#   1. HERMES_WEBHOOK_URL    — https://<vm>/webhooks/<rota>
+#   2. HERMES_WEBHOOK_SECRET — o mesmo `secret` da rota em ~/.hermes/config.yaml
+#
+# Passo a passo, incluindo o bloco `routes:` da VM: docs/hermes-code-review.md
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Número do pull request a revisar"
+        required: true
+
+permissions:
+  contents: read
+
+# Um PR, uma revisão em voo. Um push novo cancela a entrega anterior em vez de
+# enfileirar três revisões do mesmo diff.
+concurrency:
+  group: hermes-review-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  dispatch:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Validate webhook configuration
+        env:
+          HERMES_WEBHOOK_URL: ${{ secrets.HERMES_WEBHOOK_URL }}
+          HERMES_WEBHOOK_SECRET: ${{ secrets.HERMES_WEBHOOK_SECRET }}
+        run: |
+          missing=0
+          for name in HERMES_WEBHOOK_URL HERMES_WEBHOOK_SECRET; do
+            if [ -z "${!name}" ]; then
+              echo "::error::${name} não está configurado nos secrets do repositório."
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Veja docs/hermes-code-review.md." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Build signed payload
+        env:
+          EVENT_PATH: ${{ github.event_path }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ inputs.pr }}
+          HERMES_WEBHOOK_SECRET: ${{ secrets.HERMES_WEBHOOK_SECRET }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            # Disparo manual: o evento não existe, então o payload é montado do
+            # zero no mesmo formato que a rota espera.
+            jq -n \
+              --arg repo "$REPO" \
+              --argjson number "$PR_NUMBER" \
+              '{action: "review_requested", number: $number, repository: {full_name: $repo}}' \
+              > payload.json
+          else
+            jq -c '.' "$EVENT_PATH" > payload.json
+          fi
+
+          # GitHub assina os bytes exatos do corpo. Uma quebra de linha final a
+          # mais ou a menos muda o HMAC e a VM devolve 401, então o corpo é
+          # gravado uma vez e reaproveitado para assinar e para enviar.
+          printf '%s' "$(cat payload.json)" > body.json
+
+          openssl dgst -sha256 -hmac "$HERMES_WEBHOOK_SECRET" -binary body.json \
+            | xxd -p -c 256 > signature.txt
+
+          echo "PR: $(jq -r '.number' body.json) | bytes: $(wc -c < body.json)"
+
+      - name: Deliver to Hermes on the VM
+        env:
+          HERMES_WEBHOOK_URL: ${{ secrets.HERMES_WEBHOOK_URL }}
+          HERMES_WEBHOOK_SECRET: ${{ secrets.HERMES_WEBHOOK_SECRET }}
+          DELIVERY: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          status=$(curl --silent --show-error --output response.json --write-out '%{http_code}' \
+            --retry 3 --retry-delay 5 --retry-all-errors \
+            --max-time 30 \
+            --request POST "$HERMES_WEBHOOK_URL" \
+            --header 'content-type: application/json' \
+            --header 'X-GitHub-Event: pull_request' \
+            --header "X-GitHub-Delivery: $DELIVERY" \
+            --header "X-Hub-Signature-256: sha256=$(cat signature.txt)" \
+            --data-binary @body.json)
+
+          echo "HTTP $status"
+          head -c 500 response.json || true
+          echo
+
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            echo "::error::O webhook do Hermes recusou a entrega (HTTP $status)."
+            exit 1
+          fi
