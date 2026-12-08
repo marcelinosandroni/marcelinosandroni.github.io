@@ -4,11 +4,16 @@ import { ReadConversation } from "@/application/chat/conversation";
 import { TrackVisitorHeartbeat } from "@/application/presence/track-visitors";
 import { hasExactlyFields } from "@/domain/chat/message";
 import { isPresenceSessionId } from "@/domain/presence/presence";
+import { PRESENCE_RATE_LIMIT } from "@/domain/rate-limit/rate-limit";
 import { readChatInvitation } from "@/infrastructure/presence/chat-invitation";
+import { clientKeyFrom, createInMemoryRateLimiter } from "@/infrastructure/rate-limit/in-memory-rate-limiter";
 import {
   createAgentReplyResolver,
   createPresenceRealtime,
 } from "@/infrastructure/supabase/presence-realtime";
+
+/** Per-address ceiling for the heartbeat. See `PRESENCE_RATE_LIMIT`. */
+const limiter = createInMemoryRateLimiter(PRESENCE_RATE_LIMIT);
 
 /**
  * The heartbeat: "a browser is on this page".
@@ -53,6 +58,15 @@ const NO_STORE = { "cache-control": "no-store" } as const;
 const SESSION_FIELD = "session";
 
 export async function POST(request: Request): Promise<Response> {
+  /*
+   * Checked before the body is parsed, and answered with the same `204` a
+   * deployment without a database returns: a throttled heartbeat is not a page
+   * failure, and a `429` here would be a status the widget has no use for.
+   */
+  if (!limiter.check(clientKeyFrom(request)).allowed) {
+    return new NextResponse(null, { status: 204, headers: NO_STORE });
+  }
+
   let body: unknown;
 
   try {

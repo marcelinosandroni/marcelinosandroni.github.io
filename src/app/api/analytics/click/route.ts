@@ -1,8 +1,13 @@
 import { NextResponse } from "next/server";
 
 import { isTrackableElement } from "@/domain/analytics";
+import { CLICK_RATE_LIMIT } from "@/domain/rate-limit/rate-limit";
 import { RecordClick } from "@/application/analytics/click-analytics";
 import { getClickRepository } from "@/infrastructure/analytics/repository";
+import { clientKeyFrom, createInMemoryRateLimiter } from "@/infrastructure/rate-limit/in-memory-rate-limiter";
+
+/** Per-address ceiling for the counter. See `CLICK_RATE_LIMIT`. */
+const limiter = createInMemoryRateLimiter(CLICK_RATE_LIMIT);
 
 /**
  * Records one click.
@@ -11,8 +16,16 @@ import { getClickRepository } from "@/infrastructure/analytics/repository";
  * allowlist, so this endpoint cannot become a general-purpose write API. The
  * response is always empty and the write never blocks the visitor: click
  * tracking must not be able to fail or slow down a real interaction.
+ *
+ * A caller over the limit gets the same `204` as one whose click was stored. The
+ * counter is public and inflatable by construction, and telling a script that it
+ * has been throttled would only tell it what to slow down to.
  */
 export async function POST(request: Request) {
+  if (!limiter.check(clientKeyFrom(request)).allowed) {
+    return new NextResponse(null, { status: 204 });
+  }
+
   let body: unknown;
 
   try {
