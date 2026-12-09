@@ -18,6 +18,15 @@ com 502 do Caddy, porque o processo Node morria sem supervisor).
 
 ## Redeploy
 
+**Automático:** todo push em `develop` publica na VM. Pipeline do `CI Dev`:
+`verify` → `e2e-dev` (pré-voo, ambiente tem que estar de pé) → `release-dev`
+(bump de versão + tag `dev-vX.Y.Z`) → **`deploy-dev`** → `cleanup-branches`.
+O `deploy-dev` roda no runner self-hosted da própria VM (label
+`portfolio-dev`), sincroniza `origin/develop` no checkout canônico, builda,
+reinicia a unit, e **falha se a versão servida não bater com o `package.json`**.
+Ou seja: `dev.marcelinosandroni.com` sempre mostra a última tag de `develop`.
+
+**Manual:**
 ```bash
 bash scripts/deploy-dev.sh          # build + restart + health-check
 bash scripts/deploy-dev.sh --no-build   # só restart (build já está bom)

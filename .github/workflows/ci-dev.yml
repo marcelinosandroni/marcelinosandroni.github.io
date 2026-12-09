@@ -18,7 +18,9 @@ permissions:
 
 concurrency:
   group: ci-dev-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  # Não cancela: um push novo durante o deploy-dev mataria o build no meio e
+  # deixaria o .next servido quebrado. O deploy tem seu próprio grupo serial.
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -101,17 +103,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
+      # O e2e-dev bate na URL pública (config sem webServer), então um build
+      # local aqui só gastava 2-3 min de runner do GitHub sem ser usado.
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
-
-      - name: Build for dev environment
-        run: pnpm run build
-        env:
-          NEXT_PUBLIC_FEATURE_WHATSAPP: "on"
-          NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD: "on"
-          # O endereço do ambiente dev é injetado para testes E2E
-          NEXT_PUBLIC_APP_URL: "https://dev.marcelinosandroni.com"
-          NEXT_PUBLIC_CHEATSHEET_URL: "https://cheatsheet.dev.marcelinosandroni.com"
 
       - name: Run E2E tests against dev environment
         run: npx playwright test --config playwright.config.dev.ts tests/e2e/dev-environment.spec.ts
@@ -127,8 +122,71 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  # ── CD: publica o develop na EC2 ──────────────────────────────────────────
+  # Roda no runner self-hosted da própria VM (label `portfolio-dev`), porque é a
+  # única máquina que alcança o checkout servido pela unit
+  # `portfolio-dev.service`. O deploy acontece DEPOIS do release-dev de
+  # propósito: assim o build carrega o `package.json` já bumpado e a versão
+  # exibida em dev.marcelinosandroni.com bate com a tag `dev-vX.Y.Z`.
+  deploy-dev:
+    needs: [verify, release-dev]
+    if: github.event_name == 'push'
+    runs-on: [self-hosted, portfolio-dev]
+    # Nunca cancela um deploy no meio: o build escreve no .next que o site serve.
+    concurrency:
+      group: portfolio-dev-deploy
+      cancel-in-progress: false
+    timeout-minutes: 30
+
+    steps:
+      # Sem actions/checkout: o deploy usa o checkout canônico
+      # (~/marcelinosandroni.github.io), que é de onde o server.js é servido.
+      # Isso reaproveita node_modules e mantém o caminho da unit estável.
+      - name: Sync the develop tip into the serving checkout
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          git fetch --prune origin develop
+          git checkout -f develop
+          git reset --hard origin/develop
+          git log --oneline -1
+
+      - name: Install dependencies
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Build and restart the dev server
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          bash scripts/deploy-dev.sh
+        env:
+          # systemctl --user dentro do serviço do runner precisa do runtime dir
+          XDG_RUNTIME_DIR: /run/user/1000
+
+      - name: Verify the served version matches the repo
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          EXPECTED=$(node -p "require('./package.json').version")
+          echo "versão no package.json: $EXPECTED"
+          if ! curl -fsS https://dev.marcelinosandroni.com/pt-br | grep -Fq "$EXPECTED"; then
+            echo "::error::dev.marcelinosandroni.com não está servindo a versão $EXPECTED"
+            exit 1
+          fi
+          echo "dev servindo $EXPECTED"
+
+      - name: Smoke test the freshly deployed dev
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          BASE_URL=https://dev.marcelinosandroni.com CI=1 \
+            npx playwright test --config playwright.config.dev.ts \
+            tests/e2e/dev-environment.spec.ts --reporter=line
+
+      - name: Dump the dev server log on failure
+        if: failure()
+        run: tail -n 80 /opt/dev/logs/portfolio-dev.log || true
+
   cleanup-branches:
-    needs: [verify, e2e-dev]
+    needs: [verify, e2e-dev, deploy-dev]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
