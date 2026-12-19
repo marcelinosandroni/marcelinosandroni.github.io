@@ -117,6 +117,17 @@ export const PROJETOS: readonly Projeto[] = [
     repositorio: "https://github.com/marcelinosandroni/prato-cheio",
     destaque: false,
   },
+  {
+    id: "memoria-mac",
+    locale: "pt-BR",
+    nome: "Memória Mac",
+    descricao:
+      "Dashboard de memória do macOS com insights gerados por IA: uso por app com ícones reais, swap e pressão de memória, e o que fechar para liberar RAM — no design system Matrix.",
+    stack: ["Python", "HTML", "CSS", "Vercel", "OpenCode Go"],
+    dominioProd: "https://memoria-mac.vercel.app",
+    repositorio: "https://github.com/marcelinosandroni/memoria-mac",
+    destaque: false,
+  },
   // en-US
   {
     id: "consigport",
@@ -208,6 +219,17 @@ export const PROJETOS: readonly Projeto[] = [
     dominioProd: "https://cheatsheet.marcelinosandroni.com",
     dominioDev: "https://cheatsheet.dev.marcelinosandroni.com",
     repositorio: "https://github.com/marcelinosandroni/cheatsheet",
+    destaque: false,
+  },
+  {
+    id: "memoria-mac",
+    locale: "en-US",
+    nome: "Mac Memory",
+    descricao:
+      "macOS memory dashboard with AI-generated insights: per-app usage with real icons, swap and memory pressure, and what to close to free RAM — in the Matrix design system.",
+    stack: ["Python", "HTML", "CSS", "Vercel", "OpenCode Go"],
+    dominioProd: "https://memoria-mac.vercel.app",
+    repositorio: "https://github.com/marcelinosandroni/memoria-mac",
     destaque: false,
   },
 ];
