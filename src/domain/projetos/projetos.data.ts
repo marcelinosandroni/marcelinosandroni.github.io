@@ -118,14 +118,14 @@ export const PROJETOS: readonly Projeto[] = [
     destaque: false,
   },
   {
-    id: "memoria-mac",
+    id: "memoryview",
     locale: "pt-BR",
-    nome: "Memória Mac",
+    nome: "MemoryView",
     descricao:
       "Dashboard de memória do macOS com insights gerados por IA: uso por app com ícones reais, swap e pressão de memória, e o que fechar para liberar RAM — no design system Matrix.",
     stack: ["Python", "HTML", "CSS", "Vercel", "OpenCode Go"],
-    dominioProd: "https://memoria-mac.vercel.app",
-    repositorio: "https://github.com/marcelinosandroni/memoria-mac",
+    dominioProd: "https://memoryview.vercel.app",
+    repositorio: "https://github.com/marcelinosandroni/memoryview",
     destaque: false,
   },
   // en-US
@@ -222,14 +222,14 @@ export const PROJETOS: readonly Projeto[] = [
     destaque: false,
   },
   {
-    id: "memoria-mac",
+    id: "memoryview",
     locale: "en-US",
-    nome: "Mac Memory",
+    nome: "MemoryView",
     descricao:
       "macOS memory dashboard with AI-generated insights: per-app usage with real icons, swap and memory pressure, and what to close to free RAM — in the Matrix design system.",
     stack: ["Python", "HTML", "CSS", "Vercel", "OpenCode Go"],
-    dominioProd: "https://memoria-mac.vercel.app",
-    repositorio: "https://github.com/marcelinosandroni/memoria-mac",
+    dominioProd: "https://memoryview.vercel.app",
+    repositorio: "https://github.com/marcelinosandroni/memoryview",
     destaque: false,
   },
 ];

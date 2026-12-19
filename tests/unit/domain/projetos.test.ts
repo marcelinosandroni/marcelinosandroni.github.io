@@ -17,7 +17,7 @@ describe("projetos.data", () => {
       "bench-hub",
       "cheatsheet",
       "consigport",
-      "memoria-mac",
+      "memoryview",
       "mimoney",
       "portfolio",
       "prato-feito",
