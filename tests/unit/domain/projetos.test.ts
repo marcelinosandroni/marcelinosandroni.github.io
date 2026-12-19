@@ -9,20 +9,24 @@ import {
 } from "@/domain/projetos";
 
 describe("projetos.data", () => {
-  it("exporta dezesseis projetos bilíngues com dados verdadeiros", () => {
-    expect(PROJETOS).toHaveLength(16);
+  it("exporta doze projetos bilíngues com dados verdadeiros", () => {
+    expect(PROJETOS).toHaveLength(12);
     const idsUnicos = new Set(PROJETOS.map((p) => p.id));
-    expect(idsUnicos.size).toBe(8);
+    expect(idsUnicos.size).toBe(6);
     expect([...idsUnicos].sort()).toEqual([
       "bench-hub",
-      "cheatsheet",
       "consigport",
       "memoryview",
       "mimoney",
       "portfolio",
-      "prato-feito",
       "sdd-ai-stack",
     ]);
+  });
+
+  it("não inclui projetos que não estão no ar", () => {
+    const ids = PROJETOS.map((p) => p.id);
+    expect(ids).not.toContain("prato-feito");
+    expect(ids).not.toContain("cheatsheet");
   });
 
   it("todos os projetos têm id, nome, descrição, stack, repositório e locale", () => {

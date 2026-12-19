@@ -46,9 +46,10 @@ test.describe("Dev Environment", () => {
     const primeiroHref = await acessarLinks.first().getAttribute("href");
     expect(primeiroHref).toBe("https://consigport.dev.marcelinosandroni.com");
 
-    // O último card (Cheatsheet) deve apontar para .dev
+    // O último card com domínio próprio (MemoryView) aponta para o domínio de produção,
+    // porque só ConsigPort tem dominioDev. Portfolio não tem "Acessar".
     const ultimoHref = await acessarLinks.last().getAttribute("href");
-    expect(ultimoHref).toContain("cheatsheet.dev.marcelinosandroni.com");
+    expect(ultimoHref).toBe("https://memoryview.vercel.app");
   });
 
   test("navigation menu has correct order (pt-BR)", async ({ page }) => {
@@ -106,8 +107,8 @@ test.describe("Dev Environment", () => {
     // Cheatsheet não está mais no header — virou projeto em /projects.
   });
 
-  // Cheatsheet saiu do header (virou um projeto em /projects); o link .dev é
-  // coberto por "projects show dev domain links".
+  // Cheatsheet saiu do header e da vitrine; o link .dev é coberto por
+  // "projects show dev domain links".
 
   test("cheatsheet dev domain loads", async ({ page }) => {
     const response = await page.goto(
