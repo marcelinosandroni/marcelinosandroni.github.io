@@ -90,6 +90,17 @@ export const PROJETOS: readonly Projeto[] = [
     repositorio: "https://github.com/marcelinosandroni/marcelinosandroni.github.io",
     destaque: false,
   },
+  {
+    id: "memoryview",
+    locale: "pt-BR",
+    nome: "MemoryView",
+    descricao:
+      "Dashboard de memória que lê a máquina de quem abre o site, com insights gerados por IA: uso por processo, swap e o que fechar para liberar RAM — no design system Matrix.",
+    stack: ["Python", "HTML", "CSS", "Vercel", "OpenCode Go"],
+    dominioProprio: "https://memoryview.marcelinosandroni.com",
+    repositorio: "https://github.com/marcelinosandroni/memoryview",
+    destaque: false,
+  },
   // en-US
   {
     id: "consigport",
@@ -144,6 +155,17 @@ export const PROJETOS: readonly Projeto[] = [
     stack: ["Next.js 16", "TypeScript", "Tailwind 4", "Clean Architecture", "Supabase", "Vercel"],
     dominioProprio: undefined,
     repositorio: "https://github.com/marcelinosandroni/marcelinosandroni.github.io",
+    destaque: false,
+  },
+  {
+    id: "memoryview",
+    locale: "en-US",
+    nome: "MemoryView",
+    descricao:
+      "Memory dashboard that reads the machine that opens the site, with AI-generated insights: per-process usage, swap and what to close to free RAM — in the Matrix design system.",
+    stack: ["Python", "HTML", "CSS", "Vercel", "OpenCode Go"],
+    dominioProprio: "https://memoryview.marcelinosandroni.com",
+    repositorio: "https://github.com/marcelinosandroni/memoryview",
     destaque: false,
   },
 ];
