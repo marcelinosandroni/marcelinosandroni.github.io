@@ -9,14 +9,15 @@ import {
 } from "@/domain/projetos";
 
 describe("projetos.data", () => {
-  it("exporta doze projetos bilíngues com dados verdadeiros", () => {
-    expect(PROJETOS).toHaveLength(12);
+  it("exporta quatorze projetos bilíngues com dados verdadeiros", () => {
+    expect(PROJETOS).toHaveLength(14);
     const idsUnicos = new Set(PROJETOS.map((p) => p.id));
-    expect(idsUnicos.size).toBe(6);
+    expect(idsUnicos.size).toBe(7);
     expect([...idsUnicos].sort()).toEqual([
       "bench-hub",
       "cheatsheet",
       "consigport",
+      "mimoney",
       "portfolio",
       "prato-feito",
       "sdd-ai-stack",
