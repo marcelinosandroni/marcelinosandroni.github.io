@@ -97,7 +97,7 @@ export const PROJETOS: readonly Projeto[] = [
     descricao:
       "Dashboard de memória que lê a máquina de quem abre o site, com insights gerados por IA: uso por processo, swap e o que fechar para liberar RAM — no design system Matrix.",
     stack: ["Python", "HTML", "CSS", "Vercel", "OpenCode Go"],
-    dominioProd: "https://memoryview.marcelinosandroni.com",
+    dominioProprio: "https://memoryview.marcelinosandroni.com",
     repositorio: "https://github.com/marcelinosandroni/memoryview",
     destaque: false,
   },
@@ -164,7 +164,7 @@ export const PROJETOS: readonly Projeto[] = [
     descricao:
       "Memory dashboard that reads the machine that opens the site, with AI-generated insights: per-process usage, swap and what to close to free RAM — in the Matrix design system.",
     stack: ["Python", "HTML", "CSS", "Vercel", "OpenCode Go"],
-    dominioProd: "https://memoryview.marcelinosandroni.com",
+    dominioProprio: "https://memoryview.marcelinosandroni.com",
     repositorio: "https://github.com/marcelinosandroni/memoryview",
     destaque: false,
   },
