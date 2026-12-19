@@ -58,6 +58,17 @@ export const PROJETOS: readonly Projeto[] = [
     destaque: true,
   },
   {
+    id: "mimoney",
+    locale: "pt-BR",
+    nome: "MiMoney",
+    descricao:
+      "Controle financeiro pessoal em um só ledger: contas e carteiras, lançamentos com estornos pareados, transferências internas neutras, realizado por período, previsão de caixa e cálculo de salário líquido — tudo exposto também como servidor MCP (HTTP e stdio) sobre a mesma camada de domínio.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Tailwind 4", "Vercel"],
+    dominioProprio: "https://mimoney.marcelinosandroni.com",
+    repositorio: "https://github.com/marcelinosandroni/mimoney",
+    destaque: false,
+  },
+  {
     id: "sdd-ai-stack",
     locale: "pt-BR",
     nome: "SDD AI Stack",
@@ -101,6 +112,17 @@ export const PROJETOS: readonly Projeto[] = [
     dominioProprio: "https://benchhub.marcelinosandroni.com",
     repositorio: "https://github.com/marcelinosandroni/bench-hub",
     destaque: true,
+  },
+  {
+    id: "mimoney",
+    locale: "en-US",
+    nome: "MiMoney",
+    descricao:
+      "Personal finance control in a single ledger: accounts and wallets, transactions with paired refunds, neutral internal transfers, realized totals by period, cash forecast and net payroll calculation — all exposed as an MCP server (HTTP and stdio) over the same domain layer.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Tailwind 4", "Vercel"],
+    dominioProprio: "https://mimoney.marcelinosandroni.com",
+    repositorio: "https://github.com/marcelinosandroni/mimoney",
+    destaque: false,
   },
   {
     id: "sdd-ai-stack",
