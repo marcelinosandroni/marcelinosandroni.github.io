@@ -12,6 +12,9 @@
  *   desenvolvimento (dev.marcelinosandroni.com). Quando ausente, cai de
  *   volta para `dominioProd`.
  * A ordem aqui é a ordem de renderização na página.
+ *
+ * Só entram os projetos que estão no ar. Projetos que existem no repositório
+ * mas não são publicados (Prato Feito, Cheatsheet) ficam fora da vitrine.
  */
 
 import type { Locale } from "@/domain/i18n";
@@ -106,18 +109,6 @@ export const PROJETOS: readonly Projeto[] = [
     destaque: false,
   },
   {
-    id: "prato-feito",
-    locale: "pt-BR",
-    nome: "Prato Feito",
-    descricao:
-      "Prato de comida feita na hora, com opções variadas e preço justo. Pedido rápido e entrega direta.",
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Vercel"],
-    dominioProd: "https://pratocheio.marcelinosandroni.com",
-    dominioDev: "https://prato-feito.dev.marcelinosandroni.com",
-    repositorio: "https://github.com/marcelinosandroni/prato-cheio",
-    destaque: false,
-  },
-  {
     id: "memoryview",
     locale: "pt-BR",
     nome: "MemoryView",
@@ -183,42 +174,6 @@ export const PROJETOS: readonly Projeto[] = [
     stack: ["Next.js 16", "TypeScript", "Tailwind 4", "Clean Architecture", "Supabase", "Vercel"],
     dominioProd: undefined,
     repositorio: "https://github.com/marcelinosandroni/marcelinosandroni.github.io",
-    destaque: false,
-  },
-  {
-    id: "prato-feito",
-    locale: "en-US",
-    nome: "Prato Feito",
-    descricao:
-      "Fresh meal made on the spot, with varied options and fair price. Fast order and direct delivery.",
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Vercel"],
-    dominioProd: "https://pratocheio.marcelinosandroni.com",
-    dominioDev: "https://prato-feito.dev.marcelinosandroni.com",
-    repositorio: "https://github.com/marcelinosandroni/prato-cheio",
-    destaque: false,
-  },
-  {
-    id: "cheatsheet",
-    locale: "pt-BR",
-    nome: "Cheatsheet",
-    descricao:
-      "Guia rápido de termos, conceitos e arquiteturas de engenharia de software. Leitura direta, referência pronta para SREs, desenvolvedores backend e AI Engineers.",
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Vercel"],
-    dominioProd: "https://cheatsheet.marcelinosandroni.com",
-    dominioDev: "https://cheatsheet.dev.marcelinosandroni.com",
-    repositorio: "https://github.com/marcelinosandroni/cheatsheet",
-    destaque: false,
-  },
-  {
-    id: "cheatsheet",
-    locale: "en-US",
-    nome: "Cheatsheet",
-    descricao:
-      "Quick reference of software engineering terms, concepts and architectures. Direct reading, ready reference for SREs, backend developers and AI Engineers.",
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Vercel"],
-    dominioProd: "https://cheatsheet.marcelinosandroni.com",
-    dominioDev: "https://cheatsheet.dev.marcelinosandroni.com",
-    repositorio: "https://github.com/marcelinosandroni/cheatsheet",
     destaque: false,
   },
   {
