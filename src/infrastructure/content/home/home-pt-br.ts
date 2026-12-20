@@ -58,7 +58,7 @@ export const homeContentPtBR: HomeContent = {
     channels: [
       {
         id: "github",
-        label: "GITHUB",
+        label: "GitHub",
         href: "https://github.com/marcelinosandroni",
         value: "github.com/marcelinosandroni",
         icon: "code",
@@ -66,7 +66,7 @@ export const homeContentPtBR: HomeContent = {
       },
       {
         id: "linkedin",
-        label: "LINKEDIN",
+        label: "LinkedIn",
         href: "https://linkedin.com/in/marcelinosandroni",
         value: "linkedin.com/in/marcelinosandroni",
         icon: "external",
@@ -82,7 +82,7 @@ export const homeContentPtBR: HomeContent = {
       },
       {
         id: "email",
-        label: "E-MAIL",
+        label: "E-mail",
         href: "mailto:" + SITE_OWNER.email,
         value: SITE_OWNER.email,
         icon: "mail",

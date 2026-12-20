@@ -63,7 +63,7 @@ test.describe("Home redesign — Stitch reference", () => {
     }
   });
 
-  test("hero: headline, proof band and the two actions", async ({ page }) => {
+  test("hero: headline, the two actions, the channel row and no proof band", async ({ page }) => {
     await page.goto("/pt-br");
 
     const hero = page.locator("#top");
@@ -71,17 +71,29 @@ test.describe("Home redesign — Stitch reference", () => {
     await expect(hero.locator("h1")).toContainText("Engenharia de Sistemas e");
     await expect(hero.locator("h1")).toContainText("Inteligência Artificial");
     await expect(hero.locator("h1")).toContainText("Retorno em Balanço");
+    await expect(hero).toContainText("SYSTEMS ARCHITECT & FULL-SPECTRUM AGENT");
 
-    // The two CTAs of the reference: contact (primary) and the jump to the results matrix.
-    const secondary = hero.getByRole("link", { name: "Sobre" });
+    // The two CTAs of the reference: WhatsApp (primary) and "Sobre" jumping to the matrix.
+    const secondary = hero.getByRole("link", { name: /Sobre/ });
     await expect(secondary).toHaveAttribute("href", "#kpis");
+    await expect(secondary.locator("kbd").nth(0)).toHaveText("J");
+    await expect(secondary.locator('kbd').nth(1)).toHaveText("↓");
 
     const primary = hero.locator("a.button-primary").first();
     await expect(primary).toBeVisible();
-    await expect(primary).toHaveAttribute("href", /#contact|wa\.me/);
+    await expect(primary).toHaveAttribute("href", /wa\.me/);
+    await expect(primary).toContainText("WhatsApp");
+    await expect(primary.locator("kbd")).toHaveText("W");
 
-    // Three claims, each carrying the scope that makes it defensible.
-    await expect(hero.locator("ul li")).toHaveCount(3);
+    // Channel row: GitHub, LinkedIn, E-mail — then the availability line.
+    const row = hero.locator("div.border-t").last();
+    await expect(row.getByRole("link", { name: /github/i })).toBeVisible();
+    await expect(row.getByRole("link", { name: /linkedin/i })).toBeVisible();
+    await expect(row.getByRole("link", { name: /e-mail/i })).toBeVisible();
+    await expect(row).toContainText("Modalidades: CLT / PJ · Remoto");
+
+    // The reference hero has no proof band; the claims live in the KPI matrix.
+    await expect(hero.locator("ul li")).toHaveCount(0);
   });
 
   /**
@@ -405,13 +417,17 @@ test.describe("Home redesign — Stitch reference", () => {
 
     const header = page.locator("#site-header");
 
-    await expect(header.locator("nav kbd")).toHaveCount(7);
-    await expect(header.locator('a[data-shortcut="v"]')).toContainText("Visão geral");
-    await expect(header.locator('a[data-shortcut="b"]')).toContainText("blog");
+    await expect(header.locator("nav a")).toHaveCount(4);
+    await expect(header.locator("nav kbd")).toHaveCount(4);
+    await expect(header.locator('a[data-shortcut="a"]')).toContainText("Agente");
+    await expect(header.locator('a[data-shortcut="c"]')).toContainText("Currículo");
+    await expect(header.locator('a[data-shortcut="b"]')).toContainText("Blog");
+    await expect(header.locator('a[data-shortcut="p"]')).toContainText("Projetos");
+    await expect(header.locator('a[data-shortcut="a"]')).toHaveAttribute("aria-current", "page");
 
     const cta = header.locator('a[data-shortcut="f"]');
-    await expect(cta).toHaveAttribute("href", "#contact");
-    await expect(cta).toContainText("Fale comigo");
+    await expect(cta).toHaveAttribute("href", /wa\.me/);
+    await expect(cta).toContainText("Falar com o Agente");
     await expect(cta.locator("kbd")).toHaveText("F");
   });
 
@@ -424,19 +440,18 @@ test.describe("Home redesign — Stitch reference", () => {
     await expect(page).toHaveURL(/\/pt-br\/blog$/);
   });
 
-  test("keeps the band anchors reachable from the header", async ({ page }) => {
+  test("header nav carries only the four site destinations, never section anchors", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/pt-br");
 
-    const header = page.locator("header").first();
+    const links = page.locator("#site-header nav a");
+    await expect(links).toHaveCount(4);
 
-    for (const id of ["kpis", "arsenal", "full-spectrum", "estudo-de-caso", "blog", "contact"]) {
-      const link = header.locator(`a[href="#${id}"]`).first();
-      if ((await link.count()) === 0) {
-        continue;
-      }
-      await expect(link, id).toHaveAttribute("href", `#${id}`);
-      await expect(page.locator(`#${id}`), id).toHaveCount(1);
-    }
+    const hrefs = await links.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("href") ?? ""),
+    );
+    expect(hrefs).toEqual(["/pt-br", "/pt-br/resume", "/pt-br/blog", "/pt-br/projects"]);
   });
 });

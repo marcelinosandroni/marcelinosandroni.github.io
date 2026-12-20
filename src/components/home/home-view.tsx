@@ -14,11 +14,12 @@ import { TestimonialSection } from "@/components/home/testimonials";
 import { FirstVisitIntro } from "@/components/site/first-visit-intro";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { primarySections } from "@/components/site/primary-nav";
 import { type Locale } from "@/domain/i18n";
 import type { ResumeTestimonial } from "@/domain/resume/resume-repository";
 import type { HomeExperienceAnnotation, HomeStackSection } from "@/domain/portfolio";
 import type { ResumeContent } from "@/domain/resume/types";
-import { blogPath, homePath, resumePath } from "@/domain/site/routes";
+import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
 import { SITE_OWNER } from "@/domain/site/site-info";
 import { getDictionary } from "@/i18n";
 import { getHomeContent } from "@/infrastructure/content/home";
@@ -83,15 +84,19 @@ export async function HomeView({
       : { ...typed.stack, clusters: stack.clusters, filter: typed.stack.filter },
   };
 
-  const sections = [
-    { key: "overview", label: t.nav.home, href: homePath(locale) },
-    { key: "contact", label: t.nav.contact, href: `#${home.contact.id}` },
-    { key: "stack", label: t.nav.arsenal, href: `#${home.stack.id}` },
-    { key: "experience", label: t.nav.experience, href: `#${home.fullSpectrum.id}` },
-    { key: "resume", label: t.nav.resume, href: resumePath(locale) },
-    { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
-    { key: "writing", label: t.nav.blog, href: blogPath(locale) },
-  ];
+  const sections = primarySections(locale, t);
+
+  /*
+   * The rail's lime CTA says "Falar com o Agente" (the reference's label). It
+   * points at WhatsApp when the channel is enabled and falls back to the contact
+   * gateway on the page when it is not — the flag's promise is that no `wa.me`
+   * URL is published while it is off.
+   */
+  const whatsapp = home.hero.channels.find((channel) => channel.id === "whatsapp");
+  const headerCtaHref =
+    whatsapp !== undefined && isFeatureEnabled("whatsapp")
+      ? whatsapp.href
+      : `#${home.contact.id}`;
 
   return (
     <>
@@ -109,7 +114,8 @@ export async function HomeView({
         locale={locale}
         t={t}
         sections={sections}
-        cta={{ label: home.hero.primaryAction.label, href: home.hero.primaryAction.href, shortcut: "f" }}
+        activeKey="agent"
+        cta={{ label: t.nav.talkToAgent, href: headerCtaHref, shortcut: "f" }}
       />
 
       <main id="main" aria-label={t.a11y.mainContent}>

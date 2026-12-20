@@ -13,30 +13,35 @@ same viewports as the production build.
 
 ## Deliberate departures from the reference
 
-- **Portrait** — the reference uses a stock photo. The build ships the
-  production `portrait-loop.webm` loop inside the same HUD card (`IA // MATRIX`,
-  `STATUS: ONLINE`), so no mock photo is committed.
-- **Header** — the reference advertises four nav items; the real site has seven
-  destinations, all carrying their keycap (`V C S E R P B`) plus the hero's
-  primary action (`F` → `#contact`). Every keycap is a working shortcut
-  (`NavShortcuts`), not decoration.
-- **Hero proof band** — the three claims strip stays below the CTAs: it is a
-  repository contract (`home-overview.spec.ts`) and the only numbers a reader is
-  guaranteed to see above the fold.
+- **Portrait** — the reference uses a stock photo. The build ships the owner's
+  own portrait (`portrait-1280.webp` + loop video) inside the reference's HUD
+  card (`[ MARCELINO SANDRONI ]`, `STATUS: ONLINE`, `IA // MATRIX`).
+- **Header rail on a phone** — the reference hides its main navigation below
+  `md`; the build keeps the four links, so they get their own scrollable row and
+  the rail's lime CTA is desktop-only (the hero's WhatsApp button is the mobile
+  conversion path).
+- **Owner control** — the reference lists three utility controls (audio, theme,
+  language); the build keeps its fourth (owner lock) beside them at the same size.
+- **Narrative years** — the hero paragraph spells both career periods
+  (`2005–2020`, `2021–2026`); the unit contract requires every claim to carry its
+  arithmetic window.
 - **Contact band** — the reference's static contact list is replaced by the
   briefing gateway already in the repo (WhatsApp / e-mail + 5-field structured
   briefing drawer).
 
-## What the parity pass changed
+## What this parity pass changed
 
-- Hero `<h1>` typewriter (`HeroHeadline`): server-renders the full sentence
-  (`sr-only`, name + headline) and rotates the closing phrase client-side,
-  respecting `prefers-reduced-motion`.
-- Header: keycap shortcuts on every nav item, working single-key navigation,
-  and the lime primary CTA on `md+`.
-- Section headings: lime accents on the executive core (`arquitetura distribuída
-  resiliente`) and the applied-AI band (`Contratos Rígidos, Telemetria & Swarms
-  Autônomos`); full-spectrum header is a two-column heading + note, as in the
-  reference.
-- `.hero-title` and the owner's name in the `<h1>` restored (contract asserted
-  by `pdf-download.spec.ts`).
+- **Header** — back to the reference's rail: four prime destinations only
+  (`Agente` A, `Currículo` C, `Blog` B, `Projetos` P), active item as a lime pill
+  with the pulsing dot, utilities (`Audio` bars + `[M]`, theme `T`, owner lock,
+  language) and the lime CTA `Falar com o Agente` `F`. The per-section anchors
+  are gone from the rail; the rail is a map of the site, not a table of contents.
+- **Hero** — eyebrow pill, typewriter `<h1>` (server-rendered full sentence,
+  caret inline and scaling with the type), narrative, WhatsApp primary (`W`) +
+  `Sobre` secondary (`J` `↓` → `#kpis`), then the channel row
+  `↗ GitHub · ↗ LinkedIn · ↗ E-mail | Modalidades: CLT / PJ · Remoto`.
+  The role line and the three-figure proof band left the hero: the reference has
+  neither, the claims live in the KPI matrix the secondary button scrolls to.
+- **Specs** — `home-redesign`, `home-overview` and `dev-environment` e2e assert
+  the four-item rail, the keycaps, the WhatsApp CTA, the channel row and the
+  absence of the proof band.

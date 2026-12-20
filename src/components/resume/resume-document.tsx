@@ -1,8 +1,9 @@
 import { CaseStudyGallery } from "@/components/resume/case-study-gallery";
 import { SiteHeader } from "@/components/site/site-header";
+import { primarySections } from "@/components/site/primary-nav";
 import { Icon } from "@/components/ui/icon";
 import { CONTENT_PERIOD, SITE_VERSION } from "@/domain/site/site-info";
-import { blogPath, homePath } from "@/domain/site/routes";
+import { homePath } from "@/domain/site/routes";
 import { toWhatsAppHref } from "@/domain/portfolio";
 import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
 import { DEFAULT_LOCALE, toLocale, toLocaleSegment, type Locale } from "@/domain/i18n";
@@ -67,15 +68,7 @@ export async function ResumeDocument({
    * is reached by scrolling, so it is not a nav entry — otherwise "Overview"
    * would appear twice with two different targets.
    */
-  const sections = [
-    { key: "overview", label: t.nav.home, href: homePath(locale) },
-    { key: "contact", label: t.nav.contact, href: homePath(locale) },
-    { key: "stack", label: t.nav.arsenal, href: "#skills" },
-    { key: "experience", label: t.nav.experience, href: "#experience" },
-    { key: "resume", label: t.nav.resume, href: "#summary" },
-    { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
-    { key: "writing", label: t.nav.blog, href: blogPath(locale) },
-  ];
+  const sections = primarySections(locale, t);
 
   return (
     <>
@@ -104,6 +97,7 @@ export async function ResumeDocument({
         locale={locale}
         t={t}
         sections={sections}
+        activeKey="resume"
         brandHref={homePath(locale)}
       />
 

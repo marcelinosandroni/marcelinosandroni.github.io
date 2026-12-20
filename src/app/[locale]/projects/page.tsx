@@ -5,6 +5,7 @@ import { ContactGatewaySection } from "@/components/home/contact-gateway";
 import { ProjetosList } from "@/components/projetos/ProjetosList";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { primarySections } from "@/components/site/primary-nav";
 import {
   LOCALE_SEGMENTS,
   getAlternateLanguageMap,
@@ -12,7 +13,6 @@ import {
   toLocale,
   toOpenGraphLocale,
 } from "@/domain/i18n";
-import { homePath, resumePath } from "@/domain/site/routes";
 import { getResumeContent } from "@/infrastructure/content";
 import { getHomeContent } from "@/infrastructure/content/home";
 import { getDictionary } from "@/i18n";
@@ -71,15 +71,7 @@ export default async function Page({
   const host = headersList.get("host") ?? "";
   const isDev = host === "dev.marcelinosandroni.com";
 
-  const sections = [
-    { key: "overview", label: t.nav.home, href: homePath(locale) },
-    { key: "contact", label: t.nav.contact, href: `#${home.contact.id}` },
-    { key: "stack", label: t.nav.arsenal, href: `#${home.stack.id}` },
-    { key: "experience", label: t.nav.experience, href: `#${home.trackRecord.id}` },
-    { key: "resume", label: t.nav.resume, href: resumePath(locale) },
-    { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
-    { key: "writing", label: t.nav.blog, href: `/${locale}/blog` },
-  ];
+  const sections = primarySections(locale, t);
 
   return (
     <>
@@ -90,7 +82,7 @@ export default async function Page({
         {t.a11y.skipToContent}
       </a>
 
-      <SiteHeader locale={locale} t={t} sections={sections} />
+      <SiteHeader locale={locale} t={t} sections={sections} activeKey="projects" />
 
       <main id="main" aria-label={t.a11y.mainContent}>
         <div className="mx-auto w-full max-w-[1320px] px-margin pb-space-xl pt-space-xl md:px-margin-tablet lg:px-margin-desktop lg:pb-space-2xl lg:pt-space-2xl">

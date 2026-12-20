@@ -58,26 +58,12 @@ test.describe("Dev Environment", () => {
     const headerNav = page.locator("#site-header nav");
     await expect(headerNav).toBeVisible();
 
-    // Verifica que os itens existem na ordem correta
-    await expect(
-      headerNav.locator("a:has-text('Visão geral')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Contato')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Stack')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Experiência')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Currículo')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Projetos')").first(),
-    ).toBeVisible();
-    // Cheatsheet não está mais no header — virou projeto em /projects.
+    // The Stitch 469b rail: four destinations, no per-section anchors.
+    await expect(headerNav.locator("a")).toHaveCount(4);
+    await expect(headerNav.locator("a").nth(0)).toContainText("Agente");
+    await expect(headerNav.locator("a").nth(1)).toContainText("Currículo");
+    await expect(headerNav.locator("a").nth(2)).toContainText("Blog");
+    await expect(headerNav.locator("a").nth(3)).toContainText("Projetos");
   });
 
   test("navigation menu has correct order (en-US)", async ({ page }) => {
@@ -86,25 +72,11 @@ test.describe("Dev Environment", () => {
     const headerNav = page.locator("#site-header nav");
     await expect(headerNav).toBeVisible();
 
-    await expect(
-      headerNav.locator("a:has-text('Overview')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Contact')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Stack')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Experience')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Resume')").first(),
-    ).toBeVisible();
-    await expect(
-      headerNav.locator("a:has-text('Projects')").first(),
-    ).toBeVisible();
-    // Cheatsheet não está mais no header — virou projeto em /projects.
+    await expect(headerNav.locator("a")).toHaveCount(4);
+    await expect(headerNav.locator("a").nth(0)).toContainText("Agent");
+    await expect(headerNav.locator("a").nth(1)).toContainText("Resume");
+    await expect(headerNav.locator("a").nth(2)).toContainText("Blog");
+    await expect(headerNav.locator("a").nth(3)).toContainText("Projects");
   });
 
   // Cheatsheet saiu do header e da vitrine; o link .dev é coberto por

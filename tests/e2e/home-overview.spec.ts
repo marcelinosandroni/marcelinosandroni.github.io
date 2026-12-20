@@ -104,16 +104,17 @@ test.describe("Home executive overview", () => {
      * then the figures that answer whether to keep reading. The combined total
      * still appears on the KPI tile, labelled as combined.
      */
-    await expect(hero).toContainText("2005");
-    await expect(hero).toContainText("2021");
     await expect(hero).toContainText(/fifteen years/i);
     await expect(hero).toContainText(/six years/i);
 
-    // The proof band: three claims, each with the scope that makes it defensible.
-    await expect(hero.locator("li")).toHaveCount(3);
-    await expect(hero).toContainText("R$ 24M/yr");
-    await expect(hero).toContainText("100M msgs/day");
-    await expect(hero).toContainText("15min");
+    // The Stitch 469b hero carries no proof band — the figures belong to the KPI
+    // matrix that the "About" button scrolls to — and its channel row lists the
+    // three reachable profiles plus the availability line.
+    await expect(hero.locator("li")).toHaveCount(0);
+    await expect(hero.getByRole("link", { name: /github/i })).toBeVisible();
+    await expect(hero.getByRole("link", { name: /linkedin/i })).toBeVisible();
+    await expect(hero.getByRole("link", { name: /e-mail/i })).toBeVisible();
+    await expect(hero).toContainText("Engagement: CLT / PJ · Remote");
   });
 
   test("groups the arsenal into exactly the six strategic fronts", async ({ page }) => {
