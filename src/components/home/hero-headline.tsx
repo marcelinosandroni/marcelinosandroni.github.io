@@ -94,18 +94,25 @@ export function HeroHeadline({ name, lead, tail, alternates }: HeroHeadlineProps
   return (
     <h1
       id="hero-heading"
-      className="flex flex-wrap items-baseline gap-x-2 text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
+      /*
+       * Inline flow, not flex: as a flex item the caret wrapped onto a line of its
+       * own whenever the last phrase filled the row, which read as a stray block
+       * under the headline on a phone. Inline, the caret always sits right after
+       * the last character — and it scales with the type via `em`, so the three
+       * breakpoints need no separate heights.
+       */
+      className="hero-title text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
     >
       <span className="sr-only">
         {name}. {lead} {tail}
       </span>
-      <span aria-hidden="true">{lead}</span>
+      <span aria-hidden="true">{lead}{" "}</span>
       <span aria-hidden="true" className="text-primary-container">
         {phrase}
       </span>
       <span
         aria-hidden="true"
-        className="home-caret inline-block h-7 w-2 shrink-0 self-center bg-primary-container sm:h-9 sm:w-2.5 lg:h-11"
+        className="home-caret ml-1 inline-block h-[0.82em] w-[0.32em] bg-primary-container align-baseline"
       />
     </h1>
   );

@@ -174,8 +174,9 @@ export function SoundtrackToggle({ labels }: { labels: SoundtrackToggleLabels })
       disabled={isWorking}
       aria-pressed={isOn}
       data-click={isOn ? "soundtrack-off" : "soundtrack-on"}
+      data-shortcut="m"
       title={isOn ? labels.stop : labels.start}
-      className="header-control gap-space-xs disabled:opacity-60"
+      className="header-control disabled:opacity-60"
     >
       {/*
         Two different notes rather than a speaker with and without its waves.
@@ -187,6 +188,17 @@ export function SoundtrackToggle({ labels }: { labels: SoundtrackToggleLabels })
         states means the current state is legible without relying on colour.
       */}
       <span aria-hidden="true">{isOn ? "♫" : "♪"}</span>
+      <span aria-hidden="true" className="hidden font-sans text-[11px] font-medium xl:inline">
+        Audio
+      </span>
+      <span aria-hidden="true" className="ml-0.5 hidden h-3 items-end gap-0.5 sm:flex">
+        <span className="h-2 w-0.5 bg-primary-container/60" />
+        <span className={isOn ? "h-3 w-0.5 animate-pulse bg-primary-container" : "h-3 w-0.5 bg-primary-container/60"} />
+        <span className="h-1.5 w-0.5 bg-primary-container/60" />
+      </span>
+      <kbd aria-hidden="true" className="ml-0.5 hidden font-mono text-[10px] font-semibold leading-none text-text-muted sm:inline">
+        [M]
+      </kbd>
       <span className="sr-only">{isOn ? labels.stop : labels.start}</span>
     </button>
   );

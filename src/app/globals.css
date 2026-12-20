@@ -498,7 +498,7 @@
      other component classes, and the build fails outright on one. */
   .language,
   .header-control {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center border border-border-subtle bg-surface-overlay px-2 py-1 font-label-mono text-label-mono text-text-secondary transition-colors;
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface-overlay px-2 py-1 font-label-mono text-label-mono text-text-secondary transition-colors;
   }
 
   /* The locale switcher carries a language pair, so it needs the room. */
@@ -564,7 +564,7 @@
      ========================================================================== */
 
   .header-control {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center border border-border-subtle bg-surface-overlay px-2 py-1 font-label-mono text-label-mono text-text-secondary transition-colors;
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface-overlay px-2 py-1 font-label-mono text-label-mono text-text-secondary transition-colors;
   }
 
   /* The hover is a fill, not just a colour change: at this size a border tint

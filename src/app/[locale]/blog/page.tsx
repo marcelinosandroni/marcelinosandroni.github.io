@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BlogIndex } from "@/components/blog/blog-index";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { primarySections } from "@/components/site/primary-nav";
 import {
   LOCALE_SEGMENTS,
   getAlternateLanguageMap,
@@ -10,7 +11,6 @@ import {
   toLocale,
   toOpenGraphLocale,
 } from "@/domain/i18n";
-import { homePath, resumePath } from "@/domain/site/routes";
 import { getResumeContent } from "@/infrastructure/content";
 import { getHomeContent } from "@/infrastructure/content/home";
 import { getListArticles } from "@/infrastructure/repositories";
@@ -66,12 +66,7 @@ export default async function Page({ params }: PageProps<"/[locale]/blog">) {
   const resume = getResumeContent(locale);
   const articles = await (await getListArticles()).execute({ locale });
 
-  const sections = [
-    { key: "overview", label: t.nav.home, href: homePath(locale) },
-    { key: "resume", label: t.nav.resume, href: resumePath(locale) },
-    { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
-    { key: "writing", label: t.nav.blog, href: `/${LOCALE_SEGMENTS[locale]}${SUFFIX}` },
-  ];
+  const sections = primarySections(locale, t);
 
   return (
     <>
@@ -82,7 +77,7 @@ export default async function Page({ params }: PageProps<"/[locale]/blog">) {
         {t.a11y.skipToContent}
       </a>
 
-      <SiteHeader locale={locale} t={t} sections={sections} />
+      <SiteHeader locale={locale} t={t} sections={sections} activeKey="writing" />
 
       <main
         id="main"

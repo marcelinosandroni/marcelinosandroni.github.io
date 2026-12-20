@@ -49,7 +49,8 @@ export type IconName =
   | "arrow-back"
   | "download"
   | "globe"
-  | "github";
+  | "github"
+  | "sparkle";
 
 /**
  * Relative emphasis of a KPI statistic. Mirrors the reference KPI matrix, where

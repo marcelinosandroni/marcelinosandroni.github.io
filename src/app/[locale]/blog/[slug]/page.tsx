@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArticlePage } from "@/components/blog/article-page";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { primarySections } from "@/components/site/primary-nav";
 import { ArticleNotFoundError } from "@/application/blog";
 import {
   LOCALE_SEGMENTS,
@@ -15,7 +16,6 @@ import {
 } from "@/domain/i18n";
 import { ArticleSlug, InvalidArticleSlugError } from "@/domain/blog";
 import { SITE_AUTHOR, SITE_URL } from "@/domain/site/site-info";
-import { homePath, resumePath } from "@/domain/site/routes";
 import { getResumeContent } from "@/infrastructure/content";
 import { getHomeContent } from "@/infrastructure/content/home";
 import { getArticle, getListArticles } from "@/infrastructure/repositories";
@@ -116,12 +116,7 @@ export default async function Page({ params }: PageProps<"/[locale]/blog/[slug]"
   const home = getHomeContent(locale);
   const resume = getResumeContent(locale);
 
-  const sections = [
-    { key: "overview", label: t.nav.home, href: homePath(locale) },
-    { key: "resume", label: t.nav.resume, href: resumePath(locale) },
-    { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
-    { key: "writing", label: t.nav.blog, href: `/${LOCALE_SEGMENTS[locale]}${SUFFIX}` },
-  ];
+  const sections = primarySections(locale, t);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -147,7 +142,7 @@ export default async function Page({ params }: PageProps<"/[locale]/blog/[slug]"
         {t.a11y.skipToContent}
       </a>
 
-      <SiteHeader locale={locale} t={t} sections={sections} />
+      <SiteHeader locale={locale} t={t} sections={sections} activeKey="writing" />
 
       <main
         id="main"
