@@ -86,9 +86,10 @@ test.describe("Home executive overview", () => {
     await page.goto("/en-us");
 
     await expect(page.locator("#kpis article")).toHaveCount(4);
-    await expect(page.locator("#kpis")).toContainText("R$ 24M/YEAR");
-    await expect(page.locator("#kpis")).toContainText("-83%");
-    await expect(page.locator("#kpis")).toContainText("21 years");
+    await expect(page.locator("#kpis")).toContainText("R$ 24M");
+    await expect(page.locator("#kpis")).toContainText("100M+");
+    await expect(page.locator("#kpis")).toContainText("-95%");
+    await expect(page.locator("#kpis")).toContainText("+10x");
   });
 
   test("states both career periods, and leads the hero with the claims", async ({ page }) => {

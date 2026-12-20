@@ -132,13 +132,21 @@ export type HomeHero = {
 
 export type HomeKpi = {
   id: string;
+  /** Eyebrow above the figure, e.g. `RETORNO DIRETO // ROI`. */
   label: string;
+  /** Audit badge, e.g. `01 / AUDIT`. */
+  index: string;
   value: string;
+  /** Unit suffix printed next to the figure, e.g. `/ano`. */
+  unit: string;
+  /** Card title — the outcome the figure buys. */
+  title: string;
   scale: StatScale;
   description: string;
+  /** The two-row proof strip under the card (label/value). */
+  facts: HomeFact[];
   icon: IconName;
   accent: AccentTone;
-  footnote: { label: string; value: string };
 };
 
 export type HomeSectionHeader = {
@@ -150,6 +158,10 @@ export type HomeSectionHeader = {
 
 export type HomeKpiSection = HomeSectionHeader & {
   id: string;
+  /** Second line of the heading, accented (Stitch reference: "Impacto real nos negócios"). */
+  titleAccent: string;
+  /** Audit note printed under the section note. */
+  audit: HomeFact;
   items: HomeKpi[];
 };
 
@@ -162,8 +174,19 @@ export type HomeStackCluster = {
   items: string[];
 };
 
+/**
+ * Maturity levels of the arsenal filter. The first entry (`all`) restores the
+ * neutral state; the rest dim the chips outside that level.
+ */
+export type HomeStackMaturity = {
+  id: string;
+  label: string;
+  hint: string;
+};
+
 export type HomeStackSection = HomeSectionHeader & {
   id: string;
+  filter: { label: string; levels: HomeStackMaturity[] };
   clusters: HomeStackCluster[];
 };
 
@@ -251,6 +274,28 @@ export type HomeContact = {
   };
   /** Pre-addressed email draft. See `whatsapp.message` for the placeholder rule. */
   brief: { ctaLabel: string; subject: string; bodyTemplate: string };
+  /**
+   * The structured briefing drawer (Stitch reference §10). Opened by the brief
+   * launcher; composes the email draft from five fields. Nothing is posted from
+   * the page — the drawer only builds the mailto and a copyable text.
+   */
+  briefing: {
+    title: string;
+    subtitle: string;
+    name: { label: string; placeholder: string };
+    contact: { label: string; placeholder: string };
+    type: { label: string; options: string[] };
+    scope: { label: string; placeholder: string };
+    timeline: { label: string; options: string[] };
+    response: HomeFact;
+    submitLabel: string;
+    copyLabel: string;
+    copiedLabel: string;
+    closeLabel: string;
+    textLabel: string;
+    /** Body template; `{name}`, `{contact}`, `{type}`, `{scope}`, `{timeline}`. */
+    template: string;
+  };
 };
 
 export type HomeFooter = {

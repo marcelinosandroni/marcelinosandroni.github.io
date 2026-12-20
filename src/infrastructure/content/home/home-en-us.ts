@@ -23,14 +23,14 @@ export const homeContentEnUS: HomeContent = {
   locale: "en-US",
 
   hero: {
-    statusPill: "Open to senior engineering and tech lead roles",
+    statusPill: "SYSTEMS ARCHITECT & FULL-SPECTRUM AGENT",
     name: "Marcelino Sandroni Dias",
     headlineLead: "Systems Engineering and",
     headlineAccent: "Artificial Intelligence",
     headlineTail: "with Balance-Sheet Returns.",
     role: "Senior Software Engineer & Tech Lead",
     narrative:
-      "Six years writing software (2021–2026), on top of fifteen years in corporate financial governance (2005–2020). I work end to end across architecture, backend, frontend and DevOps — Go, distributed systems, ClickHouse, Kafka and Kubernetes at fintech scale — and I lead the teams that ship it. The accounting background is not a detour: it is why I can price compute cost and operational risk as a balance-sheet liability instead of guessing.",
+      "Software & AI Engineer pairing fifteen years of corporate financial governance (2005–2020) with six years of distributed systems and production AI (2021–2026). I work from architectural design to the inference cluster, with technical precision and EBITDA impact.",
     metaDescription:
       "Senior Software Engineer and Tech Lead: Go, distributed systems, ClickHouse and Kafka at fintech scale. R$ 24M/year in contract value rescued, 100M telemetry events/day, deploys cut from 4h to 15min.",
     primaryAction: {
@@ -40,9 +40,9 @@ export const homeContentEnUS: HomeContent = {
     },
     secondaryAction: {
       label: "About",
-      href: "#arquitetura",
+      href: "#kpis",
     },
-    availability: "Available for senior engineer and tech lead roles",
+    availability: "Engagement: CLT / PJ · Remote",
     proof: [
       { id: "contractValueSaved", label: "Revenue protected" },
       { id: "messagesPerDay", label: "Scale handled" },
@@ -95,53 +95,82 @@ export const homeContentEnUS: HomeContent = {
 
   kpis: {
     id: "kpis",
-    kicker: "// IMPACT",
-    title: "What the engineering was worth",
-    note: "Capital protected, scale absorbed, and the operational cost of shipping removed. Every figure below is on the resume with the detail behind it.",
+    kicker: "01 // AUDITABLE RESULTS MATRIX • ROI & GOVERNANCE",
+    title: "What the engineering was worth:",
+    titleAccent: "Real business impact",
+    note: "Capital protected, scale absorbed and operational risk mitigated before it became a cost on the balance sheet.",
+    audit: {
+      label: "AUDITED:",
+      value: "Figures validated in production and referenced on the resume.",
+    },
     items: [
       {
-        id: "track",
-        label: "COMBINED EXPERIENCE",
-        value: "21 years",
+        id: "contractValue",
+        label: "DIRECT RETURN // ROI",
+        index: "01 / AUDIT",
+        value: "R$ 24M",
+        unit: "/year",
+        title: "Protected Revenue & FinOps",
         scale: "monumental",
         description:
-          "15 years of corporate financial governance (2005–2020) plus 6 years of software engineering (2021–2026). The accounting background is what lets me price compute cost and operational risk as balance-sheet liability.",
+          "Public and private contracts saved from sanctions by restructuring critical software, governing data and removing cloud waste.",
+        facts: [
+          { label: "SCOPE", value: "Governments & CCOs" },
+          { label: "STATUS", value: "100% SLA Audited" },
+        ],
         icon: "account",
         accent: "primary",
-        footnote: { label: "MONTH-END", value: "30→5 DAYS (-83%)" },
       },
       {
         id: "throughput",
-        label: "BACKEND CORE",
+        label: "DISTRIBUTED THROUGHPUT",
+        index: "02 / SCALE",
         value: "100M+",
+        unit: "msgs/day",
+        title: "Scale in Production Without Bottlenecks",
         scale: "monumental",
         description:
-          "Telemetry messages processed per day across distributed pipelines, with Apache Kafka partitioning, ClickHouse columnar storage and p99 edge latency under 10ms.",
+          "Telemetry pipeline on partitioned Apache Kafka with ClickHouse columnar storage, processing hundreds of events per second at stable latency.",
+        facts: [
+          { label: "LATENCY", value: "p99 < 10ms" },
+          { label: "INFRA", value: "Kafka + ClickHouse" },
+        ],
         icon: "server",
         accent: "secondary",
-        footnote: { label: "PROTECTED REVENUE", value: "R$ 24M/YEAR" },
       },
       {
         id: "platform",
-        label: "DEVOPS & CLOUD",
+        label: "DEVOPS & RESILIENCE",
+        index: "03 / SRE",
         value: "-95%",
+        unit: "Deploy Time",
+        title: "Cost Optimization & CI/CD",
         scale: "monumental",
         description:
-          "Deploy time cut from 4 hours to 15 minutes, with automatic rollback in under 2 minutes, 80% fewer production incidents and infrastructure as code across AWS, Azure and GCP.",
+          "Deploy windows cut from 4 hours to 15 minutes with automated pipelines, zero downtime and up to 50% lower monthly cloud cost.",
+        facts: [
+          { label: "ROLLBACK", value: "< 2 min automated" },
+          { label: "COST", value: "-50% on AWS" },
+        ],
         icon: "cloud",
         accent: "primary",
-        footnote: { label: "DEPLOY", value: "4H → 15MIN" },
       },
       {
         id: "ai",
-        label: "ARTIFICIAL INTELLIGENCE",
-        value: "100%",
+        label: "AI & AUTOMATION",
+        index: "04 / AGENTS",
+        value: "+10x",
+        unit: "Performance",
+        title: "AI & Agent Engineering",
         scale: "monumental",
         description:
-          "100% accuracy on license-plate recognition with computer vision, alongside enterprise RAG, pgvector similarity search and TensorRT-optimized real-time video inference.",
+          "10x faster processing after moving MySQL to ClickHouse with Databricks ETL, alongside autonomous swarms, contextual RAG pipelines and TensorRT inference for critical operations.",
+        facts: [
+          { label: "AUTONOMY", value: "RAG + Multi-LLM" },
+          { label: "ACCURACY", value: "100% at the Edge (CV)" },
+        ],
         icon: "cpu",
         accent: "secondary",
-        footnote: { label: "RECALL", value: "100% PROD" },
       },
     ],
   },
@@ -154,19 +183,10 @@ export const homeContentEnUS: HomeContent = {
     kicker: "// EXECUTIVE CORE: HOW I ARCHITECT CRITICAL SYSTEMS & AI AT SCALE",
     title: "Accounting rigor as the engine of resilient distributed architecture",
     note: "Fifteen years of corporate financial governance and audit on top of six years of distributed software engineering and production AI. Here, technical debt is not a metaphor: it is a balance-sheet liability with compound interest payable in latency, infrastructure and EBITDA.",
-    paragraphs: [
-      {
-        index: "01",
-        text: "Most failures in mission-critical systems do not come from unfamiliar algorithms but from a missing discipline of capital. Oversized architectures waste cloud spend; poorly drawn microservices create relational contention and contract-cancellation risk.",
-      },
-      {
-        index: "02",
-        text: "I took over a public contract weeks away from cancellation, mapped 47 critical defects in 48 hours and shipped daily hotfixes to production until the accuracy gap closed — R$ 24M/year in annual contract value rescued from cancellation.",
-      },
-    ],
+    paragraphs: [],
     convergence: {
       title: "The Capital ↔ Code Convergence",
-      body: "Technical debt enters the balance sheet as a liability: cloud cost growing without revenue, latency turning into SLA penalties, incidents turning into cancellations. That is why every architecture decision here is written with the number it protects.",
+      body: "Most failures in mission-critical systems do not come from unfamiliar algorithms but from a missing discipline of capital. Oversized architectures waste cloud spend; poorly drawn microservices create relational contention and contract-cancellation risk.",
       facts: [
         { label: "CONVERGENCE", value: "15 years finance + 6 years systems" },
         { label: "TECHNICAL DEBT", value: "Auditable balance-sheet liability" },
@@ -188,7 +208,7 @@ export const homeContentEnUS: HomeContent = {
         { index: "STAGE 05", name: "C-Level Cockpit", metric: "Sub-second sync", tag: "Realtime FinOps" },
       ],
       flowLabel: "// REALTIME EXECUTION FLOW:",
-      flow: "Events arrive through a partitioned Kafka broker with dynamic-balancing consumers. Go workers handle sanitization, deduplication and deterministic routing. Semantic indexing runs in pgvector in parallel with sub-second analytical consolidation in ClickHouse, feeding executive dashboards with no relational contention.",
+      flow: "Events arrive through a partitioned Kafka broker keyed by public contract and dynamic-balancing consumers. Go-compiled workers handle sanitization, deduplication and deterministic routing. Semantic indexing runs in pgvector alongside sub-second analytical consolidation in ClickHouse, feeding executive dashboards with no relational contention.",
     },
   },
 
@@ -196,7 +216,18 @@ export const homeContentEnUS: HomeContent = {
     id: "arsenal",
     kicker: "// TECH STACK",
     title: "Six strategic fronts, one decision per problem",
-    note: "Closed categories, traceable to the resume. Every technology listed here appears on the resume.",
+    note: "Specialized categories aligned with executive engineering. Every technology listed reflects real production use on critical systems, with architectural rigor and technical depth.",
+    filter: {
+      label: "FILTER BY MATURITY:",
+      levels: [
+        { id: "all", label: "All", hint: "100%" },
+        { id: "junior", label: "Junior", hint: "Base" },
+        { id: "pleno", label: "Mid-level", hint: "Core" },
+        { id: "senior", label: "Senior", hint: "Production" },
+        { id: "staff", label: "Staff", hint: "Leadership" },
+        { id: "principal", label: "Principal", hint: "Architecture" },
+      ],
+    },
     clusters: [
       {
         id: "frontend",
@@ -221,7 +252,7 @@ export const homeContentEnUS: HomeContent = {
         id: "backend",
         title: "Backend Core & Execution",
         description:
-          "Go, Java Spring and .NET Core services with hexagonal architecture, DDD and deterministic production delivery.",
+          "Deep command of compiled and concurrent languages for high-throughput, fault-tolerant microservices.",
         icon: "server",
         accent: "secondary",
         items: [
@@ -239,7 +270,7 @@ export const homeContentEnUS: HomeContent = {
         id: "architecture",
         title: "Architecture, APIs & Messaging",
         description:
-          "Contract design, high-throughput messaging and resilience patterns across services and legacy systems.",
+          "Low-latency distributed patterns, transactional decoupling with partition tolerance and strict contracts.",
         icon: "code",
         accent: "primary",
         items: [
@@ -257,7 +288,7 @@ export const homeContentEnUS: HomeContent = {
         id: "data",
         title: "Data & High-Volume Stores",
         description:
-          "Relational, columnar and vector modeling with contention under control and sub-second queries.",
+          "Columnar, relational and in-memory modeling for analytics, streaming and transactional persistence with robust replication.",
         icon: "brain",
         accent: "secondary",
         items: [
@@ -273,7 +304,7 @@ export const homeContentEnUS: HomeContent = {
         id: "platform",
         title: "DevOps, Cloud & SRE",
         description:
-          "Infrastructure as code, Kubernetes orchestration, distributed observability and continuous delivery with quality gates.",
+          "Elastic containerized infrastructure, end-to-end observability and continuous delivery pipelines with cost containment.",
         icon: "cloud",
         accent: "primary",
         items: [
@@ -292,7 +323,7 @@ export const homeContentEnUS: HomeContent = {
         id: "intelligence",
         title: "Artificial Intelligence & GenAI",
         description:
-          "GenAI applied to the development cycle, context-augmented retrieval and real-time edge inference.",
+          "Production AI engineering, autonomous swarm orchestration, contextual RAG retrieval and edge inference.",
         icon: "cpu",
         accent: "secondary",
         items: [
@@ -689,7 +720,7 @@ export const homeContentEnUS: HomeContent = {
     kicker: "// CONTACT",
     title: "Let's talk about your hardest problem.",
     narrative:
-      "Describe the problem on WhatsApp and we will work it from there. If you would rather write, the brief below is already structured for you.",
+      "Describe the problem on WhatsApp and we will develop it from there. If you would rather write, the brief below is already structured for you.",
     // See the note on the Portuguese pair in `home-pt-br.ts`: new copy, marked for
     // review, and the two locales must keep promising the same thing.
     narrativeWithoutWhatsApp:
@@ -718,7 +749,7 @@ export const homeContentEnUS: HomeContent = {
         id: "location",
         label: "BASE",
         href: "https://www.google.com/maps/search/?api=1&query=Fortaleza+CE+Brazil",
-        value: "Fortaleza, CE (remote worldwide)",
+        value: "Fortaleza, CE · Remote worldwide",
         icon: "location",
         external: true,
       },
@@ -726,7 +757,7 @@ export const homeContentEnUS: HomeContent = {
         id: "response",
         label: "RESPONSE",
         href: "mailto:" + SITE_OWNER.email,
-        value: "Within 1 business day",
+        value: "Real time",
         icon: "verified",
         external: false,
         link: false,
@@ -737,10 +768,54 @@ export const homeContentEnUS: HomeContent = {
       message: WHATSAPP_MESSAGE,
     },
     brief: {
-      ctaLabel: "Open the email brief",
+      ctaLabel: "Open structured brief",
       subject: "Technical conversation — {company}",
       bodyTemplate:
         "Hello Marcelino,\n\nCompany: {company}\nScope: {scope}\n\nGoal for the conversation:\n\nDesired timeline:\n\nThank you!",
+    },
+    briefing: {
+      title: "Start a Strategic Dialogue",
+      subtitle:
+        "For technical leadership roles (Tech Lead / Principal / Staff) or high-scale architecture consulting.",
+      name: { label: "Your Name and Company / Fund", placeholder: "e.g. Ana Souza — Acme Capital" },
+      contact: {
+        label: "Your Corporate Email or WhatsApp",
+        placeholder: "you@company.com · +1 555 0...",
+      },
+      type: {
+        label: "Opportunity Type",
+        options: [
+          "Executive Role (Tech Lead / Staff)",
+          "Consulting / Ad-hoc",
+          "Architecture & AI Diagnostic",
+          "Other",
+        ],
+      },
+      scope: {
+        label: "Challenge Details / Scope",
+        placeholder: "System context, volume, deadline and what needs to be decided.",
+      },
+      timeline: {
+        label: "Timeline Estimate / Urgency",
+        options: [
+          "Immediate (within the month)",
+          "Next weeks (15 to 45 days)",
+          "Strategic Q3/Q4 Pipeline",
+          "Initial mapping only",
+        ],
+      },
+      response: {
+        label: "DIRECT RESPONSE",
+        value:
+          "Average response time: < 24 business hours | Guaranteed reply with a prior assessment of technical fit and allocation availability.",
+      },
+      submitLabel: "Send Brief by Email",
+      copyLabel: "Copy Brief Text",
+      copiedLabel: "Text copied",
+      closeLabel: "Close brief",
+      textLabel: "// TEXT",
+      template:
+        "Hello Marcelino,\n\nName/Company: {name}\nContact: {contact}\nOpportunity type: {type}\n\nChallenge / Scope:\n{scope}\n\nTimeline: {timeline}\n",
     },
   },
 

@@ -42,6 +42,8 @@ export function StatusPill({ label, tone = "primary", pulse = true }: StatusPill
 export interface SectionHeadingProps {
   kicker: string;
   title: string;
+  /** Second line of the heading, rendered accented (Stitch Redesign §1). */
+  titleAccent?: string;
   note?: string;
   /** Heading level, so the page outline stays correct at every depth. */
   level?: 2 | 3;
@@ -72,7 +74,7 @@ export function SectionKicker({ children }: SectionKickerProps) {
   );
 }
 
-export function SectionHeading({ kicker, title, note, level = 2, id }: SectionHeadingProps) {
+export function SectionHeading({ kicker, title, titleAccent, note, level = 2, id }: SectionHeadingProps) {
   const Heading = level === 2 ? "h2" : "h3";
 
   return (
@@ -81,6 +83,7 @@ export function SectionHeading({ kicker, title, note, level = 2, id }: SectionHe
         <SectionKicker>{kicker}</SectionKicker>
         <Heading id={id} className="font-headline-lg text-headline-lg text-text-primary">
           {title}
+          {titleAccent ? <span className="block text-primary-container">{titleAccent}</span> : null}
         </Heading>
       </div>
       {note ? (
@@ -99,16 +102,18 @@ export interface ChipProps {
   label: string;
   tone?: AccentTone;
   size?: "sm" | "md";
+  /** Extra classes (e.g. the arsenal maturity filter dimming a chip). */
+  className?: string;
 }
 
-export function Chip({ label, tone = "tertiary", size = "md" }: ChipProps) {
+export function Chip({ label, tone = "tertiary", size = "md", className = "" }: ChipProps) {
   const toneClasses = ACCENT_CHIP[tone];
 
   return (
     <span
       className={`inline-flex items-center rounded border font-label-mono text-label-mono uppercase ${toneClasses} ${
         size === "sm" ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1"
-      }`}
+      } ${className}`}
     >
       {label}
     </span>
