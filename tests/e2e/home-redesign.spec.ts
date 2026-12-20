@@ -380,6 +380,50 @@ test.describe("Home redesign — Stitch reference", () => {
     }
   });
 
+  test("hero: the headline keeps the full sentence and rotates its closing phrase", async ({ page }) => {
+    await page.goto("/pt-br");
+
+    const h1 = page.locator("#top h1");
+
+    /* The sentence a screen reader, a crawler and the reduced-motion reader get. */
+    await expect(h1.locator(".sr-only")).toContainText(
+      "Engenharia de Sistemas e Inteligência Artificial com Retorno em Balanço.",
+    );
+    await expect(h1.locator(".home-caret")).toHaveCount(1);
+
+    /* The visible phrase is the server-rendered first one, then it moves on. */
+    const rotating = h1.locator('[aria-hidden="true"]').nth(1);
+    await expect(rotating).toHaveText("com Retorno em Balanço.");
+    await expect
+      .poll(async () => rotating.innerText(), { timeout: 15_000, intervals: [250] })
+      .not.toBe("com Retorno em Balanço.");
+  });
+
+  test("header: keycap shortcuts are advertised and the primary action is the hero's", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/pt-br");
+
+    const header = page.locator("#site-header");
+
+    await expect(header.locator("nav kbd")).toHaveCount(7);
+    await expect(header.locator('a[data-shortcut="v"]')).toContainText("Visão geral");
+    await expect(header.locator('a[data-shortcut="b"]')).toContainText("blog");
+
+    const cta = header.locator('a[data-shortcut="f"]');
+    await expect(cta).toHaveAttribute("href", "#contact");
+    await expect(cta).toContainText("Fale comigo");
+    await expect(cta.locator("kbd")).toHaveText("F");
+  });
+
+  test("header: a shortcut key follows its link", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/pt-br");
+
+    await page.keyboard.press("b");
+
+    await expect(page).toHaveURL(/\/pt-br\/blog$/);
+  });
+
   test("keeps the band anchors reachable from the header", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/pt-br");

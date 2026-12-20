@@ -19,15 +19,17 @@ export function FullSpectrumSection({ section }: FullSpectrumSectionProps) {
   return (
     <SectionShell id={section.id} artwork={null}>
       <div className="space-y-space-xl">
-        <div className="max-w-3xl space-y-space-xs">
-          <SectionKicker>{section.kicker}</SectionKicker>
-          <h2
-            id={`${section.id}-heading`}
-            className="font-headline-lg text-headline-lg text-text-primary"
-          >
-            {section.title}
-          </h2>
-          <p className="font-body-md text-body-md text-text-secondary">{section.note}</p>
+        <div className="grid gap-space-md md:grid-cols-2 md:items-end">
+          <div className="space-y-space-xs">
+            <SectionKicker>{section.kicker}</SectionKicker>
+            <h2
+              id={`${section.id}-heading`}
+              className="font-headline-lg text-headline-lg text-text-primary"
+            >
+              {section.title}
+            </h2>
+          </div>
+          <p className="font-body-md text-body-md text-text-secondary md:pb-1">{section.note}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-space-lg md:grid-cols-2 lg:grid-cols-3">

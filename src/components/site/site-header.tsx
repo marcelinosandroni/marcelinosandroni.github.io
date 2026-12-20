@@ -5,9 +5,29 @@ import { SoundtrackToggle } from "@/components/audio/soundtrack-toggle";
 import { ScrollHeaderState } from "@/components/site/scroll-header-state";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { AdminLock } from "@/components/admin/admin-lock";
+import { NavShortcuts } from "@/components/site/nav-shortcuts";
+import { Icon } from "@/components/ui/icon";
 import { localePath } from "@/domain/site/routes";
 import type { Locale } from "@/domain/i18n";
 import type { Dictionary } from "@/i18n";
+
+/**
+ * The keycap each section link advertises.
+ *
+ * Keyed by the section's own `key`, so a route that builds its own `sections`
+ * list (blog, projects, résumé) gets the same shortcut for the same
+ * destination without passing anything extra. A section without an entry gets
+ * no keycap and no shortcut — an unlabelled key would be a guess.
+ */
+const SHORTCUT_BY_SECTION: Readonly<Record<string, string>> = {
+  overview: "v",
+  contact: "c",
+  stack: "s",
+  experience: "e",
+  resume: "r",
+  projects: "p",
+  writing: "b",
+};
 
 export interface SiteHeaderProps {
   locale: Locale;
@@ -23,6 +43,15 @@ export interface SiteHeaderProps {
    * override and not a required prop.
    */
   brandHref?: string;
+  /**
+   * The one primary action in the rail, when a route has one to offer.
+   *
+   * The reference's header ends in a lime button; on the home route that is the
+   * same "Fale comigo" the hero leads with, so the header and the hero never
+   * point at two different next steps. Other routes omit it and keep the rail
+   * as navigation only.
+   */
+  cta?: { label: string; href: string; shortcut?: string };
 }
 
 /**
@@ -48,7 +77,7 @@ export interface SiteHeaderProps {
  * Section links are plain fragment anchors, so in-page navigation works before
  * hydration and survives a JavaScript failure.
  */
-export function SiteHeader({ locale, t, sections, brandHref }: SiteHeaderProps) {
+export function SiteHeader({ locale, t, sections, brandHref, cta }: SiteHeaderProps) {
   return (
     <header
       id="site-header"
@@ -90,6 +119,27 @@ export function SiteHeader({ locale, t, sections, brandHref }: SiteHeaderProps) 
             <LocaleSwitcher locale={locale} t={t} />
           </div>
 
+          {cta ? (
+            /*
+              Desktop only: on a phone the first row already carries the brand
+              and four controls, and the rail is the one row allowed to scroll.
+              The hero's own primary button is the mobile conversion path.
+            */
+            <a
+              href={cta.href}
+              data-shortcut={cta.shortcut}
+              className="button button-primary hidden shrink-0 items-center gap-1.5 rounded-lg px-4 py-2 font-mono text-[11px] font-extrabold uppercase tracking-wide md:order-last md:inline-flex"
+            >
+              <Icon name="bolt" size={14} />
+              <span>{cta.label}</span>
+              {cta.shortcut ? (
+                <kbd className="rounded border border-on-primary-container/25 bg-on-primary-container/10 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                  {cta.shortcut.toUpperCase()}
+                </kbd>
+              ) : null}
+            </a>
+          ) : null}
+
           <nav
             aria-label={t.nav.mainNavigation}
             /*
@@ -98,24 +148,35 @@ export function SiteHeader({ locale, t, sections, brandHref }: SiteHeaderProps) 
              * trailing edge so the scroller reads as scrollable rather than as a
              * label that got cut off.
              */
-            className="nav-scroller order-last -mx-1 flex w-full min-w-0 items-center gap-space-md overflow-x-auto px-1 md:order-none md:w-auto md:flex-1 md:justify-center md:gap-space-lg"
+            className="nav-scroller order-last -mx-1 flex w-full min-w-0 items-center gap-space-md overflow-x-auto px-1 md:order-none md:w-auto md:flex-1 md:justify-center md:gap-space-md"
           >
-            {sections.map((section) => (
-              <Link
-                key={section.key}
-                href={section.href}
-                /*
-                 * `min-w-11` is stated here rather than inherited from
-                 * `.tap-target`, matching the other controls in the rail. These
-                 * labels are the shortest controls on the site — "Stack" measured
-                 * 39px across, under the 44px floor, and the failure is invisible
-                 * in review because a shorter word is exactly what causes it.
-                 */
-                className="tap-target min-w-11 shrink-0 scroll-mx-1 whitespace-nowrap font-label-mono text-label-mono uppercase tracking-widest text-text-secondary transition-colors hover:text-primary-container"
-              >
-                {section.label}
-              </Link>
-            ))}
+            {sections.map((section) => {
+              const shortcut = SHORTCUT_BY_SECTION[section.key];
+
+              return (
+                <Link
+                  key={section.key}
+                  href={section.href}
+                  data-shortcut={shortcut}
+                  /*
+                   * `min-w-11` is stated here rather than inherited from
+                   * `.tap-target`, matching the other controls in the rail. These
+                   * labels are the shortest controls on the site — "Stack" measured
+                   * 39px across, under the 44px floor, and the failure is invisible
+                   * in review because a shorter word is exactly what causes it.
+                   */
+                  className="tap-target inline-flex min-w-11 shrink-0 scroll-mx-1 items-center gap-1.5 whitespace-nowrap font-label-mono text-label-mono uppercase tracking-widest text-text-secondary transition-colors hover:text-primary-container"
+                >
+                  {section.label}
+                  {shortcut ? (
+                    /* Hidden on touch: a keycap is a promise about a keyboard. */
+                    <kbd className="hidden rounded border border-border-subtle bg-surface-raised px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-text-muted md:inline-block">
+                      {shortcut.toUpperCase()}
+                    </kbd>
+                  ) : null}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       </div>
@@ -126,6 +187,7 @@ export function SiteHeader({ locale, t, sections, brandHref }: SiteHeaderProps) 
         Server Component instead of becoming a client island for one boolean.
       */}
       <ScrollHeaderState headerId="site-header" />
+      <NavShortcuts />
     </header>
   );
 }

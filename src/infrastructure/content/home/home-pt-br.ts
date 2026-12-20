@@ -30,6 +30,11 @@ export const homeContentPtBR: HomeContent = {
     headlineLead: "Engenharia de Sistemas e",
     headlineAccent: "Inteligência Artificial",
     headlineTail: "com Retorno em Balanço.",
+    headlineAlternates: [
+      "em Escala de Produção.",
+      "com Tolerância Zero a Falhas.",
+      "do Capital ao Código Crítico.",
+    ],
     role: "Engenheiro de Software Sênior & Tech Lead",
     narrative:
       "Engenheiro de Software & IA unindo 15 anos de governança financeira corporativa (2005–2020) a 6 anos de sistemas distribuídos e IA em produção (2021–2026). Atuo do desenho arquitetural ao cluster de inferência, com precisão técnica e impacto em EBITDA.",
@@ -186,7 +191,8 @@ export const homeContentPtBR: HomeContent = {
   manifesto: {
     id: "arquitetura",
     kicker: "// NÚCLEO EXECUTIVO: COMO ARQUITETO SISTEMAS CRÍTICOS & IA EM LARGA ESCALA",
-    title: "O rigor contábil como motor de arquitetura distribuída resiliente",
+    title: "O rigor contábil como motor de",
+    titleAccent: "arquitetura distribuída resiliente",
     note: "Quinze anos de governança financeira corporativa e auditoria somados a seis anos de engenharia de software distribuído e IA em produção. Aqui, dívida técnica não é metáfora: é passivo de balanço com juros compostos calculáveis em latência, infraestrutura e EBITDA.",
     paragraphs: [],
     convergence: {
@@ -355,7 +361,8 @@ export const homeContentPtBR: HomeContent = {
   aiParadigm: {
     id: "ia-producao",
     kicker: "// PARADIGMA DE IA APLICADA: ALÉM DO CHATBOT, ENGENHARIA DETERMINÍSTICA",
-    title: "Engenharia de IA em Produção: Contratos Rígidos, Telemetria & Swarms Autônomos",
+    title: "Engenharia de IA em Produção:",
+    titleAccent: "Contratos Rígidos, Telemetria & Swarms Autônomos",
     note: "Toda chamada de modelo em sistema corporativo precisa de saída estruturada garantida, verificação determinística e teto de custo.",
     cards: [
       {

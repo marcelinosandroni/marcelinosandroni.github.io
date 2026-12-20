@@ -24,7 +24,8 @@ export function AiParadigmSection({ section }: AiParadigmSectionProps) {
             id={`${section.id}-heading`}
             className="font-headline-lg text-headline-lg text-text-primary"
           >
-            {section.title}
+            {section.title}{" "}
+            <span className="text-primary-container">{section.titleAccent}</span>
           </h2>
           <p className="font-body-md text-body-md text-text-secondary">{section.note}</p>
         </div>

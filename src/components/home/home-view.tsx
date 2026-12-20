@@ -105,7 +105,12 @@ export async function HomeView({
       {/* The arrival, for a reader who has not been here before. */}
       <FirstVisitIntro name={SITE_OWNER.introName} />
 
-      <SiteHeader locale={locale} t={t} sections={sections} />
+      <SiteHeader
+        locale={locale}
+        t={t}
+        sections={sections}
+        cta={{ label: home.hero.primaryAction.label, href: home.hero.primaryAction.href, shortcut: "f" }}
+      />
 
       <main id="main" aria-label={t.a11y.mainContent}>
         <HomeHeroSection hero={home.hero} t={t} locale={locale} />
