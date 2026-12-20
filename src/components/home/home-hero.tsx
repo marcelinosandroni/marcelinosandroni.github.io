@@ -48,8 +48,11 @@ export function HomeHeroSection({ hero, t, locale }: HomeHeroSectionProps) {
        * the decoration without creating a scroll container, so it cannot break
        * `position: sticky` further down the page.
        */
-      className="relative w-full overflow-x-clip bg-surface-base"
+      className="home-scanlines relative w-full overflow-x-clip border-b border-border-subtle bg-surface-base"
     >
+      {/* Ambient scan sweep — a single band travelling down the scanline grid. */}
+      <div aria-hidden="true" className="home-scan-sweep" />
+
       <div className="mx-auto w-full max-w-[1320px] px-margin py-space-2xl md:px-margin-tablet lg:px-margin-desktop lg:py-space-2xl">
         {/* Diffused radial backdrops — atmospheric depth only, never a hard edge. */}
         <div
@@ -75,6 +78,10 @@ export function HomeHeroSection({ hero, t, locale }: HomeHeroSectionProps) {
               {hero.headlineLead}{" "}
               <span className="text-primary-container">{hero.headlineAccent}</span>{" "}
               {hero.headlineTail}
+              <span
+                aria-hidden="true"
+                className="home-caret ml-1.5 inline-block h-[0.85em] w-2 translate-y-[0.08em] bg-primary-container align-middle md:w-2.5"
+              />
             </h1>
 
             <p className="font-editorial-quote text-editorial-quote hero-title italic text-text-secondary">
@@ -142,7 +149,7 @@ export function HomeHeroSection({ hero, t, locale }: HomeHeroSectionProps) {
               */}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-space-lg gap-y-space-sm pt-space-md font-label-mono text-label-mono text-text-muted">
+            <div className="flex flex-wrap items-center gap-x-space-lg gap-y-space-sm border-t border-border-subtle pt-space-md font-label-mono text-label-mono text-text-muted">
               <span className="flex items-center gap-space-xs">
                 <Icon name="verified" size={16} className="text-secondary" />
                 <span className="text-text-secondary">{hero.availability}</span>

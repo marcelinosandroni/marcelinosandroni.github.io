@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { SectionShell } from "@/components/home/section-shell";
+import { SectionKicker } from "@/components/ui";
 import { ACCENT_TEXT, Icon } from "@/components/ui/icon";
 import { toLocaleSegment, type Locale } from "@/domain/i18n";
 import type { HomeBlogSection } from "@/domain/portfolio";
@@ -29,13 +30,11 @@ export function BlogPreviewSection({ section, locale, t }: BlogPreviewSectionPro
     <SectionShell id={section.id} artwork={{ section: "blog", placement: "corner-top-left" }}>
       <div className="space-y-space-xl">
         <div className="flex flex-col justify-between gap-space-md md:flex-row md:items-end">
-          <div>
-            <span className="font-label-mono text-label-mono uppercase tracking-widest text-primary-container">
-              {section.kicker}
-            </span>
+          <div className="space-y-space-xs">
+            <SectionKicker>{section.kicker}</SectionKicker>
             <h2
               id={`${section.id}-heading`}
-              className="mt-space-xs font-headline-lg text-headline-lg text-text-primary"
+              className="font-headline-lg text-headline-lg text-text-primary"
             >
               {section.title}
             </h2>
@@ -53,7 +52,7 @@ export function BlogPreviewSection({ section, locale, t }: BlogPreviewSectionPro
           {items.map((item) => (
             <article
               key={item.slug}
-              className="group relative flex flex-col justify-between rounded-xl bg-surface-raised p-space-xl transition-colors duration-300 hover:bg-surface-raised/80"
+              className="home-card group relative flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-raised p-space-xl"
             >
               <div className="space-y-space-sm">
                 <div className="flex items-center justify-between font-label-mono text-label-mono text-text-muted">

@@ -55,11 +55,12 @@ function KpiCard({ kpi }: { kpi: HomeKpi }) {
 
   return (
     <article
-      className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-raised p-space-lg shadow-lg transition-shadow duration-300 hover:shadow-primary-container/5"
+      className="home-card group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-raised p-space-lg shadow-lg"
     >
       <div className="space-y-space-md">
         <div className="flex items-center justify-between gap-space-sm">
-          <span className="font-label-mono text-label-mono uppercase text-text-muted">
+          <span className="flex items-center gap-space-xs font-label-mono text-label-mono uppercase text-text-muted">
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
             {kpi.label}
           </span>
           <Icon name={kpi.icon} size={20} className={`shrink-0 ${accent}`} />
@@ -78,9 +79,9 @@ function KpiCard({ kpi }: { kpi: HomeKpi }) {
         <p className="font-body-sm text-body-sm text-text-secondary">{kpi.description}</p>
       </div>
 
-      <div className="mt-space-md flex items-center justify-between gap-space-sm rounded bg-surface-overlay/50 p-space-xs font-label-mono text-label-mono text-text-muted">
+      <div className="mt-space-md flex items-center justify-between gap-space-sm border-t border-border-subtle pt-space-sm font-label-mono text-[10px] text-text-muted">
         <span className="truncate">{kpi.footnote.label}</span>
-        <span className={`shrink-0 text-[10px] font-bold ${accent}`}>{kpi.footnote.value}</span>
+        <span className={`shrink-0 font-bold ${accent}`}>{kpi.footnote.value}</span>
       </div>
     </article>
   );

@@ -360,4 +360,25 @@ test.describe("Home executive overview", () => {
     await skip.focus();
     await expect(skip).toBeVisible();
   });
+
+  /**
+   * The Stitch reference's three surface treatments: the hero scanline grid with
+   * its ambient sweep, the pill kicker opening every band, and the hover-glow
+   * card treatment on the KPI, track-record and blog tiles.
+   */
+  test("applies the executive surface treatments to the home bands", async ({ page }) => {
+    await page.goto("/en-us");
+
+    await expect(page.locator("#top")).toHaveClass(/home-scanlines/);
+    await expect(page.locator("#top .home-scan-sweep")).toHaveAttribute("aria-hidden", "true");
+
+    for (const id of ["kpis", "arsenal", "experience", "leadership", "blog", "contact"]) {
+      await expect(page.locator(`#${id} [data-section-kicker]`), id).toHaveCount(1);
+    }
+
+    await expect(page.locator("#kpis article.home-card")).toHaveCount(4);
+    await expect(page.locator("#experience article.home-card")).toHaveCount(5);
+    await expect(page.locator("#blog article.home-card")).toHaveCount(4);
+    await expect(page.locator("#contact .home-card.home-scanlines")).toHaveCount(1);
+  });
 });
