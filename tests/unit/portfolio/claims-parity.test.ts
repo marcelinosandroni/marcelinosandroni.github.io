@@ -150,10 +150,12 @@ describe("career claims: the home page quotes the claims module", () => {
 
       // `24M` in the compact form the hero and KPIs actually use.
       const compact = `${value / 1_000_000}M`;
-      const kpiFootnotes = home.kpis.items.map((kpi) => kpi.footnote.value);
+      const kpiText = home.kpis.items
+        .map((kpi) => [kpi.value, kpi.description, ...kpi.facts.map((fact) => fact.value)].join(" "))
+        .join(" ");
 
       expect(
-        home.hero.narrative.includes(compact) || kpiFootnotes.some((note) => note.includes(compact)),
+        home.hero.narrative.includes(compact) || kpiText.includes(compact),
         locale,
       ).toBe(true);
     });

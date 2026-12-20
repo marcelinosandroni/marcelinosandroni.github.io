@@ -80,7 +80,7 @@ export async function HomeView({
     ...typed,
     stack: stack === null || stack === undefined
       ? typed.stack
-      : { ...typed.stack, clusters: stack.clusters },
+      : { ...typed.stack, clusters: stack.clusters, filter: typed.stack.filter },
   };
 
   const sections = [

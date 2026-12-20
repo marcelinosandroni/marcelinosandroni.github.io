@@ -215,7 +215,7 @@ export const enUS = {
   },
   contact: {
       briefNote:
-        "WhatsApp opens the conversation with the context already suggested; email opens a filled-in draft. Nothing is sent from this page and there is no form to submit.",
+        "WhatsApp opens the conversation with the context already suggested; email opens the structured brief, which composes the filled-in draft. Nothing is sent from this page.",
   },
   boot: {
     skip: "Skip intro",

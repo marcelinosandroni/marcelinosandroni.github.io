@@ -25,14 +25,14 @@ export const homeContentPtBR: HomeContent = {
   locale: "pt-BR",
 
   hero: {
-    statusPill: "Aberto a vagas de engenharia sênior e tech lead",
+    statusPill: "SYSTEMS ARCHITECT & FULL-SPECTRUM AGENT",
     name: "Marcelino Sandroni Dias",
     headlineLead: "Engenharia de Sistemas e",
     headlineAccent: "Inteligência Artificial",
     headlineTail: "com Retorno em Balanço.",
     role: "Engenheiro de Software Sênior & Tech Lead",
     narrative:
-      "Seis anos escrevendo software (2021–2026), somados a quinze anos de governança financeira corporativa (2005–2020). Atuação de ponta a ponta em arquitetura, backend, frontend e DevOps — Go, sistemas distribuídos, ClickHouse, Kafka e Kubernetes em escala fintech — e lidero os times que entregam isso. A base em contabilidade não é um desvio: é o que me permite precificar custo de computação e risco operacional como passivo de balanço, em vez de estimar.",
+      "Engenheiro de Software & IA unindo 15 anos de governança financeira corporativa (2005–2020) a 6 anos de sistemas distribuídos e IA em produção (2021–2026). Atuo do desenho arquitetural ao cluster de inferência, com precisão técnica e impacto em EBITDA.",
     metaDescription:
       "Engenheiro de Software Sênior e Tech Lead: Go, sistemas distribuídos, ClickHouse e Kafka em escala fintech. R$ 24M/ano em contrato resgatado, 100M eventos de telemetria/dia, deploy de 4h para 15min.",
     primaryAction: {
@@ -42,9 +42,9 @@ export const homeContentPtBR: HomeContent = {
     },
     secondaryAction: {
       label: "Sobre",
-      href: "#arquitetura",
+      href: "#kpis",
     },
-    availability: "Disponível para vagas de engenheiro sênior e tech lead",
+    availability: "Modalidades: CLT / PJ · Remoto",
     proof: [
       { id: "contractValueSaved", label: "Receita protegida" },
       { id: "messagesPerDay", label: "Escala operada" },
@@ -97,53 +97,82 @@ export const homeContentPtBR: HomeContent = {
 
   kpis: {
     id: "kpis",
-    kicker: "// IMPACTO",
-    title: "Quanto valeu a engenharia",
-    note: "Capital protegido, escala absorvida e custo operacional de entrega eliminado. Todo número abaixo está no currículo com o detalhe por trás dele.",
+    kicker: "01 // MATRIZ DE RESULTADOS AUDITÁVEIS • ROI & GOVERNANÇA",
+    title: "Quanto valeu a engenharia:",
+    titleAccent: "Impacto real nos negócios",
+    note: "Capital protegido, escala absorvida e risco operacional mitigado antes de virar custo de balanço.",
+    audit: {
+      label: "AUDITADO:",
+      value: "Números validados em produção e referenciados no currículo.",
+    },
     items: [
       {
-        id: "track",
-        label: "EXPERIÊNCIA COMBINADA",
-        value: "21 anos",
+        id: "contractValue",
+        label: "RETORNO DIRETO // ROI",
+        index: "01 / AUDIT",
+        value: "R$ 24M",
+        unit: "/ano",
+        title: "Receita Protegida & FinOps",
         scale: "monumental",
         description:
-          "15 anos de governança financeira corporativa (2005–2020) somados a 6 anos de engenharia de software (2021–2026). A base contábil é o que permite avaliar custo computacional e risco operacional como passivo de balanço.",
+          "Contratos públicos e privados salvos de sanções através da reestruturação de software crítico, governança de dados e eliminação de desperdício em nuvem.",
+        facts: [
+          { label: "ESCOPO", value: "Governos & CCOs" },
+          { label: "STATUS", value: "100% SLA Auditado" },
+        ],
         icon: "account",
         accent: "primary",
-        footnote: { label: "FECHAMENTO", value: "30→5 DIAS (-83%)" },
       },
       {
         id: "throughput",
-        label: "BACKEND CORE",
+        label: "THROUGHPUT DISTRIBUÍDO",
+        index: "02 / SCALE",
         value: "100M+",
+        unit: "msgs/dia",
+        title: "Escala em Produção Sem Gargalos",
         scale: "monumental",
         description:
-          "Mensagens de telemetria processadas por dia em pipelines distribuídos, com particionamento Apache Kafka, armazenamento colunar em ClickHouse e latência p99 de borda abaixo de 10ms.",
+          "Pipeline de telemetria com Apache Kafka particionado e armazenamento colunar ClickHouse, processando centenas de eventos por segundo com latência estável.",
+        facts: [
+          { label: "LATÊNCIA", value: "p99 < 10ms" },
+          { label: "INFRA", value: "Kafka + ClickHouse" },
+        ],
         icon: "server",
         accent: "secondary",
-        footnote: { label: "RECEITA PROTEGIDA", value: "R$ 24M/ANO" },
       },
       {
         id: "platform",
-        label: "DEVOPS & CLOUD",
+        label: "DEVOPS & RESILIÊNCIA",
+        index: "03 / SRE",
         value: "-95%",
+        unit: "Tempo Deploy",
+        title: "Otimização de Custos & CI/CD",
         scale: "monumental",
         description:
-          "Tempo de deploy reduzido de 4 horas para 15 minutos, com rollback automático em menos de 2 minutos, 80% menos incidentes em produção e infraestrutura como código em AWS, Azure e GCP.",
+          "Redução de janelas de deploy de 4 horas para 15 minutos com pipelines automatizados, zero downtime e corte de até 50% de custos mensais em nuvem.",
+        facts: [
+          { label: "ROLLBACK", value: "< 2 min automatizado" },
+          { label: "CUSTO", value: "-50% em AWS" },
+        ],
         icon: "cloud",
         accent: "primary",
-        footnote: { label: "DEPLOY", value: "4H → 15MIN" },
       },
       {
         id: "ai",
-        label: "INTELIGÊNCIA ARTIFICIAL",
-        value: "100%",
+        label: "IA & AUTOMAÇÃO",
+        index: "04 / AGENTS",
+        value: "+10x",
+        unit: "Performance",
+        title: "Engenharia de IA & Agentes",
         scale: "monumental",
         description:
-          "Assertividade de 100% em reconhecimento de placas com visão computacional, somada a RAG empresarial, similaridade com pgvector e inferência otimizada com TensorRT em fluxos de vídeo.",
+          "Processamento 10x mais rápido ao migrar MySQL para ClickHouse com ETL em Databricks, somado a swarms autônomos, esteiras de RAG contextual e inferência TensorRT para operações críticas.",
+        facts: [
+          { label: "AUTONOMIA", value: "RAG + Multi-LLM" },
+          { label: "PRECISÃO", value: "100% em Borda (CV)" },
+        ],
         icon: "cpu",
         accent: "secondary",
-        footnote: { label: "RECALL", value: "100% PROD" },
       },
     ],
   },
@@ -159,19 +188,10 @@ export const homeContentPtBR: HomeContent = {
     kicker: "// NÚCLEO EXECUTIVO: COMO ARQUITETO SISTEMAS CRÍTICOS & IA EM LARGA ESCALA",
     title: "O rigor contábil como motor de arquitetura distribuída resiliente",
     note: "Quinze anos de governança financeira corporativa e auditoria somados a seis anos de engenharia de software distribuído e IA em produção. Aqui, dívida técnica não é metáfora: é passivo de balanço com juros compostos calculáveis em latência, infraestrutura e EBITDA.",
-    paragraphs: [
-      {
-        index: "01",
-        text: "A maioria das falhas em sistemas de missão crítica não ocorre por desconhecimento de algoritmos, mas pela ausência de disciplina de capital. Arquiteturas superdimensionadas geram desperdício em nuvem; microsserviços mal concebidos criam contenção de banco relacional e risco de rescisão contratual.",
-      },
-      {
-        index: "02",
-        text: "Assumi um contrato público que estava a semanas do cancelamento, mapeei 47 defeitos críticos em 48 horas e entreguei hotfixes diários em produção até fechar a lacuna de assertividade — R$ 24M/ano de valor de contrato resgatado do cancelamento.",
-      },
-    ],
+    paragraphs: [],
     convergence: {
       title: "A Convergência Capital ↔ Código",
-      body: "Dívida técnica entra no balanço como passivo: custo de nuvem que cresce sem receita, latência que vira multa de SLA, incidente que vira rescisão. Por isso cada decisão de arquitetura aqui é escrita com o número que ela protege.",
+      body: "A maioria das falhas em sistemas de missão crítica não ocorre por desconhecimento de algoritmos, mas pela ausência de disciplina de capital. Arquiteturas superdimensionadas geram desperdício em nuvem; microsserviços mal concebidos criam contenção de banco relacional e risco de rescisão contratual.",
       facts: [
         { label: "CONVERGÊNCIA", value: "15 anos finanças + 6 anos sistemas" },
         { label: "DÍVIDA TÉCNICA", value: "Passivo de balanço auditável" },
@@ -193,7 +213,7 @@ export const homeContentPtBR: HomeContent = {
         { index: "STAGE 05", name: "Cockpit C-Level", metric: "Sub-second sync", tag: "FinOps Realtime" },
       ],
       flowLabel: "// FLUXO DE EXECUÇÃO EM TEMPO REAL:",
-      flow: "Eventos entram via Kafka particionado e consumidor com balanceamento dinâmico. Workers em Go fazem sanitização, deduplicação e roteamento determinístico. A indexação semântica ocorre em pgvector em paralelo à consolidação analítica de sub-segundo em ClickHouse, alimentando dashboards executivos sem contenção relacional.",
+      flow: "Eventos entram via Kafka particionado por chave de contrato governamental e consumidor com balanceamento dinâmico. Workers compilados em Go realizam sanitização, deduplicação e roteamento determinístico. A indexação semântica ocorre em pgvector paralelamente à consolidação analítica de sub-segundo em ClickHouse, alimentando dashboards executivos sem contenção relacional.",
     },
   },
 
@@ -201,7 +221,18 @@ export const homeContentPtBR: HomeContent = {
     id: "arsenal",
     kicker: "// STACK TÉCNICA",
     title: "Seis frentes estratégicas, uma decisão por problema",
-    note: "Categorias fechadas e rastreáveis ao currículo. Cada tecnologia listada aqui aparece no currículo.",
+    note: "Categorias especializadas e alinhadas à engenharia executiva. Cada tecnologia listada reflete aplicação real em produção crítica, com rigor arquitetural e domínio técnico.",
+    filter: {
+      label: "FILTRAR POR MATURIDADE:",
+      levels: [
+        { id: "all", label: "Todos", hint: "100%" },
+        { id: "junior", label: "Júnior", hint: "Base" },
+        { id: "pleno", label: "Pleno", hint: "Core" },
+        { id: "senior", label: "Sênior", hint: "Produção" },
+        { id: "staff", label: "Staff", hint: "Liderança" },
+        { id: "principal", label: "Principal", hint: "Arquitetura" },
+      ],
+    },
     clusters: [
       {
         id: "frontend",
@@ -226,7 +257,7 @@ export const homeContentPtBR: HomeContent = {
         id: "backend",
         title: "Backend Core & Execução",
         description:
-          "Serviços em Go, Java Spring e .NET Core com arquitetura hexagonal, DDD e entrega determinística em produção.",
+          "Domínio profundo em linguagens compiladas e concorrentes para microsserviços de alto throughput e tolerância a falhas.",
         icon: "server",
         accent: "secondary",
         items: [
@@ -244,7 +275,7 @@ export const homeContentPtBR: HomeContent = {
         id: "architecture",
         title: "Arquitetura, APIs & Mensageria",
         description:
-          "Desenho de contratos, mensageria de alta vazão e padrões de resiliência entre serviços e sistemas legados.",
+          "Padrões distribuídos de baixa latência, desacoplamento transacional com tolerância a partições e contratos estritos.",
         icon: "code",
         accent: "primary",
         items: [
@@ -262,7 +293,7 @@ export const homeContentPtBR: HomeContent = {
         id: "data",
         title: "Dados & Bancos de Alta Volumetria",
         description:
-          "Modelagem relacional, colunar e vetorial com contenção de concorrência sob controle e consultas de sub-segundo.",
+          "Modelagem colunar, relacional e em memória para analytics, streaming e persistência transacional com replicação robusta.",
         icon: "brain",
         accent: "secondary",
         items: [
@@ -278,7 +309,7 @@ export const homeContentPtBR: HomeContent = {
         id: "platform",
         title: "DevOps, Cloud & SRE",
         description:
-          "Infraestrutura como código, orquestração com Kubernetes, observabilidade distribuída e entrega contínua com quality gates.",
+          "Infraestrutura elástica conteinerizada, observabilidade ponta a ponta e esteiras de entrega contínua com contenção de custos.",
         icon: "cloud",
         accent: "primary",
         items: [
@@ -297,7 +328,7 @@ export const homeContentPtBR: HomeContent = {
         id: "intelligence",
         title: "Inteligência Artificial & GenAI",
         description:
-          "GenAI aplicada ao ciclo de desenvolvimento, recuperação aumentada por contexto e inferência de borda em tempo real.",
+          "Engenharia de IA em produção, orquestração de swarms autônomos, recuperação contextual RAG e inferência em borda.",
         icon: "cpu",
         accent: "secondary",
         items: [
@@ -618,9 +649,9 @@ export const homeContentPtBR: HomeContent = {
         id: "decisions",
         title: "Decisão documentada",
         practice:
-          "Arquitetura passa por pull request e por justificativa escrita, não por acordo de corredor. Quando viro a sala, escrevo o porquê, para que a próxima pessoa discuta o motivo em vez do resultado.",
+          "Arquitetura passa por pull request e por justificativa escrita, não por acordo de corredor. Quando contrario a sala, escrevo o porquê, para que a próxima pessoa discuta o motivo em vez do resultado.",
         evidence:
-          "Decom um monolito em 12 microsserviços em Go e .NET com armazenamento colunar atrás, e a divisão virou o padrão de referência que outros times adotaram.",
+          "Decomponho um monolito em 12 microsserviços em Go e .NET com armazenamento colunar atrás, e a divisão virou o padrão de referência que outros times adotaram.",
         icon: "shield",
       },
       {
@@ -700,7 +731,7 @@ export const homeContentPtBR: HomeContent = {
     kicker: "// CONTATO",
     title: "Vamos conversar sobre o seu problema mais difícil.",
     narrative:
-      "Descreva o problema no WhatsApp e desenrolamos a partir daí. Se preferir escrever por e-mail, o briefing abaixo já vem preenchido com a estrutura certa.",
+      "Descreva o problema no WhatsApp e desenvolvemos a partir daí. Se preferir escrever por e-mail, o briefing abaixo já vem preenchido com a estrutura certa.",
     /*
        Variants for `NEXT_PUBLIC_FEATURE_WHATSAPP=off`, which is the default.
 
@@ -743,7 +774,7 @@ export const homeContentPtBR: HomeContent = {
         id: "location",
         label: "BASE",
         href: "https://www.google.com/maps/search/?api=1&query=Fortaleza+CE+Brasil",
-        value: "Fortaleza, CE (remoto global)",
+        value: "Fortaleza, CE · Remoto global",
         icon: "location",
         external: true,
       },
@@ -751,7 +782,7 @@ export const homeContentPtBR: HomeContent = {
         id: "response",
         label: "RESPOSTA",
         href: "mailto:" + SITE_OWNER.email,
-        value: "Até 1 dia útil",
+        value: "Tempo real",
         icon: "verified",
         external: false,
         link: false,
@@ -762,10 +793,54 @@ export const homeContentPtBR: HomeContent = {
       message: WHATSAPP_MESSAGE,
     },
     brief: {
-      ctaLabel: "Abrir briefing por e-mail",
+      ctaLabel: "Abrir briefing estruturado",
       subject: "Conversa técnica — {company}",
       bodyTemplate:
         "Olá Marcelino,\n\nEmpresa: {company}\nEscopo: {scope}\n\nObjetivo da conversa:\n\nPrazo desejado:\n\nObrigado!",
+    },
+    briefing: {
+      title: "Iniciar Diálogo Estratégico",
+      subtitle:
+        "Para posições de liderança técnica (Tech Lead / Principal / Staff) ou consultoria de arquitetura de alta escala.",
+      name: { label: "Seu Nome e Empresa / Fundo", placeholder: "Ex.: Ana Souza — Acme Capital" },
+      contact: {
+        label: "Seu E-mail Corporativo ou WhatsApp",
+        placeholder: "voce@empresa.com · +55 11 9...",
+      },
+      type: {
+        label: "Tipo de Oportunidade",
+        options: [
+          "Posição Executiva (Tech Lead / Staff)",
+          "Consultoria / Ad-hoc",
+          "Diagnóstico de Arquitetura & IA",
+          "Outro",
+        ],
+      },
+      scope: {
+        label: "Detalhes do Desafio / Escopo",
+        placeholder: "Contexto do sistema, volume, prazo e o que precisa ser decidido.",
+      },
+      timeline: {
+        label: "Estimativa de Prazo / Urgência",
+        options: [
+          "Imediato (Dentro do mês)",
+          "Próximas semanas (15 a 45 dias)",
+          "Pipeline Estratégico Q3/Q4",
+          "Apenas mapeamento inicial",
+        ],
+      },
+      response: {
+        label: "RESPOSTA DIRETA",
+        value:
+          "Tempo médio de resposta: < 24h úteis | Resposta garantida com análise prévia de aderência técnica e disponibilidade de alocação.",
+      },
+      submitLabel: "Enviar Briefing por E-mail",
+      copyLabel: "Copiar Texto do Briefing",
+      copiedLabel: "Texto copiado",
+      closeLabel: "Fechar briefing",
+      textLabel: "// TEXT",
+      template:
+        "Olá Marcelino,\n\nNome/Empresa: {name}\nContato: {contact}\nTipo de oportunidade: {type}\n\nDesafio / Escopo:\n{scope}\n\nPrazo: {timeline}\n",
     },
   },
 

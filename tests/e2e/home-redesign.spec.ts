@@ -72,9 +72,9 @@ test.describe("Home redesign — Stitch reference", () => {
     await expect(hero.locator("h1")).toContainText("Inteligência Artificial");
     await expect(hero.locator("h1")).toContainText("Retorno em Balanço");
 
-    // The two CTAs of the reference: contact (primary) and the jump to the core.
+    // The two CTAs of the reference: contact (primary) and the jump to the results matrix.
     const secondary = hero.getByRole("link", { name: "Sobre" });
-    await expect(secondary).toHaveAttribute("href", "#arquitetura");
+    await expect(secondary).toHaveAttribute("href", "#kpis");
 
     const primary = hero.locator("a.button-primary").first();
     await expect(primary).toBeVisible();
@@ -144,6 +144,9 @@ test.describe("Home redesign — Stitch reference", () => {
     await expect(band).toContainText("R$ 24M");
     await expect(band).toContainText("100M+");
     await expect(band).toContainText("-95%");
+    await expect(band).toContainText("+10x");
+    await expect(band).toContainText("01 / AUDIT");
+    await expect(band).toContainText("Impacto real nos negócios");
   });
 
   test("executive core: thesis, convergence card, quote and the five-stage blueprint", async ({
@@ -200,6 +203,24 @@ test.describe("Home redesign — Stitch reference", () => {
       // Chips are non-interactive spans, never fake buttons.
       expect(await clusters.nth(index).locator("span").count(), title).toBeGreaterThan(4);
     }
+  });
+
+  test("arsenal: maturity filter dims the chips outside the selected level", async ({ page }) => {
+    await page.goto("/pt-br");
+
+    const band = page.locator("#arsenal");
+    const senior = band.locator('[data-maturity-level="senior"]');
+
+    await expect(senior).toHaveAttribute("aria-pressed", "false");
+    await senior.click();
+    await expect(senior).toHaveAttribute("aria-pressed", "true");
+
+    // Kafka is classified as senior+; Storybook is mid-level only.
+    await expect(band.getByText("Apache Kafka", { exact: true })).not.toHaveClass(/opacity-25/);
+    await expect(band.getByText("Storybook", { exact: true })).toHaveClass(/opacity-25/);
+
+    await band.locator('[data-maturity-level="all"]').click();
+    await expect(band.getByText("Storybook", { exact: true })).not.toHaveClass(/opacity-25/);
   });
 
   test("applied AI paradigm: two contracts, the schema panel and its audit strip", async ({
@@ -291,7 +312,38 @@ test.describe("Home redesign — Stitch reference", () => {
 
     await expect(page.locator("#leadership article")).toHaveCount(4);
     await expect(page.locator("#blog article.home-card")).toHaveCount(4);
-    await expect(page.locator("#contact")).toContainText("WhatsApp");
+
+    /*
+      The email channel and the structured brief are the contact band's
+      unconditional contract. The WhatsApp channel is behind
+      NEXT_PUBLIC_FEATURE_WHATSAPP, which is inlined at build time — asserting it
+      here would test the build's env, not the page.
+    */
+    const contact = page.locator("#contact");
+    await expect(contact).toContainText("marcelino@marcelinosandroni.com");
+    await expect(contact.locator("[data-brief-launcher]")).toHaveAttribute("href", /^mailto:/);
+  });
+
+  test("contact: the structured brief opens as a drawer and composes the draft", async ({ page }) => {
+    await page.goto("/pt-br");
+
+    const launcher = page.locator("[data-brief-launcher]");
+
+    // With JS off the affordance is still a real, pre-addressed mailto draft.
+    await expect(launcher).toHaveAttribute("href", /^mailto:.*subject=/);
+
+    await launcher.click();
+
+    const drawer = page.locator("[data-briefing-drawer]");
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText("Iniciar Diálogo Estratégico");
+    await expect(drawer).toContainText("Enviar Briefing por E-mail");
+
+    await drawer.locator('input[name="brief-name"]').fill("Ana Souza — Acme Capital");
+    await expect(drawer.locator("pre")).toContainText("Ana Souza — Acme Capital");
+
+    await page.keyboard.press("Escape");
+    await expect(drawer).toHaveCount(0);
   });
 
   test("en-US carries the same redesign, translated", async ({ page }) => {

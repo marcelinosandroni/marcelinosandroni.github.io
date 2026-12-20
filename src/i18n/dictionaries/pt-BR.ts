@@ -198,7 +198,7 @@ export const ptBR: Dictionary = {
   },
   contact: {
       briefNote:
-        "O WhatsApp abre a conversa com o contexto já sugerido; o e-mail abre um rascunho preenchido. Nada é enviado a partir desta página e não há formulário para preencher.",
+        "O WhatsApp abre a conversa com o contexto já sugerido; o e-mail abre o briefing estruturado, que monta o rascunho preenchido. Nada é enviado a partir desta página.",
   },
   boot: {
     skip: "Pular introdução",

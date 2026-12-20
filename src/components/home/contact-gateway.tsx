@@ -1,4 +1,5 @@
 import { SectionShell } from "@/components/home/section-shell";
+import { BriefLauncher } from "@/components/home/briefing-drawer";
 import { SectionKicker } from "@/components/ui";
 import { Icon } from "@/components/ui/icon";
 import { toWhatsAppHref } from "@/domain/portfolio";
@@ -149,17 +150,7 @@ export function ContactGatewaySection({ section, email, phone, t }: ContactGatew
                 </a>
               ) : null}
 
-              <a
-                href={`mailto:${email}?subject=${encodeURIComponent(
-                  section.brief.subject.replace("{company}", "—"),
-                )}&body=${encodeURIComponent(
-                  formatMessage(section.brief.bodyTemplate, values),
-                )}`}
-                className="button button-quiet w-full"
-              >
-                <Icon name="mail" size={20} />
-                {section.brief.ctaLabel}
-              </a>
+              <BriefLauncher email={email} brief={section.brief} briefing={section.briefing} />
 
               {/*
                 The note explains what the two buttons do, naming WhatsApp in the
