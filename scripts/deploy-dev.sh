@@ -29,6 +29,13 @@ if [[ "${1:-}" != "--no-build" ]]; then
   echo "==> copiando .next/static para o standalone"
   rm -rf "$STANDALONE/.next/static"
   cp -r "$REPO_DIR/.next/static" "$STANDALONE/.next/static"
+
+  # O standalone só traceia os arquivos de public/ que o build referenciou
+  # estaticamente (hoje: public/artifacts). Sem este passo, os retratos e os
+  # vídeos de public/media ficam 404 em dev — o card do herói renderiza vazio.
+  echo "==> copiando public para o standalone"
+  rm -rf "$STANDALONE/public"
+  cp -r "$REPO_DIR/public" "$STANDALONE/public"
 fi
 
 echo "==> reiniciando $UNIT"
@@ -42,9 +49,9 @@ for _ in $(seq 1 30); do
   sleep 2
 done
 
-for path in /pt-br /en-us /pt-br/projects /en-us/projects; do
+for path in /pt-br /en-us /pt-br/projects /en-us/projects /portrait-1280.webp /media/portrait-poster.bf14ad93.webp; do
   code="$(curl -s -o /dev/null -w '%{http_code}' "$BASE$path")"
-  printf '  %-18s %s\n' "$path" "$code"
+  printf '  %-34s %s\n' "$path" "$code"
   [[ "$code" == "200" ]] || { echo "FALHOU: $path retornou $code"; exit 1; }
 done
 
