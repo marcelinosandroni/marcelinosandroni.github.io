@@ -284,11 +284,107 @@ export type HomeLeadershipSection = HomeSectionHeader & {
   items: HomeLeadershipPoint[];
 };
 
+/**
+ * One label/value pair — the "fact strip" the Stitch reference repeats under
+ * every card (`IMPACTO: R$ 24M/ano`, `LATÊNCIA: p99 < 10ms`). A pair, never a
+ * sentence: the strip is scanned, not read.
+ */
+export type HomeFact = { label: string; value: string };
+
+/** A numbered paragraph in the executive manifesto. */
+export type HomeManifestoParagraph = { index: string; text: string };
+
+export type HomeManifestoBlueprintStage = {
+  index: string;
+  name: string;
+  metric: string;
+  tag: string;
+};
+
+export type HomeManifestoSection = HomeSectionHeader & {
+  id: string;
+  paragraphs: HomeManifestoParagraph[];
+  convergence: { title: string; body: string; facts: HomeFact[] };
+  quote: { text: string; attribution: string };
+  blueprint: {
+    label: string;
+    volume: string;
+    stages: HomeManifestoBlueprintStage[];
+    flowLabel: string;
+    flow: string;
+  };
+};
+
+export type HomeAiCard = {
+  index: string;
+  title: string;
+  body: string;
+  tags: string[];
+};
+
+export type HomeAiParadigmSection = HomeSectionHeader & {
+  id: string;
+  cards: HomeAiCard[];
+  code: {
+    caption: string;
+    filename: string;
+    stack: string;
+    /** Source lines, already translated for the locale (comments included). */
+    lines: string[];
+    status: HomeFact[];
+  };
+};
+
+export type HomePillar = {
+  id: string;
+  index: string;
+  kicker: string;
+  tag: string;
+  title: string;
+  body: string;
+  facts: HomeFact[];
+  icon: IconName;
+};
+
+export type HomeFullSpectrumSection = HomeSectionHeader & {
+  id: string;
+  pillars: HomePillar[];
+  cta: {
+    kicker: string;
+    title: string;
+    note: string;
+    primaryAction: HomeAction;
+    secondaryAction: HomeAction;
+  };
+};
+
+export type HomeCaseStudyBlock = { title: string; body: string };
+
+export type HomeCaseStudySection = HomeSectionHeader & {
+  id: string;
+  stats: { label: string; value: string; detail: string }[];
+  blocks: HomeCaseStudyBlock[];
+  panel: {
+    label: string;
+    status: string;
+    flowLabel: string;
+    before: HomeFact;
+    after: HomeFact;
+    note: string;
+    tags: string[];
+    facts: HomeFact[];
+  };
+};
+
 export type HomeContent = {
   locale: Locale;
   hero: HomeHero;
   kpis: HomeKpiSection;
+  manifesto: HomeManifestoSection;
   stack: HomeStackSection;
+  aiParadigm: HomeAiParadigmSection;
+  fullSpectrum: HomeFullSpectrumSection;
+  caseStudy: HomeCaseStudySection;
   trackRecord: HomeTrackRecordSection;
   leadership: HomeLeadershipSection;
   blog: HomeBlogSection;

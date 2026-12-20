@@ -50,7 +50,18 @@ test.describe("Home executive overview", () => {
   test("renders every configured section exactly once, each with its own anchor", async ({ page }) => {
     await page.goto("/en-us");
 
-    for (const id of ["top", "kpis", "arsenal", "experience", "blog", "contact"]) {
+    for (const id of [
+      "top",
+      "kpis",
+      "arquitetura",
+      "arsenal",
+      "ia-producao",
+      "full-spectrum",
+      "estudo-de-caso",
+      "leadership",
+      "blog",
+      "contact",
+    ]) {
       await expect(page.locator(`#${id}`), id).toHaveCount(1);
     }
   });
@@ -104,40 +115,18 @@ test.describe("Home executive overview", () => {
     await expect(hero).toContainText("15min");
   });
 
-  test("groups the arsenal into exactly the four required categories", async ({ page }) => {
+  test("groups the arsenal into exactly the six strategic fronts", async ({ page }) => {
     await page.goto("/en-us");
 
     const titles = page.locator("#arsenal h3");
 
-    await expect(titles).toHaveCount(4);
+    await expect(titles).toHaveCount(6);
     await expect(titles.nth(0)).toHaveText("Frontend & UI");
-    await expect(titles.nth(1)).toHaveText("Backend Core");
-    await expect(titles.nth(2)).toHaveText("DevOps & Cloud");
-    await expect(titles.nth(3)).toHaveText("Artificial Intelligence");
-  });
-
-  test("renders the track record from the resume, with every impact badge", async ({ page }) => {
-    await page.goto("/en-us");
-
-    await expect(page.locator("#experience article")).toHaveCount(5);
-    await expect(page.locator("#experience")).toContainText("DGT");
-    await expect(page.locator("#experience")).toContainText("ITAÚ");
-    await expect(page.locator("#experience")).toContainText("R$ 24M/YEAR SAVED");
-    await expect(page.locator("#experience")).toContainText("+R$ 100B UNDER CUSTODY");
-  });
-
-  /**
-   * The compression rule, asserted on rendered output: three bullets per
-   * employer, so the track record cannot grow back into a text wall.
-   */
-  test("keeps the track record to three bullets per employer", async ({ page }) => {
-    await page.goto("/en-us");
-
-    const rows = page.locator("#experience article");
-
-    for (let index = 0; index < (await rows.count()); index += 1) {
-      await expect(rows.nth(index).locator("li"), `row ${index}`).toHaveCount(3);
-    }
+    await expect(titles.nth(1)).toHaveText("Backend Core & Execution");
+    await expect(titles.nth(2)).toHaveText("Architecture, APIs & Messaging");
+    await expect(titles.nth(3)).toHaveText("Data & High-Volume Stores");
+    await expect(titles.nth(4)).toHaveText("DevOps, Cloud & SRE");
+    await expect(titles.nth(5)).toHaveText("Artificial Intelligence & GenAI");
   });
 
   test("carries no fiction naming anywhere in the rendered home", async ({ page }) => {
@@ -150,12 +139,12 @@ test.describe("Home executive overview", () => {
     }
   });
 
-  test("localizes the track record annotations", async ({ page }) => {
+  test("localizes the case study band", async ({ page }) => {
     await page.goto("/pt-br");
 
-    await expect(page.locator("#experience article")).toHaveCount(5);
-    await expect(page.locator("#experience")).toContainText("R$ 24M/ANO SALVOS");
-    await expect(page.locator("#experience")).toContainText("+R$ 100 BI EM CUSTÓDIA");
+    await expect(page.locator("#estudo-de-caso")).toContainText("Estudo de Caso Real: BNP Paribas");
+    await expect(page.locator("#estudo-de-caso")).toContainText("+45%");
+    await expect(page.locator("#estudo-de-caso")).toContainText("D+1 → Tempo Real");
   });
 
   test("exposes a contact channel and a brief launcher", async ({ page }) => {
@@ -372,12 +361,23 @@ test.describe("Home executive overview", () => {
     await expect(page.locator("#top")).toHaveClass(/home-scanlines/);
     await expect(page.locator("#top .home-scan-sweep")).toHaveAttribute("aria-hidden", "true");
 
-    for (const id of ["kpis", "arsenal", "experience", "leadership", "blog", "contact"]) {
+    for (const id of [
+      "kpis",
+      "arquitetura",
+      "arsenal",
+      "ia-producao",
+      "full-spectrum",
+      "estudo-de-caso",
+      "leadership",
+      "blog",
+      "contact",
+    ]) {
       await expect(page.locator(`#${id} [data-section-kicker]`), id).toHaveCount(1);
     }
 
     await expect(page.locator("#kpis article.home-card")).toHaveCount(4);
-    await expect(page.locator("#experience article.home-card")).toHaveCount(5);
+    await expect(page.locator("#full-spectrum article.home-card")).toHaveCount(6);
+    await expect(page.locator("#estudo-de-caso article.home-card")).toHaveCount(3);
     await expect(page.locator("#blog article.home-card")).toHaveCount(4);
     await expect(page.locator("#contact .home-card.home-scanlines")).toHaveCount(1);
   });

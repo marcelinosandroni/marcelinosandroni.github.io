@@ -10,7 +10,7 @@ export interface TechArsenalSectionProps {
 /**
  * Technical arsenal (DESIGN.md §8.4).
  *
- * Four high-contrast category matrices. The chips are taxonomy labels rendered
+ * Six high-contrast category matrices. The chips are taxonomy labels rendered
  * as `<span>`, not links: nothing here is clickable, and presenting a
  * non-interactive label as a control is the most common way a dense grid starts
  * lying to the reader.
@@ -32,7 +32,7 @@ export function TechArsenalSection({ section }: TechArsenalSectionProps) {
           <p className="font-body-md text-body-md text-text-secondary">{section.note}</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-space-lg md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-space-lg md:grid-cols-2 lg:grid-cols-3">
           {section.clusters.map((cluster) => (
             <article
               key={cluster.id}
