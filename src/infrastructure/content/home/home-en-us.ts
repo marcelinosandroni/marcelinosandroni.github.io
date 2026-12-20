@@ -28,6 +28,11 @@ export const homeContentEnUS: HomeContent = {
     headlineLead: "Systems Engineering and",
     headlineAccent: "Artificial Intelligence",
     headlineTail: "with Balance-Sheet Returns.",
+    headlineAlternates: [
+      "at Production Scale.",
+      "with Zero Tolerance for Failure.",
+      "from Capital to Critical Code.",
+    ],
     role: "Senior Software Engineer & Tech Lead",
     narrative:
       "Software & AI Engineer pairing fifteen years of corporate financial governance (2005–2020) with six years of distributed systems and production AI (2021–2026). I work from architectural design to the inference cluster, with technical precision and EBITDA impact.",
@@ -181,7 +186,8 @@ export const homeContentEnUS: HomeContent = {
   manifesto: {
     id: "arquitetura",
     kicker: "// EXECUTIVE CORE: HOW I ARCHITECT CRITICAL SYSTEMS & AI AT SCALE",
-    title: "Accounting rigor as the engine of resilient distributed architecture",
+    title: "Accounting rigor as the engine of",
+    titleAccent: "resilient distributed architecture",
     note: "Fifteen years of corporate financial governance and audit on top of six years of distributed software engineering and production AI. Here, technical debt is not a metaphor: it is a balance-sheet liability with compound interest payable in latency, infrastructure and EBITDA.",
     paragraphs: [],
     convergence: {
@@ -346,7 +352,8 @@ export const homeContentEnUS: HomeContent = {
   aiParadigm: {
     id: "ia-producao",
     kicker: "// APPLIED AI PARADIGM: BEYOND THE CHATBOT, DETERMINISTIC ENGINEERING",
-    title: "Production AI Engineering: Hard Contracts, Telemetry & Autonomous Swarms",
+    title: "Production AI Engineering:",
+    titleAccent: "Hard Contracts, Telemetry & Autonomous Swarms",
     note: "Every model call in a corporate system needs guaranteed structured output, deterministic verification and a hard cost ceiling.",
     cards: [
       {

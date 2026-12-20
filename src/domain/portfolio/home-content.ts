@@ -104,6 +104,15 @@ export type HomeHero = {
   headlineLead: string;
   headlineAccent: string;
   headlineTail: string;
+  /**
+   * The phrases the H1 typewriter cycles through after `headlineTail`.
+   *
+   * `headlineTail` stays first: it is the server-rendered sentence, the one a
+   * reader (and the reduced-motion reader) sees, and the one the metadata and
+   * the e2e contract quote. The alternates are the same promise restated for
+   * the rotation, so each one is a claim the résumé can back.
+   */
+  headlineAlternates: string[];
   /** Playfair role line (`.hero-title`). */
   role: string;
   narrative: string;
@@ -348,6 +357,8 @@ export type HomeManifestoBlueprintStage = {
 
 export type HomeManifestoSection = HomeSectionHeader & {
   id: string;
+  /** Closing line of the heading, accented (Stitch reference: "arquitetura distribuída resiliente"). */
+  titleAccent: string;
   paragraphs: HomeManifestoParagraph[];
   convergence: { title: string; body: string; facts: HomeFact[] };
   quote: { text: string; attribution: string };
@@ -369,6 +380,8 @@ export type HomeAiCard = {
 
 export type HomeAiParadigmSection = HomeSectionHeader & {
   id: string;
+  /** Second line of the heading, accented (Stitch reference: "Contratos Rígidos, Telemetria & Swarms Autônomos"). */
+  titleAccent: string;
   cards: HomeAiCard[];
   code: {
     caption: string;

@@ -174,6 +174,9 @@ describe("home content: locale parity", () => {
       record(`${locale}.hero.headlineLead`, home.hero.headlineLead);
       record(`${locale}.hero.headlineAccent`, home.hero.headlineAccent);
       record(`${locale}.hero.headlineTail`, home.hero.headlineTail);
+      for (const alternate of home.hero.headlineAlternates) {
+        record(`${locale}.hero.headlineAlternate`, alternate);
+      }
       record(`${locale}.hero.role`, home.hero.role);
       record(`${locale}.hero.narrative`, home.hero.narrative);
       record(`${locale}.hero.availability`, home.hero.availability);

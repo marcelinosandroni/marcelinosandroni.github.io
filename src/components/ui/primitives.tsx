@@ -45,6 +45,8 @@ export interface SectionHeadingProps {
   /** Second line of the heading, rendered accented (Stitch Redesign §1). */
   titleAccent?: string;
   note?: string;
+  /** Extra line under the note, inside the same hairline column. */
+  noteFooter?: React.ReactNode;
   /** Heading level, so the page outline stays correct at every depth. */
   level?: 2 | 3;
   id?: string;
@@ -52,42 +54,66 @@ export interface SectionHeadingProps {
 
 export interface SectionKickerProps {
   children: React.ReactNode;
+  /** `neutral` for the hairline pill, `accent` for the lime-tinted one. */
+  tone?: "neutral" | "accent";
 }
 
 /**
  * Section kicker pill — the Stitch reference's eyebrow treatment.
  *
- * A lime dot, a hairline border and mono uppercase label: it gives every band
- * the same scannable start marker without repeating the section title itself.
+ * A dot, a hairline border and a mono uppercase label: it gives every band the
+ * same scannable start marker without repeating the section title itself.
  */
-export function SectionKicker({ children }: SectionKickerProps) {
+export function SectionKicker({ children, tone = "neutral" }: SectionKickerProps) {
+  const accent = tone === "accent";
+
   return (
     <span
       data-section-kicker=""
-      className="inline-flex items-center gap-space-xs self-start rounded-full border border-border-subtle bg-surface-raised px-space-sm py-1"
+      className={`inline-flex items-center gap-2 self-start rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] ${
+        accent
+          ? "border-primary-container/20 bg-primary-container/10 text-primary-container"
+          : "border-border-subtle bg-surface-raised text-text-muted"
+      }`}
     >
-      <span aria-hidden="true" className="msd-pulse h-1.5 w-1.5 rounded-full bg-primary-container" />
-      <span className="font-label-mono text-label-mono uppercase tracking-widest text-text-secondary">
-        {children}
-      </span>
+      <span
+        aria-hidden="true"
+        className={`msd-pulse h-1.5 w-1.5 rounded-full ${
+          accent ? "bg-primary-container" : "bg-text-muted"
+        }`}
+      />
+      <span>{children}</span>
     </span>
   );
 }
 
-export function SectionHeading({ kicker, title, titleAccent, note, level = 2, id }: SectionHeadingProps) {
+export function SectionHeading({ kicker, title, titleAccent, note, noteFooter, level = 2, id }: SectionHeadingProps) {
   const Heading = level === 2 ? "h2" : "h3";
 
   return (
-    <div className="flex flex-col gap-space-md md:flex-row md:items-end md:justify-between">
-      <div className="space-y-space-xs">
+    <div className="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between">
+      <div className="max-w-3xl space-y-3">
         <SectionKicker>{kicker}</SectionKicker>
-        <Heading id={id} className="font-headline-lg text-headline-lg text-text-primary">
+        <Heading
+          id={id}
+          className="text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
+        >
           {title}
-          {titleAccent ? <span className="block text-primary-container">{titleAccent}</span> : null}
+          {titleAccent ? (
+            <>
+              {" "}
+              <span className="block text-primary-container sm:inline">{titleAccent}</span>
+            </>
+          ) : null}
         </Heading>
       </div>
-      {note ? (
-        <p className="max-w-md font-body-sm text-body-sm text-text-muted">{note}</p>
+      {note || noteFooter ? (
+        <div className="max-w-md space-y-2 border-l border-border-subtle pl-4 md:pl-5">
+          {note ? (
+            <p className="font-sans text-sm leading-relaxed text-text-muted">{note}</p>
+          ) : null}
+          {noteFooter}
+        </div>
       ) : null}
     </div>
   );
@@ -181,12 +207,10 @@ export function Section({ id, surface = "base", children, className = "" }: Sect
   return (
     <section
       id={id}
-      className={`w-full ${SURFACE_CLASSES[surface]} ${className}`}
+      className={`relative w-full border-b border-border-subtle ${SURFACE_CLASSES[surface]} ${className}`}
       aria-labelledby={`${id}-heading`}
     >
-      <div className="mx-auto w-full max-w-[1320px] px-margin py-space-2xl md:px-margin-tablet lg:px-margin-desktop lg:py-space-3xl">
-        {children}
-      </div>
+      <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">{children}</div>
     </section>
   );
 }
