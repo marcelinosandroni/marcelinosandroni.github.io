@@ -1,4 +1,6 @@
 import { SectionShell } from "@/components/home/section-shell";
+import { BriefLauncher } from "@/components/home/briefing-drawer";
+import { SectionKicker } from "@/components/ui";
 import { Icon } from "@/components/ui/icon";
 import { toWhatsAppHref } from "@/domain/portfolio";
 import { isFeatureEnabled, visibleChannels } from "@/domain/feature-flags/feature-flags";
@@ -70,7 +72,7 @@ export function ContactGatewaySection({ section, email, phone, t }: ContactGatew
 
   return (
     <SectionShell id={section.id} surface="overlay" artwork={{ section: "contact", placement: "corner-bottom-left" }}>
-      <div className="relative overflow-hidden rounded-2xl bg-surface-raised p-space-2xl shadow-2xl">
+      <div className="home-card home-scanlines relative overflow-hidden rounded-2xl border border-border-subtle bg-surface-raised p-space-2xl shadow-2xl">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-10 -right-10 h-96 w-96 rounded-full bg-primary-container/10 blur-3xl"
@@ -78,9 +80,7 @@ export function ContactGatewaySection({ section, email, phone, t }: ContactGatew
 
         <div className="relative grid grid-cols-1 items-center gap-space-2xl lg:grid-cols-12">
           <div className="space-y-space-md lg:col-span-7">
-            <span className="font-label-mono text-label-mono uppercase tracking-widest text-primary-container">
-              {section.kicker}
-            </span>
+            <SectionKicker>{section.kicker}</SectionKicker>
             <h2
               id={`${section.id}-heading`}
               className="font-display-hero text-display-hero-mobile font-extrabold tracking-tight text-text-primary md:text-display-hero"
@@ -150,17 +150,7 @@ export function ContactGatewaySection({ section, email, phone, t }: ContactGatew
                 </a>
               ) : null}
 
-              <a
-                href={`mailto:${email}?subject=${encodeURIComponent(
-                  section.brief.subject.replace("{company}", "—"),
-                )}&body=${encodeURIComponent(
-                  formatMessage(section.brief.bodyTemplate, values),
-                )}`}
-                className="button button-quiet w-full"
-              >
-                <Icon name="mail" size={20} />
-                {section.brief.ctaLabel}
-              </a>
+              <BriefLauncher email={email} brief={section.brief} briefing={section.briefing} />
 
               {/*
                 The note explains what the two buttons do, naming WhatsApp in the

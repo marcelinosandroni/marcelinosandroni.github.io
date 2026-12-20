@@ -1,3 +1,4 @@
+import { SectionKicker } from "@/components/ui";
 import type { ResumeTestimonial } from "@/domain/resume/resume-repository";
 
 /**
@@ -38,9 +39,7 @@ export function TestimonialSection({
     >
       <div className="mx-auto w-full max-w-[1320px] px-margin md:px-margin-tablet lg:px-margin-desktop">
         <div className="max-w-2xl space-y-space-xs">
-          <span className="font-label-mono text-label-mono uppercase tracking-widest text-primary-container">
-            {labels.kicker}
-          </span>
+          <SectionKicker>{labels.kicker}</SectionKicker>
           <h2
             id="testimonials-heading"
             className="font-headline-lg text-headline-lg text-text-primary"

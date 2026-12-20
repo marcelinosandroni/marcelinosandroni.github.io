@@ -198,7 +198,7 @@ export const ptBR: Dictionary = {
   },
   contact: {
       briefNote:
-        "O WhatsApp abre a conversa com o contexto já sugerido; o e-mail abre um rascunho preenchido. Nada é enviado a partir desta página e não há formulário para preencher.",
+        "O WhatsApp abre a conversa com o contexto já sugerido; o e-mail abre o briefing estruturado, que monta o rascunho preenchido. Nada é enviado a partir desta página.",
   },
   boot: {
     skip: "Pular introdução",
@@ -644,8 +644,13 @@ Se você não pediu este link, ignore esta mensagem — nada foi alterado.`,
     subtitle: "Trabalhos selecionados — sistemas que construí, entreguei e mensurei.",
     heroTitle: "Projetos",
     heroSubtitle: "Selecionados",
+    kicker: "// PROJETOS",
     destaque: "Destaque",
     outros: "Outros projetos",
+    stackLabel: "STACK",
+    dominioProprio: "Domínio próprio",
+    ctaAcessar: "Acessar",
+    ctaGithub: "GitHub",
     accessGitHub: "Repositório GitHub do {nome}",
     acessar: "Acessar {nome} no próprio domínio",
     semDominio: "Sem domínio próprio",

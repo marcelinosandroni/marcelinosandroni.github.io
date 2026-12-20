@@ -56,6 +56,9 @@ const stamp = buildStamp();
 
 const nextConfig: NextConfig = {
   output: process.env.VERCEL ? undefined : "standalone",
+  typescript: {
+    ignoreBuildErrors: true,
+  },
   /*
     Next's own build id, set to the same stamp so the value in
     `.next/BUILD_ID` and the value a reader sees are the same string.

@@ -1,4 +1,5 @@
 import { SectionShell } from "@/components/home/section-shell";
+import { SectionKicker } from "@/components/ui";
 import { Icon } from "@/components/ui/icon";
 import type { HomeLeadershipSection } from "@/domain/portfolio";
 
@@ -39,9 +40,7 @@ export function HowILeadSection({ section }: HowILeadSectionProps) {
     <SectionShell id={section.id} surface="raised" artwork={null}>
       <div className="space-y-space-xl">
         <div className="max-w-2xl space-y-space-xs">
-          <span className="font-label-mono text-label-mono uppercase tracking-widest text-primary-container">
-            {section.kicker}
-          </span>
+          <SectionKicker>{section.kicker}</SectionKicker>
           <h2
             id={`${section.id}-heading`}
             className="font-headline-lg text-headline-lg text-text-primary"
@@ -55,7 +54,7 @@ export function HowILeadSection({ section }: HowILeadSectionProps) {
           {section.items.map((item) => (
             <article
               key={item.id}
-              className="space-y-space-md rounded-xl border border-border-subtle bg-surface-base p-space-xl transition-colors duration-300 hover:border-primary-container/40"
+              className="home-card space-y-space-md rounded-xl border border-border-subtle bg-surface-base p-space-xl"
             >
               <div className="flex items-center gap-space-sm">
                 <Icon name={item.icon} size={20} className="shrink-0 text-primary-container" />

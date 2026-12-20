@@ -35,18 +35,15 @@ export function StackProfileEditor({
   initialProfiles,
   catalog,
   categories,
-  locale,
 }: {
   initialProfiles: StackProfileSummary[];
   catalog: ReadonlyArray<TechnologyCatalogEntry>;
   categories: ReadonlyArray<TechnologyCategory>;
-  locale: string;
 }): React.ReactElement {
   const [profiles, setProfiles] = useState(initialProfiles);
   const [draft, setDraft] = useState("");
   const { status, pending, notify, write } = useAdminWrite();
 
-  const slugById = new Map(catalog.map((entry) => [entry.id, entry.slug]));
   const labelBySlug = new Map(catalog.map((entry) => [entry.slug, entry.label]));
 
   const describe = (slugs: readonly string[]): string =>

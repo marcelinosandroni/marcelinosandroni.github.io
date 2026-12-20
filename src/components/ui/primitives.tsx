@@ -42,23 +42,48 @@ export function StatusPill({ label, tone = "primary", pulse = true }: StatusPill
 export interface SectionHeadingProps {
   kicker: string;
   title: string;
+  /** Second line of the heading, rendered accented (Stitch Redesign §1). */
+  titleAccent?: string;
   note?: string;
   /** Heading level, so the page outline stays correct at every depth. */
   level?: 2 | 3;
   id?: string;
 }
 
-export function SectionHeading({ kicker, title, note, level = 2, id }: SectionHeadingProps) {
+export interface SectionKickerProps {
+  children: React.ReactNode;
+}
+
+/**
+ * Section kicker pill — the Stitch reference's eyebrow treatment.
+ *
+ * A lime dot, a hairline border and mono uppercase label: it gives every band
+ * the same scannable start marker without repeating the section title itself.
+ */
+export function SectionKicker({ children }: SectionKickerProps) {
+  return (
+    <span
+      data-section-kicker=""
+      className="inline-flex items-center gap-space-xs self-start rounded-full border border-border-subtle bg-surface-raised px-space-sm py-1"
+    >
+      <span aria-hidden="true" className="msd-pulse h-1.5 w-1.5 rounded-full bg-primary-container" />
+      <span className="font-label-mono text-label-mono uppercase tracking-widest text-text-secondary">
+        {children}
+      </span>
+    </span>
+  );
+}
+
+export function SectionHeading({ kicker, title, titleAccent, note, level = 2, id }: SectionHeadingProps) {
   const Heading = level === 2 ? "h2" : "h3";
 
   return (
     <div className="flex flex-col gap-space-md md:flex-row md:items-end md:justify-between">
-      <div>
-        <span className="font-label-mono text-label-mono uppercase tracking-widest text-primary-container">
-          {kicker}
-        </span>
-        <Heading id={id} className="mt-space-xs font-headline-lg text-headline-lg text-text-primary">
+      <div className="space-y-space-xs">
+        <SectionKicker>{kicker}</SectionKicker>
+        <Heading id={id} className="font-headline-lg text-headline-lg text-text-primary">
           {title}
+          {titleAccent ? <span className="block text-primary-container">{titleAccent}</span> : null}
         </Heading>
       </div>
       {note ? (
@@ -77,16 +102,18 @@ export interface ChipProps {
   label: string;
   tone?: AccentTone;
   size?: "sm" | "md";
+  /** Extra classes (e.g. the arsenal maturity filter dimming a chip). */
+  className?: string;
 }
 
-export function Chip({ label, tone = "tertiary", size = "md" }: ChipProps) {
+export function Chip({ label, tone = "tertiary", size = "md", className = "" }: ChipProps) {
   const toneClasses = ACCENT_CHIP[tone];
 
   return (
     <span
       className={`inline-flex items-center rounded border font-label-mono text-label-mono uppercase ${toneClasses} ${
         size === "sm" ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1"
-      }`}
+      } ${className}`}
     >
       {label}
     </span>

@@ -1,7 +1,8 @@
 import { SectionHeading } from "@/components/ui";
 import { SectionShell } from "@/components/home/section-shell";
-import { ACCENT_TEXT, Icon } from "@/components/ui/icon";
+import { ACCENT_TEXT } from "@/components/ui/icon";
 import type { AccentTone, HomeKpi, HomeKpiSection } from "@/domain/portfolio";
+
 export interface KpiSectionProps {
   section: HomeKpiSection;
 }
@@ -20,13 +21,12 @@ const HOVER_ACCENT = {
 } as const satisfies Record<AccentTone, string>;
 
 /**
- * Executive KPI grid (DESIGN.md §8.2).
+ * Executive KPI grid (Stitch Redesign §1 "Matriz de Resultados Auditáveis").
  *
- * Each card is a claim plus its proof: the monumental statistic is the claim and
- * the footer strip is the measurement. Stat scale is a data decision
- * (`scale: "monumental" | "headline"`) so a numeric metric reads at 48px and a
- * qualitative one at 32px — the eye finds the number that matters instead of
- * scanning four equally loud values.
+ * Each card is an audited claim: eyebrow (label) + audit badge (index), the
+ * monumental figure with its unit, the outcome title, the narrative and a
+ * two-row proof strip. Stat scale is a data decision (`scale: "monumental" |
+ * "headline"`) so a numeric metric reads at 48px and a qualitative one at 32px.
  */
 export function KpiSection({ section }: KpiSectionProps) {
   return (
@@ -36,8 +36,13 @@ export function KpiSection({ section }: KpiSectionProps) {
           id={`${section.id}-heading`}
           kicker={section.kicker}
           title={section.title}
+          titleAccent={section.titleAccent}
           note={section.note}
         />
+
+        <p className="font-label-mono text-label-mono uppercase text-text-muted">
+          {section.audit.label} <span className="normal-case text-text-secondary">{section.audit.value}</span>
+        </p>
 
         <div className="grid grid-cols-1 gap-space-lg md:grid-cols-2 lg:grid-cols-4">
           {section.items.map((kpi) => (
@@ -54,34 +59,44 @@ function KpiCard({ kpi }: { kpi: HomeKpi }) {
   const isMonumental = kpi.scale === "monumental";
 
   return (
-    <article
-      className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-raised p-space-lg shadow-lg transition-shadow duration-300 hover:shadow-primary-container/5"
-    >
+    <article className="home-card group flex flex-col justify-between gap-space-md rounded-xl border border-border-subtle bg-surface-raised p-space-lg shadow-lg">
       <div className="space-y-space-md">
-        <div className="flex items-center justify-between gap-space-sm">
-          <span className="font-label-mono text-label-mono uppercase text-text-muted">
+        <div className="flex items-start justify-between gap-space-sm">
+          <span className="flex items-center gap-space-xs pt-1 font-label-mono text-label-mono uppercase text-text-muted">
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
             {kpi.label}
           </span>
-          <Icon name={kpi.icon} size={20} className={`shrink-0 ${accent}`} />
+          <span className="shrink-0 rounded border border-border-subtle px-1.5 py-0.5 font-label-mono text-[10px] uppercase tracking-wide text-text-muted">
+            {kpi.index}
+          </span>
         </div>
 
-        <p
-          className={`font-extrabold tracking-tight text-text-primary transition-colors duration-300 ${HOVER_ACCENT[kpi.accent]} ${
-            isMonumental
-              ? "font-metric-stat text-metric-stat-mobile md:text-metric-stat"
-              : "font-headline-lg text-headline-lg"
-          }`}
-        >
-          {kpi.value}
+        <p className="flex flex-wrap items-baseline gap-space-xs">
+          <span
+            className={`font-extrabold tracking-tight text-text-primary transition-colors duration-300 ${HOVER_ACCENT[kpi.accent]} ${
+              isMonumental
+                ? "font-metric-stat text-metric-stat-mobile md:text-metric-stat"
+                : "font-headline-lg text-headline-lg"
+            }`}
+          >
+            {kpi.value}
+          </span>
+          <span className={`font-label-mono text-label-mono ${accent}`}>{kpi.unit}</span>
         </p>
+
+        <h3 className="font-headline-sm text-headline-sm text-text-primary">{kpi.title}</h3>
 
         <p className="font-body-sm text-body-sm text-text-secondary">{kpi.description}</p>
       </div>
 
-      <div className="mt-space-md flex items-center justify-between gap-space-sm rounded bg-surface-overlay/50 p-space-xs font-label-mono text-label-mono text-text-muted">
-        <span className="truncate">{kpi.footnote.label}</span>
-        <span className={`shrink-0 text-[10px] font-bold ${accent}`}>{kpi.footnote.value}</span>
-      </div>
+      <dl className="mt-space-md space-y-1 border-t border-border-subtle pt-space-sm font-label-mono text-[10px] uppercase text-text-muted">
+        {kpi.facts.map((fact) => (
+          <div key={fact.label} className="flex items-center justify-between gap-space-sm">
+            <dt className="truncate">{fact.label}</dt>
+            <dd className={`shrink-0 font-bold ${accent}`}>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
     </article>
   );
 }

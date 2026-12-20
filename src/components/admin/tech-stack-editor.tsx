@@ -43,7 +43,7 @@ export function TechStackEditor({
 }): React.ReactElement {
   const [clusters, setClusters] = useState(initialClusters);
   const [status, setStatus] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
+  const [pending] = useTransition();
 
   const write = useCallback(
     async (

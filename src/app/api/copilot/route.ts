@@ -1,9 +1,20 @@
 import { NextResponse } from "next/server";
 
+import { COPILOT_RATE_LIMIT } from "@/domain/rate-limit/rate-limit";
 import { negotiateLocale } from "@/infrastructure/i18n";
+import { clientKeyFrom, createInMemoryRateLimiter } from "@/infrastructure/rate-limit/in-memory-rate-limiter";
 import { getListArticles, getArticle } from "@/infrastructure/repositories";
 import { AskResumeCopilot } from "@/application/ai/ask-resume-copilot";
 import { getDictionary } from "@/i18n";
+
+/**
+ * The per-address ceiling for this endpoint.
+ *
+ * Module scope on purpose: one counter per server instance, shared by every
+ * request this instance serves. See `in-memory-rate-limiter.ts` for what that is
+ * and is not worth.
+ */
+const limiter = createInMemoryRateLimiter(COPILOT_RATE_LIMIT);
 
 /**
  * Answers an incoming question from published content.
@@ -15,8 +26,31 @@ import { getDictionary } from "@/i18n";
  * The locale comes from `Accept-Language` via the shared negotiator rather than
  * a bespoke parser, so the copilot answers in the language the visitor is
  * already reading.
+ *
+ * ## Why a rate limit on a read-only endpoint
+ *
+ * Because "read-only" is not "cheap". One question loads the published catalog
+ * and runs retrieval over it, so an anonymous caller with a loop turns this route
+ * into a database load generator. The limit is per address and generous for a
+ * person (see `COPILOT_RATE_LIMIT`); `429` with `retry-after` is the honest answer
+ * to the caller that exceeds it.
  */
 export async function POST(request: Request) {
+  const decision = limiter.check(clientKeyFrom(request));
+
+  if (!decision.allowed) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      {
+        status: 429,
+        headers: {
+          "cache-control": "no-store",
+          "retry-after": String(decision.retryAfterSeconds),
+        },
+      },
+    );
+  }
+
   const locale = negotiateLocale(request.headers.get("accept-language"));
   const t = await getDictionary(locale);
 

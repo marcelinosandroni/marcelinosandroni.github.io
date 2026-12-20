@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 
+import { ContactGatewaySection } from "@/components/home/contact-gateway";
 import { ProjetosList } from "@/components/projetos/ProjetosList";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -63,6 +65,12 @@ export default async function Page({
   const home = getHomeContent(locale);
   const resume = getResumeContent(locale);
 
+  // Detecta ambiente de desenvolvimento pelo host da requisição.
+  // Quando acessado via dev.marcelinosandroni.com, usa dominiosDev.
+  const headersList = await headers();
+  const host = headersList.get("host") ?? "";
+  const isDev = host === "dev.marcelinosandroni.com";
+
   const sections = [
     { key: "overview", label: t.nav.home, href: homePath(locale) },
     { key: "contact", label: t.nav.contact, href: `#${home.contact.id}` },
@@ -71,7 +79,6 @@ export default async function Page({
     { key: "resume", label: t.nav.resume, href: resumePath(locale) },
     { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
     { key: "writing", label: t.nav.blog, href: `/${locale}/blog` },
-    { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
   ];
 
   return (
@@ -85,21 +92,33 @@ export default async function Page({
 
       <SiteHeader locale={locale} t={t} sections={sections} />
 
-      <main
-        id="main"
-        aria-label={t.a11y.mainContent}
-        className="mx-auto w-full max-w-[1320px] px-margin py-space-2xl md:px-margin-tablet lg:px-margin-desktop lg:py-space-3xl"
-      >
-        <header className="mb-space-xl">
-          <h1 className="text-heading-xl font-heading-bold text-text-primary">
-            {t.projetos.heroTitle}
-          </h1>
-          <p className="mt-space-sm text-body-lg text-text-secondary">
-            {t.projetos.heroSubtitle}
-          </p>
-        </header>
+      <main id="main" aria-label={t.a11y.mainContent}>
+        <div className="mx-auto w-full max-w-[1320px] px-margin pb-space-xl pt-space-xl md:px-margin-tablet lg:px-margin-desktop lg:pb-space-2xl lg:pt-space-2xl">
+          {/* Herói curto: título em duas linhas + subtítulo real do site. */}
+          <header className="pb-space-xl text-left lg:pb-12">
+            <p className="mb-space-md font-label-mono text-label-mono uppercase tracking-widest text-primary-container">
+              {t.projetos.kicker}
+            </p>
+            <h1 className="font-display-hero text-display-hero-mobile font-extrabold tracking-tight text-text-primary md:text-display-hero">
+              <span className="block">{t.projetos.heroTitle}</span>
+              <span className="block text-primary-container">
+                {t.projetos.heroSubtitle}
+              </span>
+            </h1>
+            <p className="mt-space-md max-w-[640px] font-body-lg text-body-lg text-text-secondary">
+              {t.projetos.subtitle}
+            </p>
+          </header>
 
-        <ProjetosList locale={locale} />
+          <ProjetosList locale={locale} isDev={isDev} t={t} />
+        </div>
+
+        <ContactGatewaySection
+          section={home.contact}
+          email={resume.contact.email}
+          phone={resume.contact.phone}
+          t={t}
+        />
       </main>
 
       <SiteFooter

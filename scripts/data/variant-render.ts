@@ -260,7 +260,6 @@ export function interpolateShell(
   let out = html;
 
   for (const marker of [...html.matchAll(/data-role="([a-z-]+)"/g)]) {
-    const key = marker[1];
     const pos = marker.index ?? 0;
     const start = html.lastIndexOf("<div", pos);
     const end = html.indexOf(BLOCK_END, pos);

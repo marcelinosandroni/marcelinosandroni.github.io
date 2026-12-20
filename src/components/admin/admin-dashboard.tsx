@@ -184,7 +184,6 @@ export function AdminDashboard({
                     initialProfiles={profiles}
                     catalog={catalog.technologies}
                     categories={catalog.categories}
-                    locale="pt-BR"
                   />
                 </div>
               )}
@@ -208,7 +207,6 @@ export function AdminDashboard({
               initialProfiles={profiles}
               catalog={catalog.technologies}
               categories={catalog.categories}
-              locale="pt-BR"
             />
           )}
         </div>

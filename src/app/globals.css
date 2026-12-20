@@ -1054,3 +1054,86 @@
     display: none;
   }
 }
+
+/* ==========================================================================
+   HOME — EXECUTIVE LAYOUT (Stitch 9761118992003764298)
+   ==========================================================================
+   The scanline grid, hover glow and sweep are the three surface treatments the
+   reference uses across its bands. They read from theme tokens so the paper and
+   matrix themes recolor them rather than fighting a hardcoded lime.
+   ========================================================================== */
+
+.home-scanlines {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-primary-container) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary-container) 4%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.home-scan-sweep {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--color-primary-container) 5%, transparent),
+    transparent
+  );
+  animation: home-scan-sweep 8s linear infinite;
+}
+
+@keyframes home-scan-sweep {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(1000%);
+  }
+}
+
+.home-card {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.home-card:hover {
+  border-color: color-mix(in srgb, var(--color-primary-container) 50%, transparent);
+  box-shadow:
+    0 0 24px -2px color-mix(in srgb, var(--color-primary-container) 18%, transparent),
+    0 8px 30px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+.home-lime-glow {
+  box-shadow: 0 0 25px -4px color-mix(in srgb, var(--color-primary-container) 28%, transparent);
+}
+
+.home-caret {
+  animation: home-blink 0.9s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes home-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-scan-sweep,
+  .home-caret {
+    display: none;
+  }
+
+  .home-card:hover {
+    transform: none;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}

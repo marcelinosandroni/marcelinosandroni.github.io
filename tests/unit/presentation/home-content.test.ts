@@ -186,10 +186,14 @@ describe("home content: locale parity", () => {
 
       for (const kpi of home.kpis.items) {
         record(`${locale}.kpi.${kpi.id}.label`, kpi.label);
+        record(`${locale}.kpi.${kpi.id}.index`, kpi.index);
         record(`${locale}.kpi.${kpi.id}.value`, kpi.value);
+        record(`${locale}.kpi.${kpi.id}.unit`, kpi.unit);
+        record(`${locale}.kpi.${kpi.id}.title`, kpi.title);
         record(`${locale}.kpi.${kpi.id}.description`, kpi.description);
-        record(`${locale}.kpi.${kpi.id}.footnote`, kpi.footnote.label);
-        record(`${locale}.kpi.${kpi.id}.footnoteValue`, kpi.footnote.value);
+        for (const fact of kpi.facts) {
+          record(`${locale}.kpi.${kpi.id}.fact.${fact.label}`, fact.value);
+        }
       }
 
       for (const cluster of home.stack.clusters) {
@@ -443,12 +447,28 @@ describe("copy rules: coherent arithmetic", () => {
     }
   });
 
-  it("anchors the combined-experience KPI to 21", () => {
+  it("anchors the KPI band to the four audited results", () => {
+    /*
+      Stitch Redesign §1 replaced the tenure tile with the four audited result
+      cards the screen carries (ROI, throughput, SRE, AI). The combined total
+      still lives in the resume summary; the band now answers "what was the
+      engineering worth", so its ids and figures are pinned here.
+    */
     for (const locale of LOCALES) {
-      const kpi = getHomeContent(locale).kpis.items.find((item) => item.id === "track");
+      const items = getHomeContent(locale).kpis.items;
 
-      expect(kpi, locale).toBeDefined();
-      expect(kpi?.value, locale).toMatch(/21/);
+      expect(items.map((item) => item.id), locale).toEqual([
+        "contractValue",
+        "throughput",
+        "platform",
+        "ai",
+      ]);
+      expect(items.map((item) => item.value), locale).toEqual(["R$ 24M", "100M+", "-95%", "+10x"]);
+      for (const kpi of items) {
+        expect(kpi.facts, `${locale}.${kpi.id}`).toHaveLength(2);
+        expect(kpi.unit, `${locale}.${kpi.id}`).not.toBe("");
+        expect(kpi.index, `${locale}.${kpi.id}`).not.toBe("");
+      }
     }
   });
 
@@ -466,64 +486,76 @@ describe("copy rules: coherent arithmetic", () => {
     }
   });
 
-  it("anchors the combined total to the two periods it adds up", () => {
+  it("keeps the combined tenure total out of the KPI band", () => {
     /*
-      The KPI tile still carries the 21, and it is allowed to — it is labelled as
-      combined experience and both halves are stated next to it, so the reader can
-      audit the sum rather than take it. This is the difference between that and
-      the old hero line, where the total was the claim and the parts were a
-      footnote.
+      The band now carries only audited results. A tenure total sitting next to
+      `R$ 24M` would read as another audited figure and invite the reader to add
+      a finance career to an engineering one — the exact framing the hero rules
+      above exist to prevent.
     */
     for (const locale of LOCALES) {
-      const kpi = getHomeContent(locale).kpis.items.find((item) => item.id === "track");
-
-      expect(kpi?.value, locale).toMatch(/21/);
-      expect(kpi?.description, locale).toMatch(/2005\D{0,3}2020/);
-      expect(kpi?.description, locale).toMatch(/2021\D{0,3}2026/);
+      for (const kpi of getHomeContent(locale).kpis.items) {
+        expect(kpi.value, `${locale}.${kpi.id}`).not.toMatch(/\b21\b/);
+      }
     }
   });
 });
 
 describe("copy rules: technical arsenal taxonomy", () => {
+  /*
+    The home's Stitch redesign splits the arsenal into six strategic fronts,
+    while the resume keeps its four broad skill groups. The chip contract is
+    what has to hold: every chip on the home is a skill the resume actually
+    claims, in one of its groups — the home may re-cut the categories, it may
+    not invent a skill.
+  */
   const EXPECTED = {
-    "pt-BR": ["Frontend & UI", "Backend Core", "DevOps & Cloud", "Inteligência Artificial"],
-    "en-US": ["Frontend & UI", "Backend Core", "DevOps & Cloud", "Artificial Intelligence"],
+    "pt-BR": [
+      "Frontend & UI",
+      "Backend Core & Execução",
+      "Arquitetura, APIs & Mensageria",
+      "Dados & Bancos de Alta Volumetria",
+      "DevOps, Cloud & SRE",
+      "Inteligência Artificial & GenAI",
+    ],
+    "en-US": [
+      "Frontend & UI",
+      "Backend Core & Execution",
+      "Architecture, APIs & Messaging",
+      "Data & High-Volume Stores",
+      "DevOps, Cloud & SRE",
+      "Artificial Intelligence & GenAI",
+    ],
   } as const;
 
   for (const locale of LOCALES) {
-    it(`groups ${locale} into exactly the four required categories`, () => {
+    it(`groups ${locale} into exactly the six strategic fronts`, () => {
       const clusters = getHomeContent(locale).stack.clusters;
 
-      expect(clusters).toHaveLength(4);
+      expect(clusters).toHaveLength(6);
       expect(clusters.map((cluster) => cluster.title)).toEqual(EXPECTED[locale]);
     });
 
-    it(`groups the ${locale} resume skills into the same four categories`, () => {
+    it(`keeps the ${locale} resume skills in the four broad groups`, () => {
       const groups = getResumeContent(locale).skillGroups;
 
       expect(groups).toHaveLength(4);
-      expect(groups.map((group) => group.label)).toEqual(EXPECTED[locale]);
     });
 
-    /**
-     * "Agrupe as skills da base": every chip on the arsenal must be a skill the
-     * resume actually claims, in the same category. Anything else is a chip the
-     * site asserts and the document of record does not support.
-     */
     it(`derives every ${locale} arsenal chip from the resume skills`, () => {
       const home = getHomeContent(locale);
       const groups = getResumeContent(locale).skillGroups;
+      const declared = new Set(
+        groups.flatMap((group) => group.skills.map((skill) => skill.label)),
+      );
+
+      expect(declared.size).toBeGreaterThan(0);
 
       for (const cluster of home.stack.clusters) {
-        const declared = new Set(
-          groups.find((group) => group.label === cluster.title)?.skills ?? [],
-        );
-
-        expect(declared.size, cluster.title).toBeGreaterThan(0);
+        expect(cluster.items.length, cluster.title).toBeGreaterThan(0);
 
         for (const item of cluster.items) {
-          const found = [...declared].some((s) => s.label === item);
-          expect(found, `${cluster.title}: "${item}"`).toBe(true);
+          expect(declared.has(item), `${cluster.title}: "${item}"`).toBe(true);
         }
       }
     });
@@ -537,8 +569,13 @@ describe("home content: link targets", () => {
       const sectionIds = new Set([
         "top",
         home.kpis.id,
+        home.manifesto.id,
         home.stack.id,
+        home.aiParadigm.id,
+        home.fullSpectrum.id,
+        home.caseStudy.id,
         home.trackRecord.id,
+        home.leadership.id,
         home.blog.id,
         home.contact.id,
         home.footer.id,
@@ -547,6 +584,8 @@ describe("home content: link targets", () => {
       const hrefs = [
         home.hero.primaryAction.href,
         home.hero.secondaryAction.href,
+        home.fullSpectrum.cta.primaryAction.href,
+        home.fullSpectrum.cta.secondaryAction.href,
         ...home.hero.channels.map((channel) => channel.href),
         ...home.contact.channels.map((channel) => channel.href),
         ...home.footer.columns.flatMap((column) =>
@@ -573,10 +612,15 @@ describe("home content: link targets", () => {
     });
   }
 
-  it("keeps the hero secondary action pointing at the track record", () => {
+  it("keeps the hero secondary action pointing at the results matrix", () => {
+    /*
+      Stitch Redesign: the hero's "Sobre" scrolls to the audited results band
+      (§1), not to the executive core — the screen puts the proof before the
+      manifesto.
+    */
     for (const locale of LOCALES) {
       const home = getHomeContent(locale);
-      expect(home.hero.secondaryAction.href).toBe(`#${home.trackRecord.id}`);
+      expect(home.hero.secondaryAction.href).toBe(`#${home.kpis.id}`);
     }
   });
 

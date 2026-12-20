@@ -121,7 +121,6 @@ export default async function Page({ params }: PageProps<"/[locale]/blog/[slug]"
     { key: "resume", label: t.nav.resume, href: resumePath(locale) },
     { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
     { key: "writing", label: t.nav.blog, href: `/${LOCALE_SEGMENTS[locale]}${SUFFIX}` },
-    { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
   ];
 
   const structuredData = {
