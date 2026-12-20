@@ -1,10 +1,13 @@
+import { AiParadigmSection } from "@/components/home/ai-paradigm";
 import { BlogPreviewSection } from "@/components/home/blog-preview";
+import { CaseStudySection } from "@/components/home/case-study";
 import { ContactGatewaySection } from "@/components/home/contact-gateway";
+import { FullSpectrumSection } from "@/components/home/full-spectrum";
 import { HomeHeroSection } from "@/components/home/home-hero";
 import { HowILeadSection } from "@/components/home/how-i-lead";
 import { KpiSection } from "@/components/home/kpi-grid";
+import { ManifestoSection } from "@/components/home/manifesto";
 import { TechArsenalSection } from "@/components/home/tech-arsenal";
-import { TrackRecordSection } from "@/components/home/track-record";
 import { ResumeCopilot } from "@/components/ai/resume-copilot";
 import { VisitorChat } from "@/components/chat/visitor-chat";
 import { TestimonialSection } from "@/components/home/testimonials";
@@ -13,10 +16,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { type Locale } from "@/domain/i18n";
 import type { ResumeTestimonial } from "@/domain/resume/resume-repository";
-import type {
-  HomeExperienceAnnotation,
-  HomeStackSection,
-} from "@/domain/portfolio";
+import type { HomeExperienceAnnotation, HomeStackSection } from "@/domain/portfolio";
 import type { ResumeContent } from "@/domain/resume/types";
 import { blogPath, homePath, resumePath } from "@/domain/site/routes";
 import { SITE_OWNER } from "@/domain/site/site-info";
@@ -65,30 +65,29 @@ export async function HomeView({
   locale,
   resume,
   stack,
-  annotations,
   testimonials = [],
   testimonialsEnabled = false,
 }: HomeViewProps) {
   const t = await getDictionary(locale);
   const typed = getHomeContent(locale);
 
-  /* The database wins where it answered, and the typed catalog answers everywhere else. */
+  /*
+    The database wins where it answered, and the typed catalog answers
+    everywhere else. The stack is the one band the admin still owns; the
+    redesign's other bands are editorial copy and live in the typed catalog.
+  */
   const home = {
     ...typed,
     stack: stack === null || stack === undefined
       ? typed.stack
       : { ...typed.stack, clusters: stack.clusters },
-    trackRecord:
-      annotations === null || annotations === undefined
-        ? typed.trackRecord
-        : { ...typed.trackRecord, annotations },
   };
 
   const sections = [
     { key: "overview", label: t.nav.home, href: homePath(locale) },
     { key: "contact", label: t.nav.contact, href: `#${home.contact.id}` },
     { key: "stack", label: t.nav.arsenal, href: `#${home.stack.id}` },
-    { key: "experience", label: t.nav.experience, href: `#${home.trackRecord.id}` },
+    { key: "experience", label: t.nav.experience, href: `#${home.fullSpectrum.id}` },
     { key: "resume", label: t.nav.resume, href: resumePath(locale) },
     { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
     { key: "writing", label: t.nav.blog, href: blogPath(locale) },
@@ -111,13 +110,11 @@ export async function HomeView({
       <main id="main" aria-label={t.a11y.mainContent}>
         <HomeHeroSection hero={home.hero} t={t} locale={locale} />
         <KpiSection section={home.kpis} />
+        <ManifestoSection section={home.manifesto} />
         <TechArsenalSection section={home.stack} />
-        <TrackRecordSection
-          section={home.trackRecord}
-          experiences={resume.experiences}
-          locale={locale}
-          openResumeLabel={home.trackRecord.resumeCtaLabel}
-        />
+        <AiParadigmSection section={home.aiParadigm} />
+        <FullSpectrumSection section={home.fullSpectrum} />
+        <CaseStudySection section={home.caseStudy} />
         <HowILeadSection section={home.leadership} />
 
         {/* After the leadership section and before the copilot: a reference is the answer to "can I trust this person" */}

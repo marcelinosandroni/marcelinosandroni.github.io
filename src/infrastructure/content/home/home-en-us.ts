@@ -25,9 +25,9 @@ export const homeContentEnUS: HomeContent = {
   hero: {
     statusPill: "Open to senior engineering and tech lead roles",
     name: "Marcelino Sandroni Dias",
-    headlineLead: "Software engineering that moves",
-    headlineAccent: "revenue and",
-    headlineTail: "scale.",
+    headlineLead: "Systems Engineering and",
+    headlineAccent: "Artificial Intelligence",
+    headlineTail: "with Balance-Sheet Returns.",
     role: "Senior Software Engineer & Tech Lead",
     narrative:
       "Six years writing software (2021–2026), on top of fifteen years in corporate financial governance (2005–2020). I work end to end across architecture, backend, frontend and DevOps — Go, distributed systems, ClickHouse, Kafka and Kubernetes at fintech scale — and I lead the teams that ship it. The accounting background is not a detour: it is why I can price compute cost and operational risk as a balance-sheet liability instead of guessing.",
@@ -39,8 +39,8 @@ export const homeContentEnUS: HomeContent = {
       icon: "calendar",
     },
     secondaryAction: {
-      label: "See the track record",
-      href: "#experience",
+      label: "About",
+      href: "#arquitetura",
     },
     availability: "Available for senior engineer and tech lead roles",
     proof: [
@@ -146,11 +146,57 @@ export const homeContentEnUS: HomeContent = {
     ],
   },
 
+  /**
+   * Executive core — the "why this architecture" band (Stitch Redesign §2).
+   */
+  manifesto: {
+    id: "arquitetura",
+    kicker: "// EXECUTIVE CORE: HOW I ARCHITECT CRITICAL SYSTEMS & AI AT SCALE",
+    title: "Accounting rigor as the engine of resilient distributed architecture",
+    note: "Fifteen years of corporate financial governance and audit on top of six years of distributed software engineering and production AI. Here, technical debt is not a metaphor: it is a balance-sheet liability with compound interest payable in latency, infrastructure and EBITDA.",
+    paragraphs: [
+      {
+        index: "01",
+        text: "Most failures in mission-critical systems do not come from unfamiliar algorithms but from a missing discipline of capital. Oversized architectures waste cloud spend; poorly drawn microservices create relational contention and contract-cancellation risk.",
+      },
+      {
+        index: "02",
+        text: "I took over a public contract weeks away from cancellation, mapped 47 critical defects in 48 hours and shipped daily hotfixes to production until the accuracy gap closed — R$ 24M/year in annual contract value rescued from cancellation.",
+      },
+    ],
+    convergence: {
+      title: "The Capital ↔ Code Convergence",
+      body: "Technical debt enters the balance sheet as a liability: cloud cost growing without revenue, latency turning into SLA penalties, incidents turning into cancellations. That is why every architecture decision here is written with the number it protects.",
+      facts: [
+        { label: "CONVERGENCE", value: "15 years finance + 6 years systems" },
+        { label: "TECHNICAL DEBT", value: "Auditable balance-sheet liability" },
+        { label: "p99 LATENCY", value: "< 10ms in continuous production" },
+      ],
+    },
+    quote: {
+      text: "If you cannot measure the cost per message processed on the balance sheet, you do not have an architecture; you have a high-risk bet.",
+      attribution: "— Marcelino Sandroni Dias",
+    },
+    blueprint: {
+      label: "// BLUEPRINT: HIGH-THROUGHPUT DISTRIBUTED PIPELINE",
+      volume: "100M+ MSGS/DAY",
+      stages: [
+        { index: "STAGE 01", name: "Kafka Broker", metric: "100M msgs/day", tag: "Partitioned" },
+        { index: "STAGE 02", name: "Go Workers", metric: "< 0.1ms overhead", tag: "Zero-Allocation" },
+        { index: "STAGE 03", name: "pgvector / RAG", metric: "HNSW Index", tag: "Multi-LLM Swarm" },
+        { index: "STAGE 04", name: "ClickHouse", metric: "Columnar OLAP", tag: "p99 < 10ms" },
+        { index: "STAGE 05", name: "C-Level Cockpit", metric: "Sub-second sync", tag: "Realtime FinOps" },
+      ],
+      flowLabel: "// REALTIME EXECUTION FLOW:",
+      flow: "Events arrive through a partitioned Kafka broker with dynamic-balancing consumers. Go workers handle sanitization, deduplication and deterministic routing. Semantic indexing runs in pgvector in parallel with sub-second analytical consolidation in ClickHouse, feeding executive dashboards with no relational contention.",
+    },
+  },
+
   stack: {
     id: "arsenal",
     kicker: "// TECH STACK",
-    title: "Four disciplines, one decision per problem",
-    note: "Every technology listed here appears on the resume, in the category it appears in here.",
+    title: "Six strategic fronts, one decision per problem",
+    note: "Closed categories, traceable to the resume. Every technology listed here appears on the resume.",
     clusters: [
       {
         id: "frontend",
@@ -165,6 +211,7 @@ export const homeContentEnUS: HomeContent = {
           "Angular",
           "Flutter",
           "React Native",
+          "Micro-frontends (Module Federation)",
           "Tailwind CSS",
           "Design System",
           "Storybook",
@@ -172,9 +219,9 @@ export const homeContentEnUS: HomeContent = {
       },
       {
         id: "backend",
-        title: "Backend Core",
+        title: "Backend Core & Execution",
         description:
-          "Hexagonal architecture, domain-driven design, high-throughput messaging and both relational and columnar data modeling.",
+          "Go, Java Spring and .NET Core services with hexagonal architecture, DDD and deterministic production delivery.",
         icon: "server",
         accent: "secondary",
         items: [
@@ -182,15 +229,49 @@ export const homeContentEnUS: HomeContent = {
           "Java (Spring Boot)",
           "C# (.NET Core)",
           "Node.js (NestJS)",
+          "Python",
+          "Microservices",
+          "Clean Arch",
+          "DDD",
+        ],
+      },
+      {
+        id: "architecture",
+        title: "Architecture, APIs & Messaging",
+        description:
+          "Contract design, high-throughput messaging and resilience patterns across services and legacy systems.",
+        icon: "code",
+        accent: "primary",
+        items: [
+          "API Gateway",
+          "BFF",
+          "CQRS",
+          "Circuit Breaker",
           "Apache Kafka",
+          "RabbitMQ (Topic Exchanges)",
+          "OAuth 2.0 (PKCE)",
+          "OIDC",
+        ],
+      },
+      {
+        id: "data",
+        title: "Data & High-Volume Stores",
+        description:
+          "Relational, columnar and vector modeling with contention under control and sub-second queries.",
+        icon: "brain",
+        accent: "secondary",
+        items: [
           "PostgreSQL",
+          "SQL Server",
           "ClickHouse",
           "Redis",
+          "pgvector",
+          "Qdrant",
         ],
       },
       {
         id: "platform",
-        title: "DevOps & Cloud",
+        title: "DevOps, Cloud & SRE",
         description:
           "Infrastructure as code, Kubernetes orchestration, distributed observability and continuous delivery with quality gates.",
         icon: "cloud",
@@ -203,12 +284,13 @@ export const homeContentEnUS: HomeContent = {
           "Azure",
           "GCP",
           "OpenTelemetry",
+          "Grafana",
           "CI/CD",
         ],
       },
       {
         id: "intelligence",
-        title: "Artificial Intelligence",
+        title: "Artificial Intelligence & GenAI",
         description:
           "GenAI applied to the development cycle, context-augmented retrieval and real-time edge inference.",
         icon: "cpu",
@@ -221,9 +303,225 @@ export const homeContentEnUS: HomeContent = {
           "TensorRT",
           "LangChain",
           "Autonomous Agents",
+          "AI Code Review",
         ],
       },
     ],
+  },
+
+  /**
+   * Applied AI paradigm — determinism over chatbot (Stitch Redesign §4).
+   */
+  aiParadigm: {
+    id: "ia-producao",
+    kicker: "// APPLIED AI PARADIGM: BEYOND THE CHATBOT, DETERMINISTIC ENGINEERING",
+    title: "Production AI Engineering: Hard Contracts, Telemetry & Autonomous Swarms",
+    note: "Every model call in a corporate system needs guaranteed structured output, deterministic verification and a hard cost ceiling.",
+    cards: [
+      {
+        index: "01.",
+        title: "Generative AI Without Audit is a Financial Liability",
+        body: "Chatbots without schema contracts are cost traps. In corporate systems, every model call needs guaranteed structured output (strict JSON Schema), deterministic type checking, programmatic fallback and a hard cost-per-token ceiling.",
+        tags: ["DETERMINISTIC SCHEMA", "CIRCUIT BREAKER", "COST-PER-TOKEN LIMIT"],
+      },
+      {
+        index: "02.",
+        title: "Multi-Agent Swarms & Autonomous RAG",
+        body: "Isolated agents fail on high-complexity problems. Swarm architecture splits work across dedicated agents: one agent synthesizes intent, a second validates fiscal compliance rules and a third runs vectorized queries on pgvector or Qdrant with cross-encoder re-ranking.",
+        tags: ["STRICT FUNCTION CALLING", "TENSORRT OPTIMIZATION", "LANGCHAIN / LANGGRAPH"],
+      },
+    ],
+    code: {
+      caption: "// Telemetry & Schema",
+      filename: "agent_contract.py",
+      stack: "PYDANTIC V2 · PYTHON 3.12",
+      lines: [
+        "from pydantic import BaseModel, Field",
+        "from typing import Literal, List",
+        "",
+        "# Deterministic contract for financial audit",
+        "class FinancialAuditResponse(BaseModel):",
+        '    contract_id: str = Field(..., pattern=r"^CT-[0-9]{6}$")',
+        "    risk_score: float = Field(..., ge=0.0, le=1.0)",
+        '    verdict: Literal["APPROVED", "FLAGGED", "REJECTED"]',
+        "    anomalies: List[str] = Field(default_factory=list)",
+        "    latency_ms: float",
+        "    cost_usd: float",
+        "",
+        "# Active telemetry in production",
+        "async def dispatch_agent_swarm(payload: dict) -> FinancialAuditResponse:",
+        "    client = AgentSwarm(timeout_ms=1200, retries=2)",
+        "    return await client.execute_with_schema(",
+        "        schema=FinancialAuditResponse,",
+        "        guardrails=[StrictJsonGuardrail(), LatencySLABudget(1200)],",
+        "    )",
+      ],
+      status: [
+        { label: "AUDIT STATUS", value: "PASS" },
+        { label: "SCHEMA", value: "STRICT JSON" },
+        { label: "TIMEOUT", value: "1.2s MAX" },
+      ],
+    },
+  },
+
+  /**
+   * The Full-Spectrum Agent — six pillars (Stitch Redesign §5) plus the résumé
+   * banner that replaces the old track-record band.
+   */
+  fullSpectrum: {
+    id: "full-spectrum",
+    kicker: "// THE FULL-SPECTRUM AGENT",
+    title: "End-to-End Mastery: From Capital to Code",
+    note: "Six pillars of autonomous execution and senior technical leadership. No communication gap between corporate strategy and production delivery.",
+    pillars: [
+      {
+        id: "capital",
+        index: "01",
+        kicker: "// BALANCE SHEET & ROI",
+        tag: "GOVERNANCE",
+        title: "Business, Finance & ROI",
+        body: "15 years of corporate financial governance and audit. Infrastructure cost priced as a balance-sheet liability instead of an intuitive estimate, with strict FinOps discipline and efficient capital allocation.",
+        facts: [
+          { label: "IMPACT", value: "R$ 24M saved / year" },
+          { label: "EFFICIENCY", value: "-83% closing time" },
+        ],
+        icon: "account",
+      },
+      {
+        id: "distributed",
+        index: "02",
+        kicker: "// DISTRIBUTED CORE",
+        tag: "HIGH VOLUME",
+        title: "Distributed Systems & High Volume",
+        body: "Event-driven microservice architecture in Go, Java Spring and .NET Core. ClickHouse analytical clusters, partitioned Apache Kafka and delivery guarantees with p99 edge latency under 10ms.",
+        facts: [
+          { label: "VOLUME", value: "100M+ msgs / day" },
+          { label: "LATENCY", value: "p99 < 10ms (ClickHouse)" },
+        ],
+        icon: "server",
+      },
+      {
+        id: "agents",
+        index: "03",
+        kicker: "// AI & AGENTS",
+        tag: "REAL INFERENCE",
+        title: "AI Engineering & Autonomous Agents",
+        body: "Orchestration of autonomous swarms, RAG contextual retrieval with pgvector and Qdrant, corporate multi-LLM integration and high-speed computer vision pipelines with TensorRT-accelerated inference.",
+        facts: [
+          { label: "ACCURACY", value: "100% license plate accuracy" },
+          { label: "FRAMEWORKS", value: "TensorRT, LangChain, RAG" },
+        ],
+        icon: "cpu",
+      },
+      {
+        id: "fullstack",
+        index: "04",
+        kicker: "// FULL-STACK & UI",
+        tag: "PERFORMANCE",
+        title: "Full-Stack Engineering & Experience",
+        body: "Resilient microfrontends in React, Next.js (RSC/SSR), Angular and cross-platform mobile apps in Flutter and React Native. Corporate design systems built and scaled with Storybook documentation and no visual regression.",
+        facts: [
+          { label: "ACCELERATION", value: "40% less dev time" },
+          { label: "SYSTEM", value: "50+ components / 15+ apps" },
+        ],
+        icon: "devices",
+      },
+      {
+        id: "cloud",
+        index: "05",
+        kicker: "// CLOUD & SRE",
+        tag: "ZERO-DOWNTIME",
+        title: "Cloud, DevOps & Resilient SRE",
+        body: "Declarative infrastructure with Terraform and Kubernetes orchestration (Helm, HPA) on AWS, Azure and GCP. Distributed observability with OpenTelemetry, zero-downtime deploys and automated rollbacks in < 2 min.",
+        facts: [
+          { label: "SPEED", value: "Deploy from 4h to 15min" },
+          { label: "INFRA COST", value: "-50% cloud cost" },
+        ],
+        icon: "cloud",
+      },
+      {
+        id: "lead",
+        index: "06",
+        kicker: "// TECH LEAD",
+        tag: "EXECUTION",
+        title: "Leadership, Product & Process",
+        body: "Fluent communication in the language of the C-level and board. Technical mentoring, continuous removal of operational bottlenecks, an automated testing culture and a predictable delivery pace without turnover.",
+        facts: [
+          { label: "ONBOARDING", value: "From 3 months to 3 weeks" },
+          { label: "MANAGEMENT", value: "Teams of 10+ devs, QAs and PMs" },
+        ],
+        icon: "shield",
+      },
+    ],
+    cta: {
+      kicker: "// DETAILED PROFESSIONAL HISTORY",
+      title: "Looking for the company-by-company history with every role?",
+      note: "The full track record (DGT, BNP Paribas, ITAÚ, ZUP and Accounting Consulting) is documented with complete metrics in the structured resume.",
+      primaryAction: { label: "HIRE FOR THE TEAM", href: "#contact", icon: "arrow-right" },
+      secondaryAction: { label: "REQUEST FULL RESUME (PDF)", href: "/resume", icon: "download" },
+    },
+  },
+
+  /**
+   * BNP Paribas case study (Stitch Redesign §6).
+   */
+  caseStudy: {
+    id: "estudo-de-caso",
+    kicker: "// PAYMENTS ARCHITECTURE & AI: SCALE IN INSTITUTIONAL MARKETS",
+    title: "Real Case Study: BNP Paribas",
+    note: "Modernization of a critical banking ecosystem for real-time payments and intelligent fund orchestration with AI, Kafka and zero tolerance for transactional failure.",
+    stats: [
+      {
+        label: "PAYMENT SETTLEMENT",
+        value: "D+1 → Real Time",
+        detail: "Zero latency bottleneck",
+      },
+      {
+        label: "ASSETS UNDER MANAGEMENT",
+        value: "+45%",
+        detail: "Portfolio expansion in 1 year",
+      },
+      {
+        label: "QUALITY & TESTING",
+        value: "95%+ coverage",
+        detail: "CI/CD and zero production drift",
+      },
+    ],
+    blocks: [
+      {
+        title: "THE BANKING CHALLENGE / DOMAIN:",
+        body: "Modernization of critical legacy monoliths (COBOL, VB and C#) into Java Spring Boot and domain-driven microservices (DDD) with Hexagonal Architecture, integrating B3, ETFs and institutional settlement.",
+      },
+      {
+        title: "DISTRIBUTED SYSTEMS & EVENTS:",
+        body: "Distributed event pipeline over Apache Kafka and Kubernetes with transactional idempotency, high-throughput messaging and partition tolerance, removing manual reconciliation and saving R$ 500k per year.",
+      },
+      {
+        title: "AI, TESTING & PRODUCTIVITY:",
+        body: "Automated three-layer test pipelines with over 95% coverage, AI agents assisting code reviews and validating banking schema contracts, accelerating the delivery cycle from months to D0 (same day).",
+      },
+    ],
+    panel: {
+      label: "KAFKA PIPELINE + HEXAGONAL ARCHITECTURE",
+      status: "STATUS: CRITICAL PRODUCTION",
+      flowLabel: "// ARCHITECTURE & SETTLEMENT LATENCY",
+      before: { label: "Legacy Monolith", value: "D+1 (Nightly Batch)" },
+      after: { label: "Event-Driven + Go/Java", value: "Real Time" },
+      note: "Decoupled architecture through ports and adapters (Hexagonal), fully isolating financial business rules from brokers, banking providers and B3 gateways.",
+      tags: [
+        "Java Spring Boot",
+        "Apache Kafka",
+        "Kubernetes",
+        "Hexagonal Architecture",
+        "Coverage > 95%",
+        "AI Review Assistance",
+      ],
+      facts: [
+        { label: "UPTIME", value: "95% → 100%" },
+        { label: "SETTLEMENT", value: "24h → < 1s" },
+        { label: "TEST COVERAGE", value: "95%+ automated" },
+      ],
+    },
   },
 
   trackRecord: {

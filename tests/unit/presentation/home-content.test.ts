@@ -485,45 +485,60 @@ describe("copy rules: coherent arithmetic", () => {
 });
 
 describe("copy rules: technical arsenal taxonomy", () => {
+  /*
+    The home's Stitch redesign splits the arsenal into six strategic fronts,
+    while the resume keeps its four broad skill groups. The chip contract is
+    what has to hold: every chip on the home is a skill the resume actually
+    claims, in one of its groups — the home may re-cut the categories, it may
+    not invent a skill.
+  */
   const EXPECTED = {
-    "pt-BR": ["Frontend & UI", "Backend Core", "DevOps & Cloud", "Inteligência Artificial"],
-    "en-US": ["Frontend & UI", "Backend Core", "DevOps & Cloud", "Artificial Intelligence"],
+    "pt-BR": [
+      "Frontend & UI",
+      "Backend Core & Execução",
+      "Arquitetura, APIs & Mensageria",
+      "Dados & Bancos de Alta Volumetria",
+      "DevOps, Cloud & SRE",
+      "Inteligência Artificial & GenAI",
+    ],
+    "en-US": [
+      "Frontend & UI",
+      "Backend Core & Execution",
+      "Architecture, APIs & Messaging",
+      "Data & High-Volume Stores",
+      "DevOps, Cloud & SRE",
+      "Artificial Intelligence & GenAI",
+    ],
   } as const;
 
   for (const locale of LOCALES) {
-    it(`groups ${locale} into exactly the four required categories`, () => {
+    it(`groups ${locale} into exactly the six strategic fronts`, () => {
       const clusters = getHomeContent(locale).stack.clusters;
 
-      expect(clusters).toHaveLength(4);
+      expect(clusters).toHaveLength(6);
       expect(clusters.map((cluster) => cluster.title)).toEqual(EXPECTED[locale]);
     });
 
-    it(`groups the ${locale} resume skills into the same four categories`, () => {
+    it(`keeps the ${locale} resume skills in the four broad groups`, () => {
       const groups = getResumeContent(locale).skillGroups;
 
       expect(groups).toHaveLength(4);
-      expect(groups.map((group) => group.label)).toEqual(EXPECTED[locale]);
     });
 
-    /**
-     * "Agrupe as skills da base": every chip on the arsenal must be a skill the
-     * resume actually claims, in the same category. Anything else is a chip the
-     * site asserts and the document of record does not support.
-     */
     it(`derives every ${locale} arsenal chip from the resume skills`, () => {
       const home = getHomeContent(locale);
       const groups = getResumeContent(locale).skillGroups;
+      const declared = new Set(
+        groups.flatMap((group) => group.skills.map((skill) => skill.label)),
+      );
+
+      expect(declared.size).toBeGreaterThan(0);
 
       for (const cluster of home.stack.clusters) {
-        const declared = new Set(
-          groups.find((group) => group.label === cluster.title)?.skills ?? [],
-        );
-
-        expect(declared.size, cluster.title).toBeGreaterThan(0);
+        expect(cluster.items.length, cluster.title).toBeGreaterThan(0);
 
         for (const item of cluster.items) {
-          const found = [...declared].some((s) => s.label === item);
-          expect(found, `${cluster.title}: "${item}"`).toBe(true);
+          expect(declared.has(item), `${cluster.title}: "${item}"`).toBe(true);
         }
       }
     });
@@ -537,8 +552,13 @@ describe("home content: link targets", () => {
       const sectionIds = new Set([
         "top",
         home.kpis.id,
+        home.manifesto.id,
         home.stack.id,
+        home.aiParadigm.id,
+        home.fullSpectrum.id,
+        home.caseStudy.id,
         home.trackRecord.id,
+        home.leadership.id,
         home.blog.id,
         home.contact.id,
         home.footer.id,
@@ -547,6 +567,8 @@ describe("home content: link targets", () => {
       const hrefs = [
         home.hero.primaryAction.href,
         home.hero.secondaryAction.href,
+        home.fullSpectrum.cta.primaryAction.href,
+        home.fullSpectrum.cta.secondaryAction.href,
         ...home.hero.channels.map((channel) => channel.href),
         ...home.contact.channels.map((channel) => channel.href),
         ...home.footer.columns.flatMap((column) =>
@@ -573,10 +595,10 @@ describe("home content: link targets", () => {
     });
   }
 
-  it("keeps the hero secondary action pointing at the track record", () => {
+  it("keeps the hero secondary action pointing at the executive core", () => {
     for (const locale of LOCALES) {
       const home = getHomeContent(locale);
-      expect(home.hero.secondaryAction.href).toBe(`#${home.trackRecord.id}`);
+      expect(home.hero.secondaryAction.href).toBe(`#${home.manifesto.id}`);
     }
   });
 
