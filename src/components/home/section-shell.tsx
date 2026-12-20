@@ -87,7 +87,7 @@ export function SectionShell({
   const drawable = hasSectionArtwork(resolved);
 
   return (
-    <Section id={id} surface={surface} className={`relative ${className}`}>
+    <Section id={id} surface={surface} className={`relative border-b border-border-subtle ${className}`}>
       {drawable ? (
         <SectionArtwork artwork={resolved} creditTemplate={artworkCredit} />
       ) : null}

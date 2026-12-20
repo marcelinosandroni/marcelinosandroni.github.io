@@ -29,7 +29,7 @@ export function PortraitFrame({ portrait }: PortraitFrameProps) {
         className="pointer-events-none absolute -inset-6 -z-10 rounded-full bg-primary-container/5 blur-3xl"
       />
 
-      <div className="relative w-full overflow-hidden rounded-2xl bg-surface-raised p-space-md shadow-2xl">
+      <div className="home-card relative w-full overflow-hidden rounded-2xl border border-border-subtle bg-surface-raised p-space-md shadow-2xl">
         {/*
           The measurement anchor for the first-visit intro.
 

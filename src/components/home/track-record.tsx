@@ -85,7 +85,7 @@ function ExperienceRow({
   isCurrent: boolean;
 }) {
   return (
-    <article className="relative overflow-hidden rounded-xl bg-surface-raised p-space-xl shadow-lg">
+    <article className="home-card relative overflow-hidden rounded-xl border border-border-subtle bg-surface-raised p-space-xl shadow-lg">
       <div className="flex flex-col justify-between gap-space-md pb-space-md lg:flex-row lg:items-start">
         <div>
           <div className="flex items-center gap-space-xs">

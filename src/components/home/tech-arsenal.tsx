@@ -1,4 +1,4 @@
-import { Chip } from "@/components/ui";
+import { Chip, SectionKicker } from "@/components/ui";
 import { SectionShell } from "@/components/home/section-shell";
 import { ACCENT_TEXT, Icon } from "@/components/ui/icon";
 import type { HomeStackSection } from "@/domain/portfolio";
@@ -22,9 +22,7 @@ export function TechArsenalSection({ section }: TechArsenalSectionProps) {
     <SectionShell id={section.id} artwork={{ section: "arsenal", placement: "corner-top-right" }}>
       <div className="space-y-space-xl">
         <div className="max-w-2xl space-y-space-xs">
-          <span className="font-label-mono text-label-mono uppercase tracking-widest text-primary-container">
-            {section.kicker}
-          </span>
+          <SectionKicker>{section.kicker}</SectionKicker>
           <h2
             id={`${section.id}-heading`}
             className="font-headline-lg text-headline-lg text-text-primary"
@@ -38,7 +36,7 @@ export function TechArsenalSection({ section }: TechArsenalSectionProps) {
           {section.clusters.map((cluster) => (
             <article
               key={cluster.id}
-              className="space-y-space-md rounded-xl bg-surface-raised p-space-xl shadow-md transition-colors duration-300 hover:bg-surface-raised/80"
+              className="home-card space-y-space-md rounded-xl border border-border-subtle bg-surface-raised p-space-xl shadow-md"
             >
               <div className="flex items-center gap-space-sm">
                 <Icon

@@ -4,10 +4,12 @@ export {
   Chip,
   Section,
   SectionHeading,
+  SectionKicker,
   StatusPill,
   type ChannelLinkProps,
   type ChipProps,
   type SectionHeadingProps,
+  type SectionKickerProps,
   type SectionProps,
   type StatusPillProps,
 } from "./primitives";
