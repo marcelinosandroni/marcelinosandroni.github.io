@@ -187,7 +187,9 @@ jobs:
 
   cleanup-branches:
     needs: [verify, e2e-dev, deploy-dev]
-    if: always()
+    # Só depois de um push (merge em develop). Em pull_request a branch remota é
+    # a cabeça do próprio PR: apagá-la fecharia o PR antes de alguém mergear.
+    if: always() && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
