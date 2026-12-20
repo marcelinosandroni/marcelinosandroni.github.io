@@ -48,7 +48,7 @@ export function BlogPreviewSection({ section, locale, t }: BlogPreviewSectionPro
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-space-lg md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-space-lg md:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <article
               key={item.slug}
