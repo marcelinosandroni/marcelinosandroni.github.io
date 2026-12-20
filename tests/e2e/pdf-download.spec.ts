@@ -13,7 +13,9 @@ test.describe("Localized routing and PDF download", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
     await expect(page.locator("h1")).toContainText("Marcelino Sandroni Dias");
     await expect(page.locator(".hero-title")).toContainText("Senior Software Engineer");
-    await expect(page.locator("#experience h2")).toContainText("Experience");
+    // The redesign replaced the old `#experience` home band with the executive
+    // bands; `#kpis` is the first one after the hero and must be on the home page.
+    await expect(page.locator("#kpis")).toHaveCount(1);
   });
 
   test("keeps the PDF download off the hero and on the full resume page", async ({ page }) => {
@@ -49,7 +51,7 @@ test.describe("Localized routing and PDF download", () => {
 
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator(".hero-title")).toContainText("Engenheiro de Software Sênior");
-    await expect(page.locator("#experience h2")).toContainText("Experiência");
+    await expect(page.locator("#kpis")).toHaveCount(1);
 
     await expect(page.getByRole("button", { name: /baixar pdf/i })).toHaveCount(0);
 
@@ -89,13 +91,13 @@ test.describe("Localized routing and PDF download", () => {
     await switchLink.click();
 
     await expect(page).toHaveURL(/\/pt-br$/);
-    await expect(page.locator("#experience h2")).toContainText("Experiência");
+    await expect(page.locator(".hero-title")).toContainText("Engenheiro de Software Sênior");
 
     const backLink = page.getByRole("link", { name: /ler este currículo em english/i });
     await backLink.click();
 
     await expect(page).toHaveURL(/\/en-us$/);
-    await expect(page.locator("#experience h2")).toContainText("Experience");
+    await expect(page.locator(".hero-title")).toContainText("Senior Software Engineer");
   });
 
   test("negotiates the locale from Accept-Language on the bare URL", async ({ browser }) => {
@@ -116,7 +118,7 @@ test.describe("Localized routing and PDF download", () => {
     await page.goto("/?locale=pt-BR");
 
     await expect(page).toHaveURL(/\/pt-br$/);
-    await expect(page.locator("#experience h2")).toContainText("Experiência");
+    await expect(page.locator(".hero-title")).toContainText("Engenheiro de Software Sênior");
   });
 
   test("normalizes non-canonical locale casing", async ({ page }) => {
