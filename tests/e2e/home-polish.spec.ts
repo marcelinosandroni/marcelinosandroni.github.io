@@ -7,6 +7,10 @@ import { expect, test, type Page } from "@playwright/test";
  *  - hero typewriter: the headline reserves its tallest state at each
  *    breakpoint, so typing/erasing never changes the h1 height nor moves the
  *    band below it;
+ *  - hero typewriter (fixed lead): the fixed text "Engenharia de Sistemas e
+ *    Inteligência Artificial" lives in its own block and its bounding box is
+ *    identical at every instant of the typing/erasing cycle, at 390 and 1440
+ *    and in both locales; only the rotating phrase below it changes;
  *  - keyboard navigation: J/↓ and K/↑ move between sections, H/← and L/→ move
  *    between the active section's cards (horizontal tracks included), on
  *    desktop and phone, without stealing keys from fields, dialogs or the
@@ -159,6 +163,146 @@ test.describe("Home v0.55 polish", () => {
         1,
       );
     });
+  }
+
+  const fixedLeadExpectations = [
+    { path: "/pt-br", label: "pt-BR", fixed: "Engenharia de Sistemas e Inteligência Artificial" },
+    { path: "/en-us", label: "en-US", fixed: "Systems Engineering and Artificial Intelligence" },
+  ];
+  for (const viewport of [
+    { label: "mobile 390", width: 390, height: 844 },
+    { label: "desktop 1440", width: 1440, height: 900 },
+  ]) {
+    for (const locale of fixedLeadExpectations) {
+      test(`hero fixed lead stays pixel-identical through the typewriter cycle (${viewport.label}, ${locale.label})`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height });
+        await page.goto(locale.path);
+        await page.evaluate(() => document.fonts.ready);
+
+        const data = await page.evaluate(async () => {
+          const h1 = document.getElementById("hero-heading");
+          const hero = document.getElementById("top");
+          const kpis = document.getElementById("kpis");
+          if (h1 === null || hero === null || kpis === null) {
+            throw new Error("hero heading, hero section or KPI section missing");
+          }
+          const fixed = h1.querySelector("[data-hero-fixed]");
+          const rotating = h1.querySelector("[data-hero-rotating]");
+          if (fixed === null || rotating === null) {
+            throw new Error("hero fixed/rotating blocks missing");
+          }
+
+          const box = (element: Element) => {
+            const rect = element.getBoundingClientRect();
+            return {
+              x: rect.x,
+              y: rect.y,
+              width: rect.width,
+              height: rect.height,
+              top: rect.top,
+              left: rect.left,
+              right: rect.right,
+              bottom: rect.bottom,
+            };
+          };
+
+          const samples: Array<{
+            t: number;
+            fixed: ReturnType<typeof box>;
+            rotating: ReturnType<typeof box>;
+            h1Height: number;
+            heroHeight: number;
+            kpisTop: number;
+            rotatingMinHeight: number;
+            phrase: string;
+          }> = [];
+
+          for (let index = 0; index < 70; index += 1) {
+            samples.push({
+              t: index * 100,
+              fixed: box(fixed),
+              rotating: box(rotating),
+              h1Height: h1.getBoundingClientRect().height,
+              heroHeight: hero.getBoundingClientRect().height,
+              kpisTop: kpis.getBoundingClientRect().top + window.scrollY,
+              rotatingMinHeight: Number.parseFloat(
+                window.getComputedStyle(rotating).minHeight,
+              ),
+              phrase: rotating.textContent ?? "",
+            });
+            await new Promise((resolve) => setTimeout(resolve, 100));
+          }
+
+          return {
+            fixedText: (fixed.textContent ?? "").trim(),
+            fixedDisplay: window.getComputedStyle(fixed).display,
+            rotatingDisplay: window.getComputedStyle(rotating).display,
+            fixedCount: h1.querySelectorAll("[data-hero-fixed]").length,
+            samples,
+          };
+        });
+
+        expect(data.fixedCount).toBe(1);
+        expect(data.fixedText).toBe(locale.fixed);
+        expect(data.fixedDisplay, "fixed lead is its own block").toBe("block");
+        expect(data.rotatingDisplay, "rotating phrase is its own block").toBe("block");
+        expect(data.samples.length).toBeGreaterThan(2);
+        expect(
+          new Set(data.samples.map((sample) => sample.phrase)).size,
+          "the typewriter is actually running during sampling",
+        ).toBeGreaterThan(1);
+
+        const first = data.samples[0];
+        if (first === undefined) {
+          throw new Error("no samples collected");
+        }
+        expect(first.rotatingMinHeight, "rotating block reserves height").toBeGreaterThan(0);
+        expect(
+          Math.abs(first.rotating.top - first.fixed.bottom),
+          "rotating phrase starts on the line right below the fixed lead",
+        ).toBeLessThanOrEqual(0.5);
+
+        for (const sample of data.samples) {
+          for (const key of [
+            "x",
+            "y",
+            "width",
+            "height",
+            "top",
+            "left",
+            "right",
+            "bottom",
+          ] as const) {
+            expect(
+              Math.abs(sample.fixed[key] - first.fixed[key]),
+              `fixed lead ${key} moved at t=${sample.t}ms`,
+            ).toBeLessThanOrEqual(0.5);
+          }
+          // The reserved rotating block itself must keep its box too: if it
+          // grew for a prefix, the h1 (and everything below) would shift.
+          for (const key of ["x", "y", "width", "height", "top", "left"] as const) {
+            expect(
+              Math.abs(sample.rotating[key] - first.rotating[key]),
+              `rotating block ${key} changed at t=${sample.t}ms`,
+            ).toBeLessThanOrEqual(0.5);
+          }
+          expect(
+            Math.abs(sample.h1Height - first.h1Height),
+            `h1 height changed at t=${sample.t}ms`,
+          ).toBeLessThanOrEqual(0.5);
+          expect(
+            Math.abs(sample.heroHeight - first.heroHeight),
+            `hero container height changed at t=${sample.t}ms`,
+          ).toBeLessThanOrEqual(0.5);
+          expect(
+            Math.abs(sample.kpisTop - first.kpisTop),
+            `band below the hero shifted at t=${sample.t}ms`,
+          ).toBeLessThanOrEqual(0.5);
+        }
+      });
+    }
   }
 
   /* ---------------------------------------------------------------- 2 -- */
