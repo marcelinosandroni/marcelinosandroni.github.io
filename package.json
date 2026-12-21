@@ -1,6 +1,6 @@
 {
   "name": "marcelino-resume-platform",
-  "version": "0.55.2",
+  "version": "0.55.3",
   "private": true,
   "packageManager": "pnpm@12.15.0",
   "engines": {
