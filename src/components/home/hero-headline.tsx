@@ -37,6 +37,16 @@ export interface HeroHeadlineProps {
  * headline is the LCP element, and a client that clears it on hydration would
  * trade a first paint for a flicker. The rotation starts after a hold instead.
  *
+ * ## Why the fixed lead and the rotating phrase are separate blocks
+ *
+ * Inline, the rotating phrase shared line boxes with the fixed lead: as the
+ * phrase grew or shrank, the lead rewrapped and its box — and the hero below
+ * it — moved. The fixed lead is now its own `display: block` line, so its
+ * width, height and position depend only on the column and the type scale,
+ * never on the phrase. The rotating phrase sits on its own block whose height
+ * is reserved for the longest phrase at every breakpoint (`.hero-title-rotating`),
+ * so typing and erasing cannot change the height of the heading either.
+ *
  * Reduced motion is honoured by never starting the timer — the markup is
  * already the finished state, and the caret is hidden by CSS.
  */
@@ -94,26 +104,31 @@ export function HeroHeadline({ name, lead, tail, alternates }: HeroHeadlineProps
   return (
     <h1
       id="hero-heading"
-      /*
-       * Inline flow, not flex: as a flex item the caret wrapped onto a line of its
-       * own whenever the last phrase filled the row, which read as a stray block
-       * under the headline on a phone. Inline, the caret always sits right after
-       * the last character — and it scales with the type via `em`, so the three
-       * breakpoints need no separate heights.
-       */
       className="hero-title text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
     >
       <span className="sr-only">
         {name}. {lead} {tail}
       </span>
-      <span aria-hidden="true">{lead}{" "}</span>
-      <span aria-hidden="true" className="text-primary-container">
-        {phrase}
+      {/*
+       * Two blocks, never inline flow: the lead's box must not depend on the
+       * phrase beside it. `data-hero-fixed` is the handle the e2e suite measures
+       * across the typing cycle.
+       */}
+      <span aria-hidden="true" data-hero-fixed="" className="hero-title-fixed">
+        {lead}
       </span>
+      {/*
+       * The phrase and its caret share the rotating block; the block's reserved
+       * height is what absorbs every phrase length without growing the h1.
+       */}
       <span
         aria-hidden="true"
-        className="home-caret ml-1 inline-block h-[0.82em] w-[0.32em] bg-primary-container align-baseline"
-      />
+        data-hero-rotating=""
+        className="hero-title-rotating text-primary-container"
+      >
+        {phrase}
+        <span className="home-caret ml-1 inline-block h-[0.82em] w-[0.32em] bg-primary-container align-baseline" />
+      </span>
     </h1>
   );
 }

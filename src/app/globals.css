@@ -1114,12 +1114,94 @@
 }
 
 /*
- * Reserve the tallest headline state (fixed lead + longest closing phrase) at
- * every width, so the typewriter's typing/erasing cannot change the h1 height
- * or push the rest of the hero. Line counts come from measuring both locales'
- * four closing phrases against the rendered h1 at 30px/36px/48px with
+ * The fixed lead and the rotating phrase are separate blocks, so the lead's
+ * box depends only on the column and type scale — never on how long the
+ * current phrase is. The rotating block keeps an inline caret right after the
+ * last character.
+ */
+.hero-title-fixed,
+.hero-title-rotating {
+  display: block;
+}
+
+.hero-title-fixed {
+  /* Full width of the column: a stable box that the phrase cannot resize. */
+  width: 100%;
+}
+
+/*
+ * Reserve the tallest rotating phrase at every breakpoint so typing/erasing
+ * cannot change the heading height or push the rest of the hero. Line counts
+ * come from measuring every prefix (caret included) of all four closing
+ * phrases in both locales against the rendered block at 30px/36px/48px with
  * leading-tight (1.25em per line). The em unit follows each breakpoint's
  * font-size, so the reservation scales with the type instead of hardcoding px.
+ *
+ * The English phrases are longer than the Portuguese ones at the same width,
+ * hence the `:lang(en)` overrides (e.g. at 1440px the longest PT phrase fits
+ * one line while the longest EN phrase needs two).
+ *
+ * Each threshold keeps a safety margin for classic (non-overlay) scrollbars,
+ * which narrow the layout width without changing the viewport media query.
+ */
+.hero-title-rotating {
+  --hero-rotating-lines: 4;
+  min-height: calc(var(--hero-rotating-lines) * 1.25em);
+}
+
+@media (min-width: 280px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 3;
+  }
+}
+
+@media (min-width: 300px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 2;
+  }
+
+  :lang(en) .hero-title-rotating {
+    --hero-rotating-lines: 3;
+  }
+}
+
+@media (min-width: 375px) {
+  :lang(en) .hero-title-rotating {
+    --hero-rotating-lines: 2;
+  }
+}
+
+@media (min-width: 520px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 1;
+  }
+
+  :lang(en) .hero-title-rotating {
+    --hero-rotating-lines: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 2;
+  }
+
+  :lang(en) .hero-title-rotating {
+    --hero-rotating-lines: 2;
+  }
+}
+
+@media (min-width: 1300px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 1;
+  }
+}
+
+/*
+ * Floor for the whole heading (fixed lead + rotating phrase), kept so the h1
+ * never collapses below the original reservation. The rotating block above
+ * carries the live reservation; this floor is a no-op wherever the content is
+ * already taller, and never changes while the typewriter runs.
  */
 .hero-title {
   --hero-title-lines: 6;
