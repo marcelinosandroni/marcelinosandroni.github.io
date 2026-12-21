@@ -2,6 +2,7 @@ import type { HomeContent } from "@/domain/portfolio";
 import { toWhatsAppHref } from "@/domain/portfolio";
 import { blogPath, resumePath } from "@/domain/site/routes";
 import { SITE_OWNER } from "@/domain/site/site-info";
+import { CAREER_HISTORY, careerFacts, currentCareerCompany } from "@/domain/portfolio/career-history";
 
 /** Prefilled message, so the conversation starts with context instead of "hi". */
 const WHATSAPP_MESSAGE = "Hi Marcelino,\n\nCompany: {company}\nI need help with: {scope}\n";
@@ -495,7 +496,7 @@ export const homeContentEnUS: HomeContent = {
     cta: {
       kicker: "// DETAILED PROFESSIONAL HISTORY",
       title: "Looking for the company-by-company history with every role?",
-      note: "The full track record (DGT, BNP Paribas, ITAÚ, ZUP and Accounting Consulting) is documented with complete metrics in the structured resume.",
+      note: `The full track record (${CAREER_HISTORY.map((entry) => entry.company["en-US"]).join(", ")}) is documented with complete metrics in the structured resume.`,
       primaryAction: { label: "HIRE FOR THE TEAM", href: "#contact", icon: "arrow-right" },
       secondaryAction: { label: "REQUEST FULL RESUME (PDF)", href: resumePath("en-US"), icon: "download" },
     },
@@ -570,38 +571,31 @@ export const homeContentEnUS: HomeContent = {
     note: "Every role, with what it changed and who it was for.",
     ctaLabel: "Open the full resume",
     resumeCtaLabel: "FULL RESUME",
-    currentCompany: "DGT",
+    currentCompany: currentCareerCompany("en-US"),
     annotations: [
       {
-        company: "DGT",
+        company: careerFacts("antlia").company["en-US"],
         impact: { label: "IMPACT", value: "R$ 24M/YEAR SAVED", accent: "primary" },
         blueprintLabel: "// ROLE STACK",
-        blueprint: ["Go", "ClickHouse", "Kafka", "Docker", "Kubernetes", "Playwright"],
-        teamLine: "LEADERSHIP: 10 PEOPLE (DEV, QA, BA, PO, PM)",
+        blueprint: ["Go", "ClickHouse", "Kafka", "Java Spring", "Angular", "Kubernetes"],
+        teamLine: "LEADERSHIP: 10 PEOPLE (DEV, QA, BA, PO, PM) // CLIENTS: BNP PARIBAS AND DGT",
       },
       {
-        company: "BNP Paribas",
-        impact: { label: "IMPACT", value: "+45% ASSETS UNDER MGMT", accent: "secondary" },
-        blueprintLabel: "// ROLE STACK",
-        blueprint: ["Java Spring", "Kafka", "Angular", "Hexagonal Architecture", "Kubernetes"],
-        teamLine: "LEADERSHIP: 8 DEVELOPERS (3 PRINCIPAL) + PO, QA, PM, 2 BAs",
-      },
-      {
-        company: "ITAÚ",
+        company: careerFacts("itau").company["en-US"],
         impact: { label: "SCALE", value: "+R$ 100B UNDER CUSTODY", accent: "primary" },
         blueprintLabel: "// ROLE STACK",
         blueprint: [".NET Core", "Flutter", "Angular", "AWS", "Messaging"],
         teamLine: "MULTI-DISCIPLINE SQUAD: 9 PEOPLE",
       },
       {
-        company: "ZUP",
+        company: careerFacts("pollux").company["en-US"],
         impact: { label: "CLOUD SAVINGS", value: "-50% INFRA COSTS", accent: "secondary" },
         blueprintLabel: "// ROLE STACK",
         blueprint: ["TypeScript", "AWS", "Serverless", "React", "Python"],
         teamLine: "PROMOTED JUNIOR TO MID-LEVEL IN 3 MONTHS // 80% OF PROJECTS AHEAD OF SCHEDULE",
       },
       {
-        company: "Consultoria",
+        company: careerFacts("consulting").company["en-US"],
         impact: { label: "MONTH-END", value: "30 DAYS → 5 DAYS (-83%)", accent: "primary" },
         blueprintLabel: "// DISCIPLINES",
         blueprint: [

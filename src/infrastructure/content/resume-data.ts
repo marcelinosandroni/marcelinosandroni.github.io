@@ -1,4 +1,5 @@
 import type { ResumeContent } from "@/domain/resume/types";
+import { careerIdentity } from "@/domain/portfolio/career-history";
 import { SITE_OWNER } from "@/domain/site/site-info";
 
 export const resumeContent: ResumeContent = {
@@ -15,15 +16,13 @@ export const resumeContent: ResumeContent = {
     "15 anos de governança financeira corporativa (2005–2020) somados a 6 anos de engenharia de software (2021–2026): 21 anos de expertise combinada. Engenheiro de Software Sênior e Tech Lead com atuação de ponta a ponta em backend, frontend, mobile e DevOps. Traduzo regras corporativas financeiras complexas em arquiteturas web escaláveis e sistemas distribuídos de alta volumetria — com resultados medidos de R$ 24 milhões/ano, 100 milhões de mensagens/dia e ganho de 10x em performance. Atuo como referência técnica: arquitetura, liderança de times multidisciplinares, mentoria e automação com IA para acelerar entregas com código limpo e sustentável.",
   experiences: [
     {
-      company: "DGT",
-      role: "Engenheiro de Software Sênior & Tech Lead",
-      period: "Out/2025 – Set/2026",
-      location: "Remoto",
-      summary: "Liderança técnica na reestruturação e modernização de sistemas críticos legados para monitoramento de segurança pública com IA, processando 100 milhões de mensagens diárias. Atuação estratégica como ponte entre negócios e tecnologia, com autonomia para definir arquitetura, processos e stack tecnológica, salvando contratos de R$ 2M/mês através de entrega de assertividade de 100% em sistemas de reconhecimento facial e prevenção criminal.",
+      ...careerIdentity("antlia", "pt-BR"),
+      summary:
+        "Engenheiro de Software Sênior na Antlia, atuando em clientes de diversos segmentos — de instituições financeiras (BNP Paribas) a segurança pública (DGT). Modernizei sistemas legados críticos do BNP Paribas, recriando o ecossistema de pagamentos com Java Spring, Angular, Kafka e DevOps completo, e liderei a reestruturação de sistemas de monitoramento de segurança pública com IA na DGT. Interfaces web em React e Angular e microsserviços em Java Spring Boot, C# .NET Core, TypeScript (Nest) e Python (Django), com HTTP RESTful, GraphQL, gRPC e mensageria, filas e event stream.",
       highlights: [
         "Resgatei contrato de R$ 24M/ano (R$ 2M/mês) em Florianópolis, elevando a assertividade do reconhecimento de placas de <60% para 100% e eliminando o risco de cancelamento.",
-        "Multipliquei em 10x o processamento de 100M de mensagens/dia, migrando MySQL para ClickHouse com ETL em Databricks e microsserviços em Go e .NET.",
-        "Liderei 10 pessoas (Dev, QA, BA, PO, PM) e cortei 40% no tempo de desenvolvimento com design system e bibliotecas compartilhadas.",
+        "Aumentei em 45% os ativos sob gestão em 1 ano no BNP Paribas, com liquidação migrando de D+1 para tempo real e uptime de 95% para 100%.",
+        "Multipliquei em 10x o processamento de 100M de mensagens/dia, migrando MySQL para ClickHouse, e liderei 10 pessoas (Dev, QA, BA, PO, PM) com corte de 40% no tempo de desenvolvimento.",
       ],
       caseStudies: [
         {
@@ -101,30 +100,6 @@ export const resumeContent: ResumeContent = {
             { label: "Componentes Criados", value: "50+", icon: "performance" },
           ],
         },
-      ],
-      technologies: [
-        ".NET Core", "Go", "Node.js", "TypeScript", "Angular", "React", "Micro-frontends",
-        "ClickHouse", "MySQL", "PostgreSQL", "Redis", "Databricks", "ETL",
-        "RabbitMQ", "Kafka", "Circuit Breaker", "Event-Driven Architecture",
-        "Docker", "Kubernetes", "Helm", "Terraform", "Jenkins", "Bitbucket Pipelines",
-        "SonarQube", "Fortify", "Playwright", "OpenTelemetry", "Grafana", "Prometheus",
-        "LLMs (Claude, GPT)", "AI Code Review", "Design System", "DDD", "TDD", "CQRS",
-      ],
-      teamSize: 10,
-      scope: "Sistemas críticos de segurança pública com IA, processamento de 100M de mensagens/dia, contratos governamentais de R$ 24M+/ano, liderança técnica transversal definindo arquitetura, processos e stack para múltiplos projetos",
-    },
-    {
-      company: "BNP Paribas",
-      role: "Engenheiro de Software Sênior",
-      period: "Dez/2022 – Set/2025",
-      location: "Remoto",
-      summary: "Liderança técnica na modernização de sistemas legados críticos do BNPP Paribas, maior cliente do banco, recriando ecossistema de pagamentos e integração com sistemas consolidados. Atuação desde planejamento até entrega, focando em sistemas distribuídos escaláveis com Java Spring, Angular microfrontend, mensageria Kafka e DevOps completo (Kubernetes, Jenkins, Helm). Entrega de novas aplicações para gerenciamento de ativos com fundos de investimento no mercado primário/atacado, integrando B3, ETFs EUA/Europa e grandes bancos/corretoras.",
-      highlights: [
-        "Aumentei em 45% os ativos sob gestão em 1 ano, com liquidação migrando de D+1 para tempo real e uptime de 95% para 100%.",
-        "Criei oportunidades na ordem de R$ 50 milhões e automatizei processos manuais, economizando R$ 500 mil por ano.",
-        "Liderei 8 devs (3 principais) modernizando COBOL, VB e C# para Java Spring e Angular, com arquitetura hexagonal, Kafka e 95%+ de cobertura de testes.",
-      ],
-      caseStudies: [
         {
           title: "Transformação Digital BNPP Paribas: De Legado Cobol a Tempo Real",
           challenge:
@@ -204,19 +179,24 @@ export const resumeContent: ResumeContent = {
         },
       ],
       technologies: [
-        "Java Spring", "Angular", "Micro-frontends", "Kafka", "Microsserviços", "Arquitetura Hexagonal",
-        "DDD", "TDD", "Clean Architecture", "SOLID", "Jenkins", "Kubernetes", "Docker", "Helm",
-        "CI/CD", "Observabilidade", "Monitoramento em Tempo Real", "B3 Integration", "ETFs",
-        "Mercado Financeiro", "Pagamentos em Tempo Real", "Gestão de Ativos", "Compliance Automation",
+        ".NET Core", "Go", "Node.js", "TypeScript", "Angular", "React", "Micro-frontends",
+        "ClickHouse", "MySQL", "PostgreSQL", "Redis", "Databricks", "ETL", "RabbitMQ", "Kafka",
+        "Circuit Breaker", "Event-Driven Architecture", "Docker", "Kubernetes", "Helm",
+        "Terraform", "Jenkins", "Bitbucket Pipelines", "SonarQube", "Fortify", "Playwright",
+        "OpenTelemetry", "Grafana", "Prometheus", "LLMs (Claude, GPT)", "AI Code Review",
+        "Design System", "DDD", "TDD", "CQRS", "Java Spring", "Microsserviços",
+        "Arquitetura Hexagonal", "Clean Architecture", "SOLID", "CI/CD", "Observabilidade",
+        "Monitoramento em Tempo Real", "B3 Integration", "ETFs", "Mercado Financeiro",
+        "Pagamentos em Tempo Real", "Gestão de Ativos", "Compliance Automation",
+        "Java Spring Boot", "C# .NET Core", "NestJS", "Python", "Django", "RESTful APIs",
+        "GraphQL", "gRPC", "Messaging", "Message Queues", "Event Streaming"
       ],
-      teamSize: 8,
-      scope: "Modernização de sistemas críticos BNPP Paribas, ecossistema de pagamentos e gestão de ativos com integração B3/global, liderança técnica completa definindo arquitetura, processos DevOps e padrões de qualidade",
+      teamSize: 10,
+      scope:
+        "Sistemas críticos para clientes de diversos segmentos — BNP Paribas (pagamentos e gestão de ativos) e DGT (segurança pública com IA) —, processamento de 100M de mensagens/dia, contrato de R$ 24M+/ano, liderança técnica definindo arquitetura, processos e stack; web em React e Angular, microsserviços em Java Spring Boot, C# .NET Core, Nest e Django com REST, GraphQL, gRPC e mensageria.",
     },
     {
-      company: "ITAÚ",
-      role: "Engenheiro de Software Pleno & Tech Lead",
-      period: "Jul/2020 – Nov/2022",
-      location: "Híbrido",
+      ...careerIdentity("itau", "pt-BR"),
       summary: "Liderança técnica no desenvolvimento de aplicações para gestão interna de ativos do mercado de atacado, controlando +R$ 100 bilhões em ativos de grandes investidores e clientes. Ecossistema de controle e investimento com inteligência e insights, integração B3, assets nacionais e internacionais. Atuação com time de 9 pessoas (6 devs, Tech Lead, PO, PM) em melhorias de processos técnicos, code review, versionamento, e mentoria de níveis júnior/pleno em front, back e mobile.",
       highlights: [
         "Desenhei a plataforma de gestão de ativos que opera +R$ 100 bilhões em custódia, com integração B3 e visão unificada em tempo real.",
@@ -303,17 +283,15 @@ export const resumeContent: ResumeContent = {
       technologies: [
         ".NET Core", "Java Spring Boot", "Angular", "Flutter", "AWS", "EC2", "S3", "Lambda", "RDS",
         "SQS", "SNS", "CloudWatch", "VPC", "IAM", "KMS", "Secrets Manager", "API Gateway",
-        "Arquitetura Hexagonal", "DDD", "TDD", "SOLID", "Clean Code", "Cypress", "Testes Unitários",
-        "Pipelines CI/CD", "Design System", "Microsserviços", "Mensageria", "Observabilidade",
+        "Arquitetura Hexagonal", "DDD", "TDD", "SOLID", "Clean Code", "Cypress",
+        "Testes Unitários", "Pipelines CI/CD", "Design System", "Microsserviços", "Mensageria",
+        "Observabilidade", "Micro-frontends", "IaC"
       ],
       teamSize: 9,
       scope: "Aplicações para gestão interna de ativos +R$ 100 bi, liderança técnica de time multidisciplinar, implementação de cultura de testes e padronização arquitetural, mentoria de devs júnior/pleno",
     },
     {
-      company: "ZUP",
-      role: "Engenheiro de Software Pleno",
-      period: "Mar/2019 – Jun/2020",
-      location: "Remoto",
+      ...careerIdentity("pollux", "pt-BR"),
       summary: "Atuação em múltiplos clientes com foco em modernização de sistemas, migração cloud e resolução de problemas críticos. Promoção de Junior para Pleno em apenas 3 meses devido a excelência técnica e impacto nas entregas. Experiência em saúde (prontuário eletrônico e previsão de consultas), financeiro (migração AWS), e esportes (entrega crítica em 2 semanas). Redução de custos de infraestrutura em 30-50%, melhoria de performance em até 200%, e entrega pontual em 80% dos projetos (20% no prazo).",
       highlights: [
         "Conduzi uma migração para AWS pública concluída em 3 meses, com prazo previsto de 6, entregando 2x de performance e 30% de redução de custo.",
@@ -407,10 +385,7 @@ export const resumeContent: ResumeContent = {
       scope: "Atuação em múltiplos clientes (saúde, financeiro, esportes) com modernização de sistemas, migração cloud, otimização de custos AWS, resolução de problemas críticos, e entrega de projetos sob prazos apertados com excelência técnica",
     },
     {
-      company: "Consultoria",
-      role: "Analista Contábil & Gestor Financeiro",
-      period: "Jul/2003 – Dez/2018",
-      location: "São Paulo",
+      ...careerIdentity("consulting", "pt-BR"),
       summary:
         "Transformação digital e reestruturação operacional de empresas através de automação de processos contábeis, gestão financeira estratégica e liderança de equipes. Atuação como ponte entre negócios e tecnologia, implementando soluções que reduziram custos operacionais em 83% e liberaram capital de giro para investimentos estratégicos.",
       highlights: [
