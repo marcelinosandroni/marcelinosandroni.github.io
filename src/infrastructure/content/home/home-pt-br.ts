@@ -1,5 +1,6 @@
 import type { HomeContent } from "@/domain/portfolio";
 import { toWhatsAppHref } from "@/domain/portfolio";
+import { blogPath, resumePath } from "@/domain/site/routes";
 import { SITE_OWNER } from "@/domain/site/site-info";
 
 /** Prefixed message, so the conversation starts with context instead of "oi". */
@@ -505,7 +506,7 @@ export const homeContentPtBR: HomeContent = {
       title: "Procura o histórico empresa a empresa com todas as passagens?",
       note: "A trajetória completa de atuação (DGT, BNP Paribas, ITAÚ, ZUP e Consultoria Contábil) está documentada com métricas completas no currículo estruturado.",
       primaryAction: { label: "CONTRATAR PARA O TIME", href: "#contact", icon: "arrow-right" },
-      secondaryAction: { label: "SOLICITAR CV COMPLETO (PDF)", href: "/resume", icon: "download" },
+      secondaryAction: { label: "SOLICITAR CV COMPLETO (PDF)", href: resumePath("pt-BR"), icon: "download" },
     },
   },
 
@@ -889,7 +890,7 @@ export const homeContentPtBR: HomeContent = {
           {
             id: "resume",
             label: "Currículo em PDF",
-            href: "/resume",
+            href: resumePath("pt-BR"),
             value: "Baixar PDF",
             icon: "download",
             external: false,
@@ -919,7 +920,7 @@ export const homeContentPtBR: HomeContent = {
           {
             id: "blog",
             label: "Blog técnico",
-            href: "/blog",
+            href: blogPath("pt-BR"),
             value: "Whitepapers",
             icon: "document",
             external: false,

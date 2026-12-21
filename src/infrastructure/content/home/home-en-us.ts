@@ -1,5 +1,6 @@
 import type { HomeContent } from "@/domain/portfolio";
 import { toWhatsAppHref } from "@/domain/portfolio";
+import { blogPath, resumePath } from "@/domain/site/routes";
 import { SITE_OWNER } from "@/domain/site/site-info";
 
 /** Prefilled message, so the conversation starts with context instead of "hi". */
@@ -496,7 +497,7 @@ export const homeContentEnUS: HomeContent = {
       title: "Looking for the company-by-company history with every role?",
       note: "The full track record (DGT, BNP Paribas, ITAÚ, ZUP and Accounting Consulting) is documented with complete metrics in the structured resume.",
       primaryAction: { label: "HIRE FOR THE TEAM", href: "#contact", icon: "arrow-right" },
-      secondaryAction: { label: "REQUEST FULL RESUME (PDF)", href: "/resume", icon: "download" },
+      secondaryAction: { label: "REQUEST FULL RESUME (PDF)", href: resumePath("en-US"), icon: "download" },
     },
   },
 
@@ -864,7 +865,7 @@ export const homeContentEnUS: HomeContent = {
           {
             id: "resume",
             label: "Resume PDF",
-            href: "/resume",
+            href: resumePath("en-US"),
             value: "Download PDF",
             icon: "download",
             external: false,
@@ -894,7 +895,7 @@ export const homeContentEnUS: HomeContent = {
           {
             id: "blog",
             label: "Technical blog",
-            href: "/blog",
+            href: blogPath("en-US"),
             value: "Whitepapers",
             icon: "document",
             external: false,

@@ -8,6 +8,15 @@ export interface FullSpectrumSectionProps {
 }
 
 /**
+ * Shared by both CTA buttons so they keep the same height, single-line label
+ * and gap at every width: stacked full-width on phones/tablets, one row from
+ * desktop. The type size steps down on narrow screens so the longest label
+ * still fits a 390px viewport without wrapping inside the button.
+ */
+const CTA_BUTTON_CLASSES =
+  "min-h-[46px] w-full whitespace-nowrap px-4 py-2.5 text-sm leading-6 sm:px-5 sm:text-[15px] xl:w-auto xl:px-6 xl:text-[16px]";
+
+/**
  * The Full-Spectrum Agent (Stitch Redesign §5).
  *
  * Six pillars, three per row on desktop, each with its kicker, its two-fact
@@ -40,9 +49,9 @@ export function FullSpectrumSection({ section }: FullSpectrumSectionProps) {
 
         <aside
           aria-label={section.cta.kicker}
-          className="home-card flex flex-col gap-space-lg rounded-xl border border-primary-container/30 bg-surface-raised p-space-xl md:flex-row md:items-center md:justify-between"
+          className="home-card flex flex-col gap-space-lg rounded-xl border border-primary-container/30 bg-surface-raised p-space-lg sm:p-space-xl xl:flex-row xl:items-center xl:justify-between"
         >
-          <div className="max-w-2xl space-y-space-xs">
+          <div className="max-w-2xl min-w-0 space-y-space-xs xl:flex-1">
             <span className="font-label-mono text-label-mono uppercase tracking-wider text-primary-container">
               {section.cta.kicker}
             </span>
@@ -51,14 +60,14 @@ export function FullSpectrumSection({ section }: FullSpectrumSectionProps) {
             </h3>
             <p className="font-body-sm text-body-sm text-text-secondary">{section.cta.note}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-space-sm">
-            <a href={section.cta.primaryAction.href} className="button button-primary">
+          <div className="flex w-full flex-col items-stretch gap-3 xl:w-auto xl:shrink-0 xl:flex-row xl:flex-wrap xl:items-center xl:justify-end xl:gap-4">
+            <a href={section.cta.primaryAction.href} className={`button button-primary ${CTA_BUTTON_CLASSES}`}>
               {section.cta.primaryAction.label}
               {section.cta.primaryAction.icon ? (
                 <Icon name={section.cta.primaryAction.icon} size={18} />
               ) : null}
             </a>
-            <a href={section.cta.secondaryAction.href} className="button button-quiet">
+            <a href={section.cta.secondaryAction.href} className={`button button-quiet ${CTA_BUTTON_CLASSES}`}>
               {section.cta.secondaryAction.label}
               {section.cta.secondaryAction.icon ? (
                 <Icon name={section.cta.secondaryAction.icon} size={18} />

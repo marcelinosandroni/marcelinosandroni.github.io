@@ -21,7 +21,7 @@ export function ManifestoSection({ section }: ManifestoSectionProps) {
   return (
     <SectionShell id={section.id} artwork={null} className="home-scanlines">
       <div className="mb-12">
-        <SectionKicker tone="accent">{section.kicker}</SectionKicker>
+        <SectionKicker>{section.kicker}</SectionKicker>
         <h2
           id={`${section.id}-heading`}
           className="mt-3 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-4xl lg:text-5xl"

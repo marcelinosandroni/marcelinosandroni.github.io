@@ -70,10 +70,10 @@ export function SectionKicker({ children, tone = "neutral" }: SectionKickerProps
   return (
     <span
       data-section-kicker=""
-      className={`inline-flex items-center gap-2 self-start rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] ${
+      className={`inline-flex items-center gap-2 self-start rounded-full border font-mono font-semibold uppercase ${
         accent
-          ? "border-primary-container/20 bg-primary-container/10 text-primary-container"
-          : "border-border-subtle bg-surface-raised text-text-muted"
+          ? "border-primary-container/20 bg-primary-container/10 px-3 py-1 text-[11px] tracking-[0.12em] text-primary-container"
+          : "border-border-subtle bg-surface-raised px-3.5 py-1.5 text-xs tracking-widest text-text-muted"
       }`}
     >
       <span

@@ -1113,6 +1113,63 @@
   box-shadow: 0 0 25px -4px color-mix(in srgb, var(--color-primary-container) 28%, transparent);
 }
 
+/*
+ * Reserve the tallest headline state (fixed lead + longest closing phrase) at
+ * every width, so the typewriter's typing/erasing cannot change the h1 height
+ * or push the rest of the hero. Line counts come from measuring both locales'
+ * four closing phrases against the rendered h1 at 30px/36px/48px with
+ * leading-tight (1.25em per line). The em unit follows each breakpoint's
+ * font-size, so the reservation scales with the type instead of hardcoding px.
+ */
+.hero-title {
+  --hero-title-lines: 6;
+  min-height: calc(var(--hero-title-lines) * 1.25em);
+}
+
+@media (min-width: 360px) {
+  .hero-title {
+    --hero-title-lines: 5;
+  }
+}
+
+@media (min-width: 375px) {
+  .hero-title {
+    --hero-title-lines: 4;
+  }
+}
+
+@media (min-width: 405px) {
+  .hero-title {
+    --hero-title-lines: 3;
+  }
+}
+
+@media (min-width: 765px) {
+  .hero-title {
+    --hero-title-lines: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    --hero-title-lines: 4;
+  }
+}
+
+@media (min-width: 1110px) {
+  .hero-title {
+    --hero-title-lines: 3;
+  }
+}
+
+/* Keyboard card navigation: the current card, without touching layout. */
+[data-nav-card-current="true"] {
+  outline: 2px solid var(--color-primary-container);
+  outline-offset: 4px;
+  scroll-margin-top: 6rem;
+  scroll-margin-bottom: 1.5rem;
+}
+
 .home-caret {
   animation: home-blink 0.9s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

@@ -93,7 +93,10 @@ export function HomeHeroSection({ hero, t }: HomeHeroSectionProps) {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 xl:gap-16">
           <div className="space-y-6 lg:col-span-7">
             {/* Eyebrow tag */}
-            <span className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-raised px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-text-muted">
+            <span
+              data-hero-eyebrow=""
+              className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-raised px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-text-muted"
+            >
               <span aria-hidden="true" className="msd-pulse h-1.5 w-1.5 rounded-full bg-text-muted" />
               {hero.statusPill}
             </span>

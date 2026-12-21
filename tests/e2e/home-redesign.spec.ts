@@ -291,7 +291,7 @@ test.describe("Home redesign — Stitch reference", () => {
     await expect(hire).toHaveAttribute("href", "#contact");
 
     const resume = band.getByRole("link", { name: /SOLICITAR CV COMPLETO/ });
-    await expect(resume).toHaveAttribute("href", "/resume");
+    await expect(resume).toHaveAttribute("href", "/pt-br/resume");
   });
 
   test("case study: BNP Paribas results, story and architecture panel", async ({ page }) => {

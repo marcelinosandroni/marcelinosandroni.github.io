@@ -9,7 +9,7 @@ import { isFeatureEnabled, visibleChannels } from "@/domain/feature-flags/featur
 import { COPYRIGHT_YEAR, SITE_RELEASE_URL, SITE_VERSION } from "@/domain/site/site-info";
 import type { HomeFooter } from "@/domain/portfolio";
 import type { Locale } from "@/domain/i18n";
-import { toLocaleSegment } from "@/domain/i18n";
+import { canonicalizeSegment, toLocaleSegment } from "@/domain/i18n";
 import type { Dictionary } from "@/i18n";
 
 export interface SiteFooterProps {
@@ -191,8 +191,12 @@ function FooterLink({
   }
 
   // Root-relative configured links are locale-prefixed so the footer never
-  // bounces a pt-BR reader to an English page.
-  const isRootRelative = href.startsWith("/") && !href.startsWith("#");
+  // bounces a pt-BR reader to an English page. Links already carrying a locale
+  // segment come from the typed catalog and are left as-is — prefixing them a
+  // second time would produce `/pt-br/pt-br/...`.
+  const firstSegment = href.slice(1).split("/")[0] ?? "";
+  const isRootRelative =
+    href.startsWith("/") && !href.startsWith("#") && canonicalizeSegment(firstSegment) === null;
   const localized = isRootRelative ? `/${localeSegment}${href}` : href;
 
   return isRootRelative ? (
