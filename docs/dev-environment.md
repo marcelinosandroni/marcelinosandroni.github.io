@@ -12,7 +12,7 @@ com 502 do Caddy, porque o processo Node morria sem supervisor).
 | App Next (standalone) | `~/marcelinosandroni.github.io/.next/standalone`, porta `3005` |
 | Supervisão | unit systemd **de usuário** `portfolio-dev.service` (linger ligado) |
 | Reverse proxy | Caddy (`hermes-caddy.service`), `~/.hermes/tools/Caddyfile` → `127.0.0.1:3005` |
-| Env do app | `/opt/dev/portfolio-dev.env` (Supabase/GoTrue local, allowlist do login) |
+| Env do app | `/opt/dev/portfolio-dev.env` (Supabase/GoTrue local, allowlist do login, `NEXT_PUBLIC_FEATURE_WHATSAPP=on` e `NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD=on`) |
 | Log | `/opt/dev/logs/portfolio-dev.log` |
 | Cheatsheet (estático) | `/var/www/cheatsheet.dev.marcelinosandroni.com` |
 
@@ -48,6 +48,13 @@ journalctl --user -u portfolio-dev.service -n 100
   resolvidos por *host* em runtime (`page.tsx` compara `Host:
   dev.marcelinosandroni.com`), então build e acesso precisam estar no mesmo
   host.
+- **As flags de feature também precisam estar no env de RUNTIME**
+  (`/opt/dev/portfolio-dev.env`). As páginas têm `revalidate = 3600` e o
+  `isFeatureEnabled` lê `env[nome]` por chave dinâmica, então o Next não inlina
+  no bundle do servidor: a primeira revalidação re-renderiza com o `process.env`
+  do processo e, sem as chaves no env, apaga os `wa.me` e o `/api/resume/*/pdf`
+  volta a 404. O `scripts/deploy-dev.sh` faz o upsert idempotente das duas
+  chaves antes de reiniciar a unit.
 - **`3000` é do whatsapp-bridge** — o portfolio dev usa `3005` de propósito.
 - **Rodar como unit de usuário exige linger** (`loginctl show-user ec2-user` →
   `Linger=yes`); sem isso o serviço morre quando a sessão SSH termina.

@@ -15,6 +15,28 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STANDALONE="$REPO_DIR/.next/standalone"
 UNIT="portfolio-dev.service"
 BASE="https://dev.marcelinosandroni.com"
+# Env de RUNTIME do standalone. Não basta passar as flags no build: as páginas
+# têm ISR (`revalidate = 3600`) e o processo do servidor re-renderiza lendo
+# `process.env` de novo — sem as chaves aqui, a primeira revalidação apaga os
+# links `wa.me` e o /api/resume/*/pdf volta a 404.
+ENV_FILE="${PORTFOLIO_DEV_ENV_FILE:-/opt/dev/portfolio-dev.env}"
+
+# Garante KEY=VALUE no env de runtime, sem tocar no resto do arquivo.
+set_runtime_flag() {
+  local key="$1" value="$2"
+  [[ -w "$ENV_FILE" ]] || { echo "ERRO: $ENV_FILE não é gravável" >&2; exit 1; }
+  if grep -qE "^${key}=" "$ENV_FILE"; then
+    sed -i "s|^${key}=.*|${key}=${value}|" "$ENV_FILE"
+  else
+    # Garante newline antes de anexar (arquivo pode não terminar em \n).
+    [[ -z "$(tail -c 1 "$ENV_FILE")" ]] || echo >> "$ENV_FILE"
+    printf '%s=%s\n' "$key" "$value" >> "$ENV_FILE"
+  fi
+}
+
+echo "==> flags de feature no env de runtime ($ENV_FILE)"
+set_runtime_flag NEXT_PUBLIC_FEATURE_WHATSAPP on
+set_runtime_flag NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD on
 
 cd "$REPO_DIR"
 

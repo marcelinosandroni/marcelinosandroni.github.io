@@ -82,6 +82,19 @@ test.describe("Dev Environment", () => {
   // Cheatsheet saiu do header e da vitrine; o link .dev é coberto por
   // "projects show dev domain links".
 
+  test("whatsapp e download do currículo ficam ativos em dev (pt-BR e en-US)", async ({
+    page,
+  }) => {
+    // As flags são lidas em runtime no ISR (revalidate=3600) — se sumirem do
+    // env do processo, a primeira revalidação apaga os links wa.me.
+    for (const path of ["/pt-br", "/en-us"]) {
+      await page.goto(path);
+      await expect(page.locator('a[href^="https://wa.me/"]').first()).toBeVisible();
+    }
+    const pdf = await page.request.get("/api/resume/pt-br/pdf");
+    expect(pdf.status()).toBe(200);
+  });
+
   test("cheatsheet dev domain loads", async ({ page }) => {
     const response = await page.goto(
       "https://cheatsheet.dev.marcelinosandroni.com/pt-br",
