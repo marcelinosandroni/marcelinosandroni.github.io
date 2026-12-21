@@ -1,8 +1,10 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
+import { fixedResumeArtifactFiles } from "../src/infrastructure/pdf/fixed-resume-artifact";
+
 /**
- * Checks that the five recruiter PDFs are actually on disk and actually complete.
+ * Checks that every recruiter PDF is on disk, complete, and paginated like its source.
  *
  * The build already fails loudly when the paginator cannot fit a sheet, and the
  * converter reports the page count it wrote. Neither of those notices that a file
@@ -15,22 +17,7 @@ import { join } from "node:path";
  * That is a failure with no symptom, which is the only kind worth a script.
  */
 
-/** What `fixedResumeFilename` builds, written out so this file has one source of truth less. */
-const EXPECTED: ReadonlyArray<readonly [string, number]> = [
-  ["resume-fixed-pt-BR.pdf", 2],
-  ["resume-fixed-pt-BR-enterprise-java.pdf", 2],
-  ["resume-fixed-pt-BR-enterprise-java-react.pdf", 2],
-  ["resume-fixed-pt-BR-enterprise-dotnet.pdf", 2],
-  ["resume-fixed-pt-BR-enterprise-dotnet-react.pdf", 2],
-  ["resume-fixed-pt-BR-modern-web.pdf", 2],
-  ["resume-fixed-en-US.pdf", 2],
-  ["resume-fixed-en-US-enterprise-java.pdf", 2],
-  ["resume-fixed-en-US-enterprise-java-react.pdf", 2],
-  ["resume-fixed-en-US-enterprise-dotnet.pdf", 2],
-  ["resume-fixed-en-US-enterprise-dotnet-react.pdf", 2],
-  ["resume-fixed-en-US-modern-web.pdf", 2],
-];
-
+const EXPECTED = fixedResumeArtifactFiles();
 const DIR = join(process.cwd(), "public", "artifacts", "fixed");
 
 /**
@@ -49,12 +36,32 @@ function pageCount(bytes: Buffer): number | null {
   return pages > 0 && tree > 0 ? pages : null;
 }
 
+/** The HTML the PDF was rendered from, by the artifact naming contract. */
+function htmlFor(name: string): string {
+  const match = /^resume-fixed-(pt-BR|en-US)(?:-(.+))?\.pdf$/.exec(name);
+
+  if (!match) throw new Error(`unexpected artifact name: ${name}`);
+
+  const locale = match[1].toLowerCase();
+  const variant = match[2];
+
+  return variant
+    ? `resume-recruiter-${locale}-${variant}.html`
+    : `resume-recruiter-${locale}.html`;
+}
+
+function expectedPages(htmlPath: string): number | null {
+  if (!existsSync(htmlPath)) return null;
+
+  return (readFileSync(htmlPath, "utf8").match(/class="a4-page"/g) ?? []).length || null;
+}
+
 function main(): void {
   const problems: string[] = [];
 
   console.log("verifying the fixed recruiter PDFs\n");
 
-  for (const [name, expectedPages] of EXPECTED) {
+  for (const name of EXPECTED) {
     const path = join(DIR, name);
 
     if (!existsSync(path)) {
@@ -81,14 +88,22 @@ function main(): void {
     }
 
     const pages = pageCount(bytes);
+    const html = htmlFor(name);
+    const expected = expectedPages(html);
 
-    if (pages !== null && pages !== expectedPages) {
-      problems.push(`${name}: ${pages} pages, expected ${expectedPages}`);
-      console.log(`  PAGES     ${name}  ${pages} (expected ${expectedPages})`);
+    if (expected === null) {
+      problems.push(`${name}: missing source ${html}`);
+      console.log(`  NO HTML  ${name}  (missing ${html})`);
       continue;
     }
 
-    console.log(`  ok        ${name}  ${Math.round(size / 1024)}KB  ${pages ?? expectedPages} pages`);
+    if (pages !== null && pages !== expected) {
+      problems.push(`${name}: ${pages} pages, expected ${expected} from ${html}`);
+      console.log(`  PAGES     ${name}  ${pages} (expected ${expected})`);
+      continue;
+    }
+
+    console.log(`  ok        ${name}  ${Math.round(size / 1024)}KB  ${pages ?? expected} pages`);
   }
 
   console.log("");

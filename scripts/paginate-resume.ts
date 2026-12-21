@@ -266,7 +266,7 @@ async function measure(html: string): Promise<ReadonlyArray<Measured>> {
         not as each block's own height.
 
         A block's height excludes its margins, and summing heights therefore drops
-        every margin between siblings - five roles with `mb-4` lose roughly 20mm
+        every margin between siblings - six roles with `mb-4` lose roughly 20mm
         that the sheet really needs. Measuring bottom-to-bottom captures the
         distance the renderer actually produced, including the margins and
         including the collapsing between them.
@@ -683,6 +683,7 @@ export const REQUIRED_ORDER: ReadonlyArray<string> = [
   "cargo",
   "cargo",
   "cargo",
+  "cargo",
 ];
 
 function assertOrder(blocks: ReadonlyArray<Measured>, slug: string): void {
@@ -704,7 +705,7 @@ function assertOrder(blocks: ReadonlyArray<Measured>, slug: string): void {
   /*
     The roles are counted separately.
 
-    The sequence above cannot tell a document with five roles from one with a
+    The sequence above cannot tell a document with six roles from one with a
     single role: collapsed, both read `... > cargo > formacao`. The count is a fact
     about the CV rather than about the layout, and a lost role is the one failure a
     reader would never notice and a recruiter would.

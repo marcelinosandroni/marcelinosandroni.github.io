@@ -104,8 +104,8 @@ test.describe("Home executive overview", () => {
      * then the figures that answer whether to keep reading. The combined total
      * still appears on the KPI tile, labelled as combined.
      */
-    await expect(hero).toContainText(/fifteen years/i);
-    await expect(hero).toContainText(/six years/i);
+    await expect(hero).toContainText(/more than fifteen years/i);
+    await expect(hero).toContainText(/more than seven years/i);
 
     // The Stitch 469b hero carries no proof band — the figures belong to the KPI
     // matrix that the "About" button scrolls to — and its channel row lists the
@@ -247,7 +247,7 @@ test.describe("Home executive overview", () => {
 
     const html = await page.content();
 
-    expect(html).toContain("Antlia");
+    expect(html).toContain("DGT - Tecnologias e Soluções");
     expect(html).toContain("ClickHouse");
   });
 

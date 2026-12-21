@@ -40,7 +40,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "A software engineer drawing on almost eight years in distributed architectures (C#/.NET, Java, Kafka, Azure) and fifteen in corporate and financial backgrounds. ",
+      "A software engineer drawing on more than seven years in distributed architectures (C#/.NET, Java, Kafka, Azure) and more than fifteen in corporate and financial backgrounds. ",
       JAVA_SUMMARY_BODY,
     ),
     metrics: metrics([
@@ -120,12 +120,22 @@ export const variant: Variant = {
       ],
     },
     {
-      key: "consultoria",
+      key: "contabilizei",
       stack: null,
       bullets: [
         [
           "Corporate Engineering Edge",
           "Team leadership and process redesign that cut the accounting close by 83%. Deep expertise in finance and tax rules, translated directly into software teams.",
+        ],
+      ],
+    },
+    {
+      key: "fcap",
+      stack: null,
+      bullets: [
+        [
+          "Accounting Foundation and Close",
+          "Worked as Accounting Assistant and Analyst on close, reconciliation and tax calculation routines, building the technical foundation that later supported financial management and domain engineering.",
         ],
       ],
     },

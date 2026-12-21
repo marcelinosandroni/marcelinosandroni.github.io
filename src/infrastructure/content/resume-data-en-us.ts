@@ -26,16 +26,16 @@ export const resumeContentEnUs: ResumeContent = {
     linkedin: "linkedin.com/in/marcelinosandroni",
   },
   summary:
-    "15 years of corporate financial governance (2005–2020) plus 6 years of software engineering (2021–2026): 21 years of combined expertise. Senior Software Engineer and Tech Lead working end to end across backend, frontend, mobile and DevOps. I translate complex corporate financial rules into scalable web architectures and high-volume distributed systems — with measured results of R$ 24 million/year, 100 million messages/day and 10x throughput gains. I work as a technical reference point: architecture, multidisciplinary team leadership, mentoring and AI-assisted automation to ship faster with clean, sustainable code.",
+    "More than 15 years of corporate financial governance (2003–2019) plus more than 7 years of software engineering (2019–2026): more than 22 years of combined expertise. Senior Software Engineer working end to end across backend, frontend, mobile and DevOps. I translate complex corporate financial rules into scalable web architectures and high-volume distributed systems — with measured results of R$ 24 million/year, 100 million messages/day and 10x throughput gains. I work as a technical reference point: architecture, multidisciplinary team leadership, mentoring and AI-assisted automation to ship faster with clean, sustainable code.",
   experiences: [
     {
-      ...careerIdentity("antlia", "en-US"),
+      ...careerIdentity("dgt", "en-US"),
       summary:
-        "Senior Software Engineer at Antlia, working with clients across segments — from financial institutions (BNP Paribas) to public security (DGT). I modernized BNPP Paribas' critical legacy systems, rebuilding its payments ecosystem with Java Spring, Angular, Kafka and full DevOps, and led the restructuring of AI-powered public-safety monitoring systems at DGT. Web interfaces in React and Angular and microservices in Java Spring Boot, C# .NET Core, TypeScript (Nest) and Python (Django), with HTTP RESTful, GraphQL, gRPC and messaging, queues and event streaming.",
+        "Technical leadership in the restructuring and modernization of critical legacy systems for AI-powered public security monitoring, processing 100 million messages daily. Strategic role as the bridge between business and technology, with the autonomy to define architecture, processes and the technology stack, saving contracts worth R$ 2M/month by delivering 100% accuracy across facial recognition and crime prevention systems.",
       highlights: [
         "Rescued a R$ 24M/year (R$ 2M/month) contract in Florianópolis, lifting license-plate recognition accuracy from <60% to 100% and removing the cancellation risk.",
-        "Grew assets under management 45% in 1 year at BNP Paribas, with settlement moving from D+1 to real time and uptime from 95% to 100%.",
-        "Multiplied throughput 10x on 100M messages/day by migrating MySQL to ClickHouse, and led 10 people (Dev, QA, BA, PO, PM) with a 40% cut in development time.",
+        "Multiplied throughput 10x on 100M messages/day by migrating MySQL to ClickHouse with Databricks ETL and Go and .NET microservices.",
+        "Led 10 people (Dev, QA, BA, PO, PM) and cut development time 40% through a design system and shared libraries.",
       ],
       caseStudies: [
         {
@@ -113,6 +113,29 @@ export const resumeContentEnUs: ResumeContent = {
             { label: "Components Created", value: "50+", icon: "performance" },
           ],
         },
+      ],
+      technologies: [
+        ".NET Core", "Go", "Node.js", "TypeScript", "Angular", "React", "Micro-frontends",
+        "ClickHouse", "MySQL", "PostgreSQL", "Redis", "Databricks", "ETL",
+        "RabbitMQ", "Kafka", "Circuit Breaker", "Event-Driven Architecture",
+        "Docker", "Kubernetes", "Helm", "Terraform", "Jenkins", "Bitbucket Pipelines",
+        "SonarQube", "Fortify", "Playwright", "OpenTelemetry", "Grafana", "Prometheus",
+        "LLMs (Claude, GPT)", "AI Code Review", "Design System", "DDD", "TDD", "CQRS",
+      ],
+      teamSize: 10,
+      scope:
+        "Critical public security systems with AI, processing 100M messages/day, R$ 24M+/year government contracts, cross-cutting technical leadership defining architecture, processes and stack for multiple projects",
+    },
+    {
+      ...careerIdentity("bnp", "en-US"),
+      summary:
+        "Technical leadership in the modernization of critical legacy systems for BNPP Paribas, the bank's largest client, recreating the payments ecosystem and integrating with consolidated systems. Involved from planning through delivery, focusing on scalable distributed systems with Java Spring, an Angular microfrontend, Kafka messaging and complete DevOps (Kubernetes, Jenkins, Helm). Delivery of new applications for asset management with investment funds in the primary/wholesale market, integrating B3, US/European ETFs and large banks/brokers.",
+      highlights: [
+        "Grew assets under management 45% in 1 year, with settlement moving from D+1 batch to real time and uptime from 95% to 100%.",
+        "Created opportunities on the order of R$ 50 million and automated manual processes, saving R$ 500 thousand per year.",
+        "Led 8 developers (3 principal) modernizing COBOL, VB and C# onto Java Spring and Angular, with hexagonal architecture, Kafka and 95%+ test coverage.",
+      ],
+      caseStudies: [
         {
           title: "BNPP Paribas Digital Transformation: From Cobol Legacy to Real Time",
           challenge:
@@ -192,21 +215,14 @@ export const resumeContentEnUs: ResumeContent = {
         },
       ],
       technologies: [
-        ".NET Core", "Go", "Node.js", "TypeScript", "Angular", "React", "Micro-frontends",
-        "ClickHouse", "MySQL", "PostgreSQL", "Redis", "Databricks", "ETL", "RabbitMQ", "Kafka",
-        "Circuit Breaker", "Event-Driven Architecture", "Docker", "Kubernetes", "Helm",
-        "Terraform", "Jenkins", "Bitbucket Pipelines", "SonarQube", "Fortify", "Playwright",
-        "OpenTelemetry", "Grafana", "Prometheus", "LLMs (Claude, GPT)", "AI Code Review",
-        "Design System", "DDD", "TDD", "CQRS", "Java Spring", "Microservices",
-        "Hexagonal Architecture", "Clean Architecture", "SOLID", "CI/CD", "Observability",
-        "Real-Time Monitoring", "B3 Integration", "ETFs", "Financial Markets",
-        "Real-Time Payments", "Asset Management", "Compliance Automation", "Java Spring Boot",
-        "C# .NET Core", "NestJS", "Python", "Django", "RESTful APIs", "GraphQL", "gRPC",
-        "Messaging", "Message Queues", "Event Streaming"
+        "Java Spring", "Angular", "Micro-frontends", "Kafka", "Microservices", "Hexagonal Architecture",
+        "DDD", "TDD", "Clean Architecture", "SOLID", "Jenkins", "Kubernetes", "Docker", "Helm",
+        "CI/CD", "Observability", "Real-Time Monitoring", "B3 Integration", "ETFs",
+        "Financial Markets", "Real-Time Payments", "Asset Management", "Compliance Automation",
       ],
-      teamSize: 10,
+      teamSize: 8,
       scope:
-        "Critical systems for clients across segments — BNP Paribas (payments and asset management) and DGT (AI-powered public security) —, processing 100M messages/day, a R$ 24M+/year contract, technical leadership defining architecture, processes and stack; web in React and Angular, microservices in Java Spring Boot, C# .NET Core, Nest and Django with REST, GraphQL, gRPC and messaging.",
+        "modernization of critical BNPP Paribas systems, payments ecosystem and asset management with B3/global integration, complete technical leadership defining architecture, DevOps processes and quality standards",
     },
     {
       ...careerIdentity("itau", "en-US"),
@@ -299,14 +315,13 @@ export const resumeContentEnUs: ResumeContent = {
         "SQS", "SNS", "CloudWatch", "VPC", "IAM", "KMS", "Secrets Manager", "API Gateway",
         "Hexagonal Architecture", "DDD", "TDD", "SOLID", "Clean Code", "Cypress", "Unit Testing",
         "CI/CD Pipelines", "Design System", "Microservices", "Messaging", "Observability",
-        "Micro-frontends", "IaC"
       ],
       teamSize: 9,
       scope:
         "Applications for internal management of assets over R$ 100 billion, multidisciplinary team technical leadership, implementation of a testing culture and architectural standardization, mentoring of junior and mid-level developers",
     },
     {
-      ...careerIdentity("pollux", "en-US"),
+      ...careerIdentity("zup", "en-US"),
       summary:
         "Work across multiple clients focused on system modernization, cloud migration and resolution of critical problems. Promoted from Junior to Mid-level in just 3 months due to technical excellence and impact on delivery. Experience in healthcare (electronic medical records and appointment forecasting), finance (AWS migration) and sports (critical delivery in 2 weeks). 30-50% reduction in infrastructure costs, performance improvements of up to 200%, and on-time delivery on 80% of projects (20% delivered early).",
       highlights: [
@@ -402,13 +417,12 @@ export const resumeContentEnUs: ResumeContent = {
         "Work across multiple clients (healthcare, finance, sports) covering system modernization, cloud migration, AWS cost optimization, resolution of critical problems, and project delivery under tight deadlines with technical excellence",
     },
     {
-      ...careerIdentity("consulting", "en-US"),
+      ...careerIdentity("contabilizei", "en-US"),
       summary:
-        "Digital transformation and operational restructuring of companies through accounting process automation, strategic financial management and team leadership. Acted as the bridge between business and technology, implementing solutions that reduced operating costs by 83% and released working capital for strategic investments.",
+        "Digital transformation and operational restructuring through accounting process automation and strategic financial management. Acted as the bridge between business and technology, implementing solutions that reduced operating costs by 83% and released working capital for strategic investments.",
       highlights: [
         "Cut the accounting close from 30 days to 5 days (−83%), freeing 20+ people for higher-value work.",
-        "Saved up to R$ 1 million per year in taxes through advanced tax planning and strategic accounting reclassification.",
-        "Allocated R$ 2 million into high-yield investments (12–15% p.a.) and eliminated 95% of manual reconciliation errors.",
+        "Implemented integrated cloud systems and real-time dashboards, raising team productivity by 40% and enabling remote work.",
       ],
       caseStudies: [
         {
@@ -427,6 +441,41 @@ export const resumeContentEnUs: ResumeContent = {
             { label: "Performance Multiplier", value: "5x", icon: "performance" },
           ],
         },
+        {
+          title: "Digital Transformation and Remote Work",
+          challenge:
+            "Teams stuck to manual processes, disconnected spreadsheets and fragmented communication, with low productivity, resistance to technological change and impossibility of remote work even for administrative functions.",
+          solution:
+            "I led complete digital transformation with: (1) Implementation of integrated cloud-based systems; (2) Creation of unified dashboards with real-time KPIs; (3) Automation of approval flows and notifications; (4) Intensive training in digital tools and new methodologies; (5) Establishment of a data-driven culture with metrics-based meetings; (6) Gradual implementation of remote work with collaboration tools.",
+          result:
+            "Complete operations modernization, successful remote work implementation for administrative functions, 40% increase in team productivity, improved organizational climate, and talent attraction through the flexibility offered.",
+          metrics: [
+            { label: "Productivity Increase", value: "40%", icon: "performance" },
+            { label: "Functions Converted to Remote", value: "Multiple areas", icon: "people" },
+            { label: "Systems Implemented", value: "Integrated Cloud-based", icon: "performance" },
+          ],
+        },
+      ],
+      technologies: [
+        "Integrated Accounting Systems",
+        "Integration APIs",
+        "Financial Dashboards",
+        "Automation Tools",
+        "Cloud Platforms",
+        "ERP Management Systems",
+      ],
+      scope:
+        "Multiple companies of different sizes and sectors, with accounting process automation, systems integration and digital transformation",
+    },
+    {
+      ...careerIdentity("fcap", "en-US"),
+      summary:
+        "Accounting, tax and financial consulting for companies of different sizes: strategic tax planning, investment management and working capital structuring. Serving as Accounting Analyst / Assistant, translating operations into measurable financial decisions.",
+      highlights: [
+        "Saved up to R$ 1 million per year in taxes through advanced tax planning and strategic accounting reclassification.",
+        "Allocated R$ 2 million into high-yield investments (12–15% p.a.) and eliminated 95% of manual reconciliation errors.",
+      ],
+      caseStudies: [
         {
           title: "Strategic Tax Planning: R$ 1 Million Savings",
           challenge:
@@ -455,33 +504,15 @@ export const resumeContentEnUs: ResumeContent = {
             { label: "Companies with Professional Management", value: "Multiple", icon: "people" },
           ],
         },
-        {
-          title: "Digital Transformation and Remote Work",
-          challenge:
-            "Teams stuck to manual processes, disconnected spreadsheets and fragmented communication, with low productivity, resistance to technological change and impossibility of remote work even for administrative functions.",
-          solution:
-            "I led complete digital transformation with: (1) Implementation of integrated cloud-based systems; (2) Creation of unified dashboards with real-time KPIs; (3) Automation of approval flows and notifications; (4) Intensive training in digital tools and new methodologies; (5) Establishment of a data-driven culture with metrics-based meetings; (6) Gradual implementation of remote work with collaboration tools.",
-          result:
-            "Complete operations modernization, successful remote work implementation for administrative functions, 40% increase in team productivity, improved organizational climate, and talent attraction through the flexibility offered.",
-          metrics: [
-            { label: "Productivity Increase", value: "40%", icon: "performance" },
-            { label: "Functions Converted to Remote", value: "Multiple areas", icon: "people" },
-            { label: "Systems Implemented", value: "Integrated Cloud-based", icon: "performance" },
-          ],
-        },
       ],
       technologies: [
         "Integrated Accounting Systems",
-        "Integration APIs",
         "Financial Dashboards",
         "Advanced Spreadsheets (Macros/VBA)",
-        "Automation Tools",
-        "Cloud Platforms",
         "ERP Management Systems",
       ],
-      teamSize: 20,
       scope:
-        "Multiple companies of different sizes and sectors, acting in accounting, tax, financial and people management consulting",
+        "Multiple companies of different sizes and sectors, acting in accounting, tax, financial and investment planning consulting",
     },
   ],
   skillGroups: [

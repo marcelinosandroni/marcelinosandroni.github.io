@@ -40,7 +40,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "Engenheiro de Software unindo quase 8 anos em ecossistemas modernos (Node, Go, React, Python) a 15 anos de background corporativo. ",
+      "Engenheiro de Software unindo mais de 7 anos em ecossistemas modernos (Node, Go, React, Python) a mais de 15 anos de background corporativo. ",
       "Atuo da concepção cloud-native ao desacoplamento de sistemas críticos. Foco em microsserviços de alta escala, micro-frontends e IA corporativa (Agentes/RAG), garantindo performance, escalabilidade e resiliência para aplicações de missão crítica, sob extrema cultura de testes.",
     ),
     metrics: metrics([
@@ -121,13 +121,24 @@ export const variant: Variant = {
       ],
     },
     {
-      key: "consultoria",
+      key: "contabilizei",
       /* A stack is what an engineering job was; this one was not. */
       stack: null,
       bullets: [
         [
           "Diferencial em Engenharia Corporativa",
           "Liderança de equipes e redesenho de processos que reduziu fechamento contábil em 83%. Expertise financeira traduzida para software de alto ROI.",
+        ],
+      ],
+    },
+    {
+      key: "fcap",
+      /* A stack is what an engineering job was; this one was not. */
+      stack: null,
+      bullets: [
+        [
+          "Base Contábil e Fechamento",
+          "Atuação como Assistente e Analista Contábil em rotinas de fechamento, conciliação e apuração, construindo a base técnica que sustentou a gestão financeira e a engenharia de domínio.",
         ],
       ],
     },

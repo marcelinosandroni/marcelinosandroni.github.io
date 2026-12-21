@@ -9,7 +9,7 @@ import { MODERN_WEB_SUMMARY_BODY } from "./shared-en";
 const MODERN_WEB_ROLES: ReadonlyArray<RoleContent> = [
   {
     key: "dgt",
-    stack: "Node.js, React, Next.js, Go, Python, AI, PostgreSQL, ClickHouse, Redis, RabbitMQ, gRPC, Kubernetes, AWS.",
+    stack: "Node.js, React, Next.js, Go, Python, AI, PostgreSQL, ClickHouse, Redis, RabbitMQ, gRPC, K8s, AWS.",
     bullets: [
       [
         "Technical Leadership & High Throughput",
@@ -76,12 +76,22 @@ const MODERN_WEB_ROLES: ReadonlyArray<RoleContent> = [
     ],
   },
   {
-    key: "consultoria",
+    key: "contabilizei",
     stack: null,
     bullets: [
       [
         "Corporate Engineering Edge",
         "Team leadership and process redesign that cut the accounting close by 83%. Financial expertise translated into high-ROI software.",
+      ],
+    ],
+  },
+  {
+    key: "fcap",
+    stack: null,
+    bullets: [
+      [
+        "Accounting Foundation and Close",
+        "Worked as Accounting Assistant and Analyst on close, reconciliation and tax calculation routines, building the technical foundation that later supported financial management and domain engineering.",
       ],
     ],
   },
@@ -120,7 +130,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "A software engineer drawing on almost eight years in modern ecosystems (Node, Go, React, Python) and fifteen in corporate and financial backgrounds. ",
+      "A software engineer drawing on more than seven years in modern ecosystems (Node, Go, React, Python) and more than fifteen in corporate and financial backgrounds. ",
       MODERN_WEB_SUMMARY_BODY,
     ),
     metrics: metrics([

@@ -67,14 +67,14 @@ describe("the English variants mirror the Portuguese ones", () => {
     }
   });
 
-  it("keeps the same five roles and the same bullet gradient in both languages", () => {
+  it("keeps the same six roles and the same bullet gradient in both languages", () => {
     /*
-      The 3/3/3/2/1 gradient is what makes page two scannable, and it is the
+      The 3/3/3/2/1/1 gradient is what makes page two scannable, and it is the
       document's rather than the language's. A variant whose English roles drifted
       from the Portuguese ones would paginate differently for a reason that has
       nothing to do with translation.
       */
-    const expected = ["dgt", "bnp-paribas", "itau", "zup", "consultoria"];
+    const expected = ["dgt", "bnp-paribas", "itau", "zup", "contabilizei", "fcap"];
 
     for (const en of VARIANTS_EN) {
       if (en.roles === undefined) {
@@ -83,11 +83,11 @@ describe("the English variants mirror the Portuguese ones", () => {
 
       const keys = en.roles.map((role) => role.key).sort();
 
-      expect(`${en.slug}: role keys: ${JSON.stringify(keys) === JSON.stringify([...expected].sort())}`).toBe(`${en.slug}: role keys: ${JSON.stringify(keys) === JSON.stringify([...expected].sort())}`);
+      expect(`${en.slug}: ${JSON.stringify(keys)}`).toBe(`${en.slug}: ${JSON.stringify([...expected].sort())}`);
 
       const counts = en.roles.map((role) => role.bullets.length);
 
-      expect(`${en.slug}: 3/3/3/2/1: ${JSON.stringify(counts) === JSON.stringify([3, 3, 3, 2, 1])}`).toBe(`${en.slug}: 3/3/3/2/1: ${JSON.stringify(counts) === JSON.stringify([3, 3, 3, 2, 1])}`);
+      expect(`${en.slug}: ${JSON.stringify(counts)}`).toBe(`${en.slug}: ${JSON.stringify([3, 3, 3, 2, 1, 1])}`);
     }
   });
 

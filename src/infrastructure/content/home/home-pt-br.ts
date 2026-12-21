@@ -37,11 +37,11 @@ export const homeContentPtBR: HomeContent = {
       "com Tolerância Zero a Falhas.",
       "do Capital ao Código Crítico.",
     ],
-    role: "Engenheiro de Software Sênior & Tech Lead",
+    role: "Engenheiro de Software Sênior",
     narrative:
-      "Engenheiro de Software & IA unindo 15 anos de governança financeira corporativa (2005–2020) a 6 anos de sistemas distribuídos e IA em produção (2021–2026). Atuo do desenho arquitetural ao cluster de inferência, com precisão técnica e impacto em EBITDA.",
+      "Engenheiro de Software & IA unindo mais de 15 anos de governança financeira corporativa (2003–2019) a mais de 7 anos de sistemas distribuídos e IA em produção (2019–2026). Atuo do desenho arquitetural ao cluster de inferência, com precisão técnica e impacto em EBITDA.",
     metaDescription:
-      "Engenheiro de Software Sênior e Tech Lead: Go, sistemas distribuídos, ClickHouse e Kafka em escala fintech. R$ 24M/ano em contrato resgatado, 100M eventos de telemetria/dia, deploy de 4h para 15min.",
+      "Engenheiro de Software Sênior: Go, sistemas distribuídos, ClickHouse e Kafka em escala fintech. R$ 24M/ano em contrato resgatado, 100M eventos de telemetria/dia, deploy de 4h para 15min.",
     primaryAction: {
       label: "Fale comigo",
       href: "#contact",
@@ -195,13 +195,13 @@ export const homeContentPtBR: HomeContent = {
     kicker: "// NÚCLEO EXECUTIVO: COMO ARQUITETO SISTEMAS CRÍTICOS & IA EM LARGA ESCALA",
     title: "O rigor contábil como motor de",
     titleAccent: "arquitetura distribuída resiliente",
-    note: "Quinze anos de governança financeira corporativa e auditoria somados a seis anos de engenharia de software distribuído e IA em produção. Aqui, dívida técnica não é metáfora: é passivo de balanço com juros compostos calculáveis em latência, infraestrutura e EBITDA.",
+    note: "Mais de quinze anos de governança financeira corporativa e auditoria somados a mais de sete anos de engenharia de software distribuído e IA em produção. Aqui, dívida técnica não é metáfora: é passivo de balanço com juros compostos calculáveis em latência, infraestrutura e EBITDA.",
     paragraphs: [],
     convergence: {
       title: "A Convergência Capital ↔ Código",
       body: "A maioria das falhas em sistemas de missão crítica não ocorre por desconhecimento de algoritmos, mas pela ausência de disciplina de capital. Arquiteturas superdimensionadas geram desperdício em nuvem; microsserviços mal concebidos criam contenção de banco relacional e risco de rescisão contratual.",
       facts: [
-        { label: "CONVERGÊNCIA", value: "15 anos finanças + 6 anos sistemas" },
+        { label: "CONVERGÊNCIA", value: "15+ anos finanças + 7+ anos sistemas" },
         { label: "DÍVIDA TÉCNICA", value: "Passivo de balanço auditável" },
         { label: "LATÊNCIA p99", value: "< 10ms em produção contínua" },
       ],
@@ -429,7 +429,7 @@ export const homeContentPtBR: HomeContent = {
         kicker: "// BALANÇO & ROI",
         tag: "GOVERNANÇA",
         title: "Negócio, Finanças & ROI",
-        body: "15 anos de governança financeira corporativa e auditoria. Precificação de custo de infraestrutura como passivo de balanço em vez de estimativa intuitiva, com disciplina rigorosa de FinOps e alocação de capital eficiente.",
+        body: "Mais de 15 anos de governança financeira corporativa e auditoria. Precificação de custo de infraestrutura como passivo de balanço em vez de estimativa intuitiva, com disciplina rigorosa de FinOps e alocação de capital eficiente.",
         facts: [
           { label: "IMPACTO", value: "R$ 24M salvos / ano" },
           { label: "EFICIÊNCIA", value: "-83% tempo de fechamento" },
@@ -585,11 +585,18 @@ export const homeContentPtBR: HomeContent = {
     currentCompany: currentCareerCompany("pt-BR"),
     annotations: [
       {
-        company: careerFacts("antlia").company["pt-BR"],
+        company: careerFacts("dgt").company["pt-BR"],
         impact: { label: "IMPACTO", value: "R$ 24M/ANO SALVOS", accent: "primary" },
         blueprintLabel: "// STACK DO PAPEL",
-        blueprint: ["Go", "ClickHouse", "Kafka", "Java Spring", "Angular", "Kubernetes"],
-        teamLine: "LIDERANÇA: 10 PESSOAS (DEV, QA, BA, PO, PM) // CLIENTES: BNP PARIBAS E DGT",
+        blueprint: ["Go", "ClickHouse", "Kafka", "RabbitMQ", "Kubernetes", ".NET Core"],
+        teamLine: "LIDERANÇA: 10 PESSOAS (DEV, QA, BA, PO, PM) // CLIENTES: DGT",
+      },
+      {
+        company: careerFacts("bnp").company["pt-BR"],
+        impact: { label: "ATIVOS SOB GESTÃO", value: "+45% EM 1 ANO", accent: "primary" },
+        blueprintLabel: "// STACK DO PAPEL",
+        blueprint: ["Java Spring", "Angular", "Kafka", "Kubernetes", "Jenkins", "Docker"],
+        teamLine: "SQUAD: 8 DEVS // COBERTURA DE TESTES 95%+ // B3 E ETFs",
       },
       {
         company: careerFacts("itau").company["pt-BR"],
@@ -599,23 +606,36 @@ export const homeContentPtBR: HomeContent = {
         teamLine: "SQUAD MULTIDISCIPLINAR: 9 PESSOAS",
       },
       {
-        company: careerFacts("pollux").company["pt-BR"],
+        company: careerFacts("zup").company["pt-BR"],
         impact: { label: "CUSTO EM NUVEM", value: "-50% DE INFRA", accent: "secondary" },
         blueprintLabel: "// STACK DO PAPEL",
         blueprint: ["TypeScript", "AWS", "Serverless", "React", "Python"],
         teamLine: "PROMOVIDO DE JÚNIOR A PLENO EM 3 MESES // 80% DOS PROJETOS ANTES DO PRAZO",
       },
       {
-        company: careerFacts("consulting").company["pt-BR"],
+        company: careerFacts("contabilizei").company["pt-BR"],
         impact: { label: "FECHAMENTO MENSAL", value: "30 → 5 DIAS (-83%)", accent: "primary" },
         blueprintLabel: "// DISCIPLINAS",
         blueprint: [
           "Sistemas Contábeis Integrados",
           "APIs de Integração",
+          "Dashboards Financeiros",
+          "Ferramentas de Automação",
           "Plataformas Cloud",
+        ],
+        teamLine: "20+ PESSOAS REALOCADAS // PRODUTIVIDADE +40%",
+      },
+      {
+        company: careerFacts("fcap").company["pt-BR"],
+        impact: { label: "PLANEJAMENTO TRIBUTÁRIO", value: "R$ 1M/ANO", accent: "tertiary" },
+        blueprintLabel: "// DISCIPLINAS",
+        blueprint: [
+          "Sistemas Contábeis Integrados",
+          "Dashboards Financeiros",
+          "Planilhas Avançadas (Macros/VBA)",
           "Sistemas de Gestão ERP",
         ],
-        teamLine: "BACHARELADO EM CIÊNCIAS CONTÁBEIS // 20+ PESSOAS REALOCADAS",
+        teamLine: "R$ 2M EM INVESTIMENTOS // 12–15% A.A.",
       },
     ],
   },
@@ -669,7 +689,7 @@ export const homeContentPtBR: HomeContent = {
         id: "commercial",
         title: "Traduzir para a sala que paga",
         practice:
-          "Defendo uma decisão de custo na linguagem do balanço, e não só na linguagem do código. Quinze anos de governança financeira é o que torna isso hábito, e não tradução.",
+          "Defendo uma decisão de custo na linguagem do balanço, e não só na linguagem do código. Mais de quinze anos de governança financeira é o que torna isso hábito, e não tradução.",
         evidence:
           "Uma migração para armazenamento colunar levou uma consulta de dashboard de 30s para 200ms e cortou 70% da carga de infraestrutura — reportado à liderança como tempo e armazenamento, não como benchmark.",
         icon: "verified",

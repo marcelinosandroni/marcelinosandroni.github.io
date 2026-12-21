@@ -40,7 +40,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "Engenheiro de Software Sênior e AI Engineer unindo quase 8 anos em arquiteturas distribuídas (Python, Node.js, Go, Kafka) a 15 anos de background corporativo e financeiro. ",
+      "Engenheiro de Software Sênior e AI Engineer unindo mais de 7 anos em arquiteturas distribuídas (Python, Node.js, Go, Kafka) a mais de 15 anos de background corporativo e financeiro. ",
       "Atuo da concepção cloud-native ao desacoplamento de sistemas críticos, microsserviços de alta escala e engenharia de IA (Agentes, RAG, Evals, MCPs), garantindo baixa latência, resiliência e impacto financeiro sob forte cultura de testes e observabilidade.",
     ),
     metrics: metrics([
@@ -71,7 +71,7 @@ export const variant: Variant = {
     },
     {
       key: "bnp-paribas",
-      stack: "Python, Node.js (NestJS), Go, Angular, Oracle SQL, PostgreSQL, Kafka, OAuth2, K8s, Jenkins, Helm, GCP.",
+      stack: "Python, Node.js (NestJS), Go, Angular, Oracle SQL, Postgres, Kafka, OAuth2, K8s, Jenkins, Helm, GCP.",
       bullets: [
         [
           "Modernização de Monolitos & EDA",
@@ -120,12 +120,22 @@ export const variant: Variant = {
       ],
     },
     {
-      key: "consultoria",
+      key: "contabilizei",
       stack: null,
       bullets: [
         [
           "Diferencial em Engenharia & Dados",
           "Liderança de equipes e automação de processos com Python e SQL que reduziu o fechamento contábil em 83%, traduzindo regras financeiras e tributárias complexas para software.",
+        ],
+      ],
+    },
+    {
+      key: "fcap",
+      stack: null,
+      bullets: [
+        [
+          "Base Contábil e Fechamento",
+          "Atuação como Assistente e Analista Contábil em rotinas de fechamento, conciliação e apuração, construindo a base técnica que sustentou a gestão financeira e a engenharia de domínio.",
         ],
       ],
     },

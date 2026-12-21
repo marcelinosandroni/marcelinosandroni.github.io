@@ -15,19 +15,33 @@ import { getHomeContent } from "@/infrastructure/content/home";
  * it — a date changed in one must never be able to drift from the other.
  */
 describe("career history: single source of truth for experiences", () => {
-  it("is ordered newest first and holds the four LinkedIn positions", () => {
+  it("is ordered newest first and holds the six LinkedIn positions", () => {
     expect(CAREER_HISTORY.map((entry) => entry.id)).toEqual([
-      "antlia",
+      "dgt",
+      "bnp",
       "itau",
-      "pollux",
-      "consulting",
+      "zup",
+      "contabilizei",
+      "fcap",
     ]);
     expect(CAREER_HISTORY.map((entry) => entry.company["en-US"])).toEqual([
-      "Antlia",
-      "Itaú Bank",
-      "Pollux Technologies",
-      "Accounting Consulting Companies",
+      "DGT - Tecnologias e Soluções",
+      "BNP Paribas",
+      "Itaú Unibanco",
+      "Zup Innovation",
+      "Contabilizei",
+      "FCAP Contábil",
     ]);
+  });
+
+  it("has no open-ended role because the latest LinkedIn position ended in Sep/2026", () => {
+    for (const entry of CAREER_HISTORY) {
+      expect(entry.period["en-US"], entry.id).not.toMatch(/Present/i);
+      expect(entry.period["pt-BR"], entry.id).not.toMatch(/Atual/i);
+    }
+
+    expect(currentCareerCompany("pt-BR")).toBeNull();
+    expect(currentCareerCompany("en-US")).toBeNull();
   });
 
   for (const locale of SUPPORTED_LOCALES) {
@@ -56,7 +70,7 @@ describe("career history: single source of truth for experiences", () => {
       );
 
       expect(home.currentCompany).toBe(currentCareerCompany(locale));
-      expect(home.currentCompany).toBe(companies[0]);
+      expect(home.currentCompany).toBeNull();
       expect(home.annotations.map((annotation) => annotation.company)).toEqual(companies);
     });
   }

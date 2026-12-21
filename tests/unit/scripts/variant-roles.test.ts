@@ -15,7 +15,8 @@ const BLOCKS: ReadonlyArray<{ key: string; stack: string | null; bullets: number
   { key: "bnp-paribas", stack: "Go", bullets: 3 },
   { key: "itau", stack: "NestJS", bullets: 3 },
   { key: "zup", stack: "Node.js", bullets: 2 },
-  { key: "consultoria", stack: null, bullets: 1 },
+  { key: "contabilizei", stack: null, bullets: 1 },
+  { key: "fcap", stack: null, bullets: 1 },
 ];
 
 /** Character budgets, from `scripts/data/resume-layout-rules.ts`. */
@@ -79,7 +80,7 @@ describe("a variant's own stacks and bullets", () => {
         The opt-in. A variant that does not own its stacks and bullets inherits the
         shell's whole, and the caller spells that `variant.roles ?? []` - so without
         this the all-or-nothing guard reads it as a variant that declared none of the
-        five roles and therefore left all five arguing for the other stack. That is a
+        six roles and therefore left all six arguing for the other stack. That is a
         real error, and it is the exact opposite of what the empty list means.
       */
       check(
@@ -121,13 +122,16 @@ describe("a variant's own stacks and bullets", () => {
         "Dez/2022 – Set/2025",
         "Jul/2020 – Nov/2022",
         "Mar/2019 – Jun/2020",
-        "Jul/2003 – Dez/2018",
+        "Jan/2014 – Fev/2019",
+        "Jul/2003 – Nov/2013",
         "(1 ano) ·",
         "(2 anos e 10 meses) ·",
         "| DGT",
         "| BNP Paribas",
         "| ITAÚ",
         "| ZUP",
+        "| Contabilizei",
+        "| FCAP Contábil",
       ]) {
         check(`"${fact}" survives the swap`, out.includes(fact));
       }
@@ -157,9 +161,10 @@ describe("a variant's own stacks and bullets", () => {
         stack, and a variant handing it one would be asserting a stack for a
         profession that never had one.
       */
-      const block = blockOf(replaceVariantRoles(shell, all(), "test"), "consultoria");
-
-      check("consultoria has no stack line", !block.includes('data-rule="stack"'));
+      for (const key of ["contabilizei", "fcap"]) {
+        const block = blockOf(replaceVariantRoles(shell, all(), "test"), key);
+        check(`${key} has no stack line`, !block.includes('data-rule="stack"'));
+      }
     });
   });
 
@@ -172,7 +177,7 @@ describe("a variant's own stacks and bullets", () => {
         halves are individually legal. Only a declaration that stops early is wrong.
       */
       expect(() => replaceVariantRoles(shell, all().slice(0, 3), "test")).toThrow(
-        /left zup, consultoria with the general résumé's text/,
+        /left zup, contabilizei, fcap with the general résumé's text/,
       );
     });
 
@@ -184,7 +189,7 @@ describe("a variant's own stacks and bullets", () => {
 
     it("refuses a role whose bullet count disagrees with the document's", () => {
       /*
-        The gradient - three, three, three, two, one - is what makes page two
+        The gradient - three, three, three, two, one, one - is what makes page two
         scannable. A variant free to add a fourth bullet to the accounting role would
         be choosing the page count from a field whose name says nothing about pages.
       */
@@ -195,7 +200,7 @@ describe("a variant's own stacks and bullets", () => {
 
     it("refuses a stack for a role the document gives no stack line", () => {
       expect(() =>
-        replaceVariantRoles(shell, all({ consultoria: { stack: "Excel" } }), "test"),
+        replaceVariantRoles(shell, all({ contabilizei: { stack: "Excel" } }), "test"),
       ).toThrow(/has a stack, but the role in the document carries no stack line/);
     });
 

@@ -38,10 +38,12 @@ describe("Content Locale & Factual Consistency", () => {
     // Proper nouns stay identical; the generic descriptor of the consulting
     // practice is translated like any other prose.
     expect(en.experiences.map((experience) => experience.company)).toEqual([
-      "Antlia",
-      "Itaú Bank",
-      "Pollux Technologies",
-      "Accounting Consulting Companies",
+      "DGT - Tecnologias e Soluções",
+      "BNP Paribas",
+      "Itaú Unibanco",
+      "Zup Innovation",
+      "Contabilizei",
+      "FCAP Contábil",
     ]);
   });
 
@@ -49,10 +51,12 @@ describe("Content Locale & Factual Consistency", () => {
     // Only the month names are translated ("Presente" -> "Present",
     // "Dez" -> "Dec"), so the digits must match exactly.
     const expectedPeriods = [
-      "Dec/2022 – Present",
-      "Mar/2022 – Nov/2022",
-      "Jun/2021 – Jan/2022",
-      "Jan/2005 – Dec/2020",
+      "Oct/2025 – Sep/2026",
+      "Dec/2022 – Sep/2025",
+      "Jul/2020 – Nov/2022",
+      "Mar/2019 – Jun/2020",
+      "Jan/2014 – Feb/2019",
+      "Jul/2003 – Nov/2013",
     ];
 
     expect(en.experiences.map((experience) => experience.period)).toEqual(expectedPeriods);
@@ -63,40 +67,37 @@ describe("Content Locale & Factual Consistency", () => {
     }
   });
 
-  it("leaves no unexplained hole in the software career", () => {
+  it("chains every role with no unexplained hole in the career", () => {
     /*
-     * A gap is not automatically a lie — people leave jobs and take time between
-     * them — but an *unexplained* one is the first thing a hiring manager looks
-     * for, and it was twenty months long here. This asserts the shape rather than
-     * the dates: consecutive software roles must chain, so a future edit cannot
-     * reopen the hole without a test failure naming it.
-     *
-     * `Present` is the current role and carries no end year, and the list is
-     * newest-first, so the chain to check is everything *between* the current
-     * role and the accounting career that precedes engineering: Antlia → Itaú →
-     * Pollux. The 5-month step from the accounting career into Pollux is
-     * excluded on purpose — that is the transition the whole positioning is
-     * built on, and it is explained in the copy.
+     * None of these roles is current: the latest LinkedIn position (DGT) ended
+     * in Sep/2026. The six periods must still chain newest-first, with at most a
+     * short handover between consecutive roles, so a future edit cannot reopen a
+     * multi-month gap without a test naming it.
      */
-    const software = en.experiences.slice(1, -1);
-    const yearOf = (value: string): number => Number(value.match(/(\d{4})$/)?.[1]);
+    const monthIndex: Record<string, number> = {
+      Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6,
+      Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12,
+    };
+    const toMonth = (value: string): number => {
+      const match = value.match(/^([A-Z][a-z]{2})\/(\d{4})$/);
+      expect(match, value).not.toBeNull();
+      return Number(match![2]) * 12 + monthIndex[match![1]];
+    };
 
-    for (let index = 0; index < software.length - 1; index += 1) {
-      const current = software[index];
-      const next = software[index + 1];
-
-      const currentEnd = current?.period.split("–")[1]?.trim() ?? "";
-      const nextStart = next?.period.split("–")[0]?.trim() ?? "";
-
-      const endYear = yearOf(currentEnd);
-      const startYear = yearOf(nextStart);
-
-      expect(Number.isFinite(endYear), `${current?.company} end "${currentEnd}"`).toBe(true);
-      expect(Number.isFinite(startYear), `${next?.company} start "${nextStart}"`).toBe(true);
+    for (let index = 0; index < en.experiences.length - 1; index += 1) {
+      const newer = en.experiences[index];
+      const older = en.experiences[index + 1];
+      const [newerStart] = newer.period.split("–").map((part) => part.trim());
+      const [, olderEnd] = older.period.split("–").map((part) => part.trim());
+      const gapMonths = toMonth(newerStart) - toMonth(olderEnd) - 1;
 
       expect(
-        startYear - endYear,
-        `${current?.company} ends ${currentEnd} and ${next?.company} starts ${nextStart}`,
+        gapMonths,
+        `${newer.company} starts ${newerStart} after ${older.company} ends ${olderEnd}`,
+      ).toBeGreaterThanOrEqual(0);
+      expect(
+        gapMonths,
+        `${newer.company} starts ${newerStart} after ${older.company} ends ${olderEnd}`,
       ).toBeLessThanOrEqual(1);
     }
   });
@@ -104,9 +105,11 @@ describe("Content Locale & Factual Consistency", () => {
   it("translates the role instead of dropping the seniority", () => {
     const expectedRoles = [
       "Senior Software Engineer",
+      "Senior Software Engineer",
       "Full Stack Web Developer",
       "Full Stack Web Developer",
       "Accounting Analyst",
+      "Accounting Analyst / Assistant",
     ];
 
     expect(en.experiences.map((experience) => experience.role)).toEqual(expectedRoles);

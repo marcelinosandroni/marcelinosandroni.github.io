@@ -27,7 +27,7 @@ const JAVA_REACT_ROLES: ReadonlyArray<RoleContent> = [
   },
   {
     key: "bnp-paribas",
-    stack: "Java (Spring Boot/Batch), React, Next.js, Micro-frontends, Oracle SQL, Kafka, OAuth2, K8s, Jenkins, Helm.",
+    stack: "Java (Spring Boot/Batch), React, Next, Microfrontends, Oracle SQL, Kafka, OAuth2, K8s, Jenkins, Helm.",
     bullets: [
       [
         "Bank Monolith Modernisation",
@@ -76,12 +76,22 @@ const JAVA_REACT_ROLES: ReadonlyArray<RoleContent> = [
     ],
   },
   {
-    key: "consultoria",
+    key: "contabilizei",
     stack: null,
     bullets: [
       [
         "Corporate Engineering Edge",
         "Team leadership and process redesign that cut the accounting close by 83%. Deep expertise in finance and tax rules, translated directly into software teams.",
+      ],
+    ],
+  },
+  {
+    key: "fcap",
+    stack: null,
+    bullets: [
+      [
+        "Accounting Foundation and Close",
+        "Worked as Accounting Assistant and Analyst on close, reconciliation and tax calculation routines, building the technical foundation that later supported financial management and domain engineering.",
       ],
     ],
   },
@@ -120,7 +130,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "A software engineer drawing on almost eight years in distributed architectures (Java, Spring, React, Kafka) and fifteen in corporate and financial backgrounds. ",
+      "A software engineer drawing on more than seven years in distributed architectures (Java, Spring, React, Kafka) and more than fifteen in corporate and financial backgrounds. ",
       JAVA_SUMMARY_BODY,
     ),
     metrics: metrics([

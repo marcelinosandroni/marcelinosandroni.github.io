@@ -40,7 +40,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "Senior Software Engineer and AI Engineer combining nearly 8 years in distributed architectures (Python, Node.js, Go, Kafka) with 15 years of corporate and financial background. ",
+      "Senior Software Engineer and AI Engineer combining more than seven years in distributed architectures (Python, Node.js, Go, Kafka) with more than fifteen years of corporate and financial background. ",
       "I work from cloud-native conception to decoupling critical systems, high-scale microservices, and AI engineering (Agents, RAG, Evals, MCPs), ensuring low latency, resilience, and financial impact under a strong testing and observability culture.",
     ),
     metrics: metrics([
@@ -71,7 +71,7 @@ export const variant: Variant = {
     },
     {
       key: "bnp-paribas",
-      stack: "Python, Node.js (NestJS), Go, Angular, Oracle SQL, PostgreSQL, Kafka, OAuth2, K8s, Jenkins, Helm, GCP.",
+      stack: "Python, Node.js (NestJS), Go, Angular, Oracle SQL, Postgres, Kafka, OAuth2, K8s, Jenkins, Helm, GCP.",
       bullets: [
         [
           "Monolith Modernization &amp; EDA",
@@ -120,12 +120,22 @@ export const variant: Variant = {
       ],
     },
     {
-      key: "consultoria",
+      key: "contabilizei",
       stack: null,
       bullets: [
         [
           "Engineering &amp; Data Differentiator",
           "Team leadership and process automation with Python and SQL that reduced accounting close time by 83%, translating complex financial and tax rules into software.",
+        ],
+      ],
+    },
+    {
+      key: "fcap",
+      stack: null,
+      bullets: [
+        [
+          "Accounting Foundation and Close",
+          "Worked as Accounting Assistant and Analyst on close, reconciliation and tax calculation routines, building the technical foundation that later supported financial management and domain engineering.",
         ],
       ],
     },

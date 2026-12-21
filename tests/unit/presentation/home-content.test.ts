@@ -420,7 +420,7 @@ describe("copy rules: coherent arithmetic", () => {
       const { narrative } = getHomeContent(locale).hero;
 
       expect(narrative, locale).toMatch(/\b15\b|fifteen|quinze/i);
-      expect(narrative, locale).toMatch(/\b6\b|\bsix\b|\bseis\b/i);
+      expect(narrative, locale).toMatch(/\b7\b|seven|sete/i);
     }
   });
 
@@ -435,8 +435,8 @@ describe("copy rules: coherent arithmetic", () => {
     for (const locale of LOCALES) {
       const { narrative } = getHomeContent(locale).hero;
 
-      expect(narrative, locale).not.toMatch(/21 years of (software|engineering)/i);
-      expect(narrative, locale).not.toMatch(/21 anos de (software|engenharia)/i);
+      expect(narrative, locale).not.toMatch(/23 years of (software|engineering)/i);
+      expect(narrative, locale).not.toMatch(/23 anos de (software|engenharia)/i);
     }
   });
 
@@ -444,7 +444,7 @@ describe("copy rules: coherent arithmetic", () => {
     for (const locale of LOCALES) {
       const { summary } = getResumeContent(locale);
 
-      for (const figure of ["15", "6", "21"]) {
+      for (const figure of ["15", "7", "22"]) {
         expect(summary, `${locale} summary`).toContain(figure);
       }
     }
@@ -484,8 +484,8 @@ describe("copy rules: coherent arithmetic", () => {
     for (const locale of LOCALES) {
       const { narrative } = getHomeContent(locale).hero;
 
-      expect(narrative, locale).toMatch(/2005\D{0,3}2020/);
-      expect(narrative, locale).toMatch(/2021\D{0,3}2026/);
+      expect(narrative, locale).toMatch(/2003\D{0,3}2019/);
+      expect(narrative, locale).toMatch(/2019\D{0,3}2026/);
     }
   });
 
@@ -498,7 +498,7 @@ describe("copy rules: coherent arithmetic", () => {
     */
     for (const locale of LOCALES) {
       for (const kpi of getHomeContent(locale).kpis.items) {
-        expect(kpi.value, `${locale}.${kpi.id}`).not.toMatch(/\b21\b/);
+        expect(kpi.value, `${locale}.${kpi.id}`).not.toMatch(/\b23\b/);
       }
     }
   });
