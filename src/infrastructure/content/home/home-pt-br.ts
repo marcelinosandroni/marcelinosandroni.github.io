@@ -2,6 +2,7 @@ import type { HomeContent } from "@/domain/portfolio";
 import { toWhatsAppHref } from "@/domain/portfolio";
 import { blogPath, resumePath } from "@/domain/site/routes";
 import { SITE_OWNER } from "@/domain/site/site-info";
+import { CAREER_HISTORY, careerFacts, currentCareerCompany } from "@/domain/portfolio/career-history";
 
 /** Prefixed message, so the conversation starts with context instead of "oi". */
 const WHATSAPP_MESSAGE =
@@ -504,7 +505,7 @@ export const homeContentPtBR: HomeContent = {
     cta: {
       kicker: "// HISTÓRICO PROFISSIONAL DETALHADO",
       title: "Procura o histórico empresa a empresa com todas as passagens?",
-      note: "A trajetória completa de atuação (DGT, BNP Paribas, ITAÚ, ZUP e Consultoria Contábil) está documentada com métricas completas no currículo estruturado.",
+      note: `A trajetória completa de atuação (${CAREER_HISTORY.map((entry) => entry.company["pt-BR"]).join(", ")}) está documentada com métricas completas no currículo estruturado.`,
       primaryAction: { label: "CONTRATAR PARA O TIME", href: "#contact", icon: "arrow-right" },
       secondaryAction: { label: "SOLICITAR CV COMPLETO (PDF)", href: resumePath("pt-BR"), icon: "download" },
     },
@@ -581,38 +582,31 @@ export const homeContentPtBR: HomeContent = {
     note: "Cada função, com o que mudou e para quem.",
     ctaLabel: "Abrir o currículo completo",
     resumeCtaLabel: "CURRÍCULO COMPLETO",
-    currentCompany: "DGT",
+    currentCompany: currentCareerCompany("pt-BR"),
     annotations: [
       {
-        company: "DGT",
+        company: careerFacts("antlia").company["pt-BR"],
         impact: { label: "IMPACTO", value: "R$ 24M/ANO SALVOS", accent: "primary" },
         blueprintLabel: "// STACK DO PAPEL",
-        blueprint: ["Go", "ClickHouse", "Kafka", "Docker", "Kubernetes", "Playwright"],
-        teamLine: "LIDERANÇA: 10 PESSOAS (DEV, QA, BA, PO, PM)",
+        blueprint: ["Go", "ClickHouse", "Kafka", "Java Spring", "Angular", "Kubernetes"],
+        teamLine: "LIDERANÇA: 10 PESSOAS (DEV, QA, BA, PO, PM) // CLIENTES: BNP PARIBAS E DGT",
       },
       {
-        company: "BNP Paribas",
-        impact: { label: "IMPACTO", value: "+45% DE ATIVOS SOB GESTÃO", accent: "secondary" },
-        blueprintLabel: "// STACK DO PAPEL",
-        blueprint: ["Java Spring", "Kafka", "Angular", "Arquitetura Hexagonal", "Kubernetes"],
-        teamLine: "LIDERANÇA: 8 DEVS (3 PRINCIPAIS) + PO, QA, PM, 2 BAs",
-      },
-      {
-        company: "ITAÚ",
+        company: careerFacts("itau").company["pt-BR"],
         impact: { label: "ESCALA", value: "+R$ 100 BI EM CUSTÓDIA", accent: "primary" },
         blueprintLabel: "// STACK DO PAPEL",
         blueprint: [".NET Core", "Flutter", "Angular", "AWS", "Mensageria"],
         teamLine: "SQUAD MULTIDISCIPLINAR: 9 PESSOAS",
       },
       {
-        company: "ZUP",
+        company: careerFacts("pollux").company["pt-BR"],
         impact: { label: "CUSTO EM NUVEM", value: "-50% DE INFRA", accent: "secondary" },
         blueprintLabel: "// STACK DO PAPEL",
         blueprint: ["TypeScript", "AWS", "Serverless", "React", "Python"],
         teamLine: "PROMOVIDO DE JÚNIOR A PLENO EM 3 MESES // 80% DOS PROJETOS ANTES DO PRAZO",
       },
       {
-        company: "Consultoria",
+        company: careerFacts("consulting").company["pt-BR"],
         impact: { label: "FECHAMENTO MENSAL", value: "30 → 5 DIAS (-83%)", accent: "primary" },
         blueprintLabel: "// DISCIPLINAS",
         blueprint: [

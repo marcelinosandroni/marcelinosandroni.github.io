@@ -247,7 +247,7 @@ test.describe("Home executive overview", () => {
 
     const html = await page.content();
 
-    expect(html).toContain("DGT");
+    expect(html).toContain("Antlia");
     expect(html).toContain("ClickHouse");
   });
 

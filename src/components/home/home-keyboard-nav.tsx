@@ -20,9 +20,18 @@ import { useEffect } from "react";
  *
  * It deliberately refuses modified chords, auto-repeat, dialogs (`aria-modal`
  * / open `<dialog>`) and anything typed into a form field or editable region —
- * the header shortcuts (`a/c/b/p/f`, `W`, `J`/Sobre, `M`, `T`) are separate
- * listeners and are not touched. `J` lands on the next section, which from the
- * hero is the KPI matrix the "Sobre" link points at.
+ * the header shortcuts (`a/c/b/p/f`, `W`, `M`, `T`) are separate listeners and
+ * are not touched.
+ *
+ * ## `J` precedence (Sobre vs. next section)
+ *
+ * `J` is also the hero's "Sobre" shortcut. `NavShortcuts` owns `J` while the
+ * hero is the active section: it clicks the Sobre anchor, which lands on
+ * `#kpis` — the next section. This listener only takes `J` once the hero is
+ * behind the reader, so pressing `J` again walks on to `#arquitetura`. `K`,
+ * `H`, `L` and the arrows are exclusively section/card navigation. `W`
+ * (WhatsApp) is a global shortcut owned by `NavShortcuts` and never handled
+ * here.
  */
 
 const SECTION_SELECTOR = "main section[id]";
@@ -237,6 +246,20 @@ export function HomeKeyboardNav() {
       const isArrow = key.startsWith("Arrow");
       if (isArrow && event.shiftKey) {
         return;
+      }
+
+      /**
+       * `J` on the hero is the "Sobre" shortcut and belongs to NavShortcuts.
+       * Leave it unhandled while a visible `[data-shortcut="j"]` control sits
+       * in the active section; once that section is scrolled past, J walks to
+       * the next section as usual. Kept independent of listener mount order.
+       */
+      if (key === "j" || key === "J") {
+        const active = sections()[currentSectionIndex(sections())];
+        const shortcut = active?.querySelector<HTMLElement>('[data-shortcut="j"]');
+        if (shortcut !== null && shortcut !== undefined && shortcut.getClientRects().length > 0) {
+          return;
+        }
       }
 
       let handled = false;

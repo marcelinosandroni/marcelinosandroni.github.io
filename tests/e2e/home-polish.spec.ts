@@ -15,6 +15,8 @@ import { expect, test, type Page } from "@playwright/test";
  *    between the active section's cards (horizontal tracks included), on
  *    desktop and phone, without stealing keys from fields, dialogs or the
  *    existing header shortcuts;
+ *  - W opens the same WhatsApp link as the hero button (lowercase and uppercase);
+ *    J on the hero is the "Sobre" shortcut (#kpis), then advances sections;
  *  - the section 2 eyebrow is the neutral hero treatment, not a lime badge;
  *  - the full-spectrum CTA pair is aligned at 390 and 1440;
  *  - the resume link carries the locale, and unprefixed legacy paths redirect
@@ -426,6 +428,49 @@ test.describe("Home v0.55 polish", () => {
     await waitForKeyboardNav(page);
     await page.keyboard.press("b");
     await expect(page).toHaveURL(/\/pt-br\/blog$/);
+  });
+
+  test("W and the WhatsApp button both open the same link (shortcut lives outside the header)", async ({
+    page,
+    context,
+  }) => {
+    await context.route(/https:\/\/wa\.me\/.*/, (route) =>
+      route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>wa</title>ok" }),
+    );
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/pt-br");
+    await expect(page.locator("#top")).toBeVisible();
+    await waitForKeyboardNav(page);
+
+    const button = page.locator('#top [data-shortcut="w"]');
+    await expect(button).toBeVisible();
+    const href = await button.getAttribute("href");
+    expect(href).toMatch(/^https:\/\/wa\.me\//);
+
+    for (const key of ["w", "W"]) {
+      const [popup] = await Promise.all([context.waitForEvent("page"), page.keyboard.press(key)]);
+      await popup.waitForURL(/^https:\/\/wa\.me\//);
+      expect(popup.url()).toBe(href);
+      await popup.close();
+    }
+
+    const [byClick] = await Promise.all([context.waitForEvent("page"), button.click()]);
+    await byClick.waitForURL(/^https:\/\/wa\.me\//);
+    expect(byClick.url()).toBe(href);
+    await byClick.close();
+  });
+
+  test("J on the hero is Sobre (to #kpis); after leaving it, J advances one section", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/pt-br");
+    await waitForKeyboardNav(page);
+
+    await page.keyboard.press("j");
+    await expectSettledOn(page, "kpis");
+    await page.keyboard.press("j");
+    await expectSettledOn(page, "arquitetura");
   });
 
   /* ---------------------------------------------------------------- 3 -- */
