@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { getAlternateLanguageMap, SUPPORTED_LOCALES, type Locale } from "@/domain/i18n";
+import { getAlternateLanguageMap, SUPPORTED_LOCALES, toLocaleSegment, type Locale } from "@/domain/i18n";
 import { ArticleSlug } from "@/domain/blog";
 import { toWhatsAppNumber } from "@/domain/portfolio";
 import { SITE_OWNER } from "@/domain/site/site-info";
@@ -603,8 +603,12 @@ describe("home content: link targets", () => {
         }
 
         if (href.startsWith("/")) {
-          const segment = href.slice(1).split("/")[0];
-          expect(ROUTES.has(segment), `route ${href}`).toBe(true);
+          const [localeSegment, routeSegment = ""] = href.slice(1).split("/");
+          expect(
+            LOCALES.map(toLocaleSegment),
+            `locale prefix for ${href}`,
+          ).toContain(localeSegment);
+          expect(ROUTES.has(routeSegment), `route ${href}`).toBe(true);
           continue;
         }
 

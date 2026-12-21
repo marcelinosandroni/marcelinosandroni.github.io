@@ -4,6 +4,7 @@ import { CaseStudySection } from "@/components/home/case-study";
 import { ContactGatewaySection } from "@/components/home/contact-gateway";
 import { FullSpectrumSection } from "@/components/home/full-spectrum";
 import { HomeHeroSection } from "@/components/home/home-hero";
+import { HomeKeyboardNav } from "@/components/home/home-keyboard-nav";
 import { HowILeadSection } from "@/components/home/how-i-lead";
 import { KpiSection } from "@/components/home/kpi-grid";
 import { ManifestoSection } from "@/components/home/manifesto";
@@ -119,6 +120,7 @@ export async function HomeView({
       />
 
       <main id="main" aria-label={t.a11y.mainContent}>
+        <HomeKeyboardNav />
         <HomeHeroSection hero={home.hero} t={t} locale={locale} />
         <KpiSection section={home.kpis} />
         <ManifestoSection section={home.manifesto} />
