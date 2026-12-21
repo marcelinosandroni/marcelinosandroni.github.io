@@ -13,16 +13,15 @@ export const resumeContent: ResumeContent = {
     linkedin: "linkedin.com/in/marcelinosandroni",
   },
   summary:
-    "15 anos de governança financeira corporativa (2005–2020) somados a 6 anos de engenharia de software (2021–2026): 21 anos de expertise combinada. Engenheiro de Software Sênior e Tech Lead com atuação de ponta a ponta em backend, frontend, mobile e DevOps. Traduzo regras corporativas financeiras complexas em arquiteturas web escaláveis e sistemas distribuídos de alta volumetria — com resultados medidos de R$ 24 milhões/ano, 100 milhões de mensagens/dia e ganho de 10x em performance. Atuo como referência técnica: arquitetura, liderança de times multidisciplinares, mentoria e automação com IA para acelerar entregas com código limpo e sustentável.",
+    "Mais de 15 anos de governança financeira corporativa (2003–2019) somados a mais de 7 anos de engenharia de software (2019–2026): mais de 22 anos de expertise combinada. Engenheiro de Software Sênior com atuação de ponta a ponta em backend, frontend, mobile e DevOps. Traduzo regras corporativas financeiras complexas em arquiteturas web escaláveis e sistemas distribuídos de alta volumetria — com resultados medidos de R$ 24 milhões/ano, 100 milhões de mensagens/dia e ganho de 10x em performance. Atuo como referência técnica: arquitetura, liderança de times multidisciplinares, mentoria e automação com IA para acelerar entregas com código limpo e sustentável.",
   experiences: [
     {
-      ...careerIdentity("antlia", "pt-BR"),
-      summary:
-        "Engenheiro de Software Sênior na Antlia, atuando em clientes de diversos segmentos — de instituições financeiras (BNP Paribas) a segurança pública (DGT). Modernizei sistemas legados críticos do BNP Paribas, recriando o ecossistema de pagamentos com Java Spring, Angular, Kafka e DevOps completo, e liderei a reestruturação de sistemas de monitoramento de segurança pública com IA na DGT. Interfaces web em React e Angular e microsserviços em Java Spring Boot, C# .NET Core, TypeScript (Nest) e Python (Django), com HTTP RESTful, GraphQL, gRPC e mensageria, filas e event stream.",
+      ...careerIdentity("dgt", "pt-BR"),
+      summary: "Liderança técnica na reestruturação e modernização de sistemas críticos legados para monitoramento de segurança pública com IA, processando 100 milhões de mensagens diárias. Atuação estratégica como ponte entre negócios e tecnologia, com autonomia para definir arquitetura, processos e stack tecnológica, salvando contratos de R$ 2M/mês através de entrega de assertividade de 100% em sistemas de reconhecimento facial e prevenção criminal.",
       highlights: [
         "Resgatei contrato de R$ 24M/ano (R$ 2M/mês) em Florianópolis, elevando a assertividade do reconhecimento de placas de <60% para 100% e eliminando o risco de cancelamento.",
-        "Aumentei em 45% os ativos sob gestão em 1 ano no BNP Paribas, com liquidação migrando de D+1 para tempo real e uptime de 95% para 100%.",
-        "Multipliquei em 10x o processamento de 100M de mensagens/dia, migrando MySQL para ClickHouse, e liderei 10 pessoas (Dev, QA, BA, PO, PM) com corte de 40% no tempo de desenvolvimento.",
+        "Multipliquei em 10x o processamento de 100M de mensagens/dia, migrando MySQL para ClickHouse com ETL em Databricks e microsserviços em Go e .NET.",
+        "Liderei 10 pessoas (Dev, QA, BA, PO, PM) e cortei 40% no tempo de desenvolvimento com design system e bibliotecas compartilhadas.",
       ],
       caseStudies: [
         {
@@ -100,6 +99,27 @@ export const resumeContent: ResumeContent = {
             { label: "Componentes Criados", value: "50+", icon: "performance" },
           ],
         },
+      ],
+      technologies: [
+        ".NET Core", "Go", "Node.js", "TypeScript", "Angular", "React", "Micro-frontends",
+        "ClickHouse", "MySQL", "PostgreSQL", "Redis", "Databricks", "ETL",
+        "RabbitMQ", "Kafka", "Circuit Breaker", "Event-Driven Architecture",
+        "Docker", "Kubernetes", "Helm", "Terraform", "Jenkins", "Bitbucket Pipelines",
+        "SonarQube", "Fortify", "Playwright", "OpenTelemetry", "Grafana", "Prometheus",
+        "LLMs (Claude, GPT)", "AI Code Review", "Design System", "DDD", "TDD", "CQRS",
+      ],
+      teamSize: 10,
+      scope: "Sistemas críticos de segurança pública com IA, processamento de 100M de mensagens/dia, contratos governamentais de R$ 24M+/ano, liderança técnica transversal definindo arquitetura, processos e stack para múltiplos projetos",
+    },
+    {
+      ...careerIdentity("bnp", "pt-BR"),
+      summary: "Liderança técnica na modernização de sistemas legados críticos do BNPP Paribas, maior cliente do banco, recriando ecossistema de pagamentos e integração com sistemas consolidados. Atuação desde planejamento até entrega, focando em sistemas distribuídos escaláveis com Java Spring, Angular microfrontend, mensageria Kafka e DevOps completo (Kubernetes, Jenkins, Helm). Entrega de novas aplicações para gerenciamento de ativos com fundos de investimento no mercado primário/atacado, integrando B3, ETFs EUA/Europa e grandes bancos/corretoras.",
+      highlights: [
+        "Aumentei em 45% os ativos sob gestão em 1 ano, com liquidação migrando de D+1 para tempo real e uptime de 95% para 100%.",
+        "Criei oportunidades na ordem de R$ 50 milhões e automatizei processos manuais, economizando R$ 500 mil por ano.",
+        "Liderei 8 devs (3 principais) modernizando COBOL, VB e C# para Java Spring e Angular, com arquitetura hexagonal, Kafka e 95%+ de cobertura de testes.",
+      ],
+      caseStudies: [
         {
           title: "Transformação Digital BNPP Paribas: De Legado Cobol a Tempo Real",
           challenge:
@@ -179,21 +199,13 @@ export const resumeContent: ResumeContent = {
         },
       ],
       technologies: [
-        ".NET Core", "Go", "Node.js", "TypeScript", "Angular", "React", "Micro-frontends",
-        "ClickHouse", "MySQL", "PostgreSQL", "Redis", "Databricks", "ETL", "RabbitMQ", "Kafka",
-        "Circuit Breaker", "Event-Driven Architecture", "Docker", "Kubernetes", "Helm",
-        "Terraform", "Jenkins", "Bitbucket Pipelines", "SonarQube", "Fortify", "Playwright",
-        "OpenTelemetry", "Grafana", "Prometheus", "LLMs (Claude, GPT)", "AI Code Review",
-        "Design System", "DDD", "TDD", "CQRS", "Java Spring", "Microsserviços",
-        "Arquitetura Hexagonal", "Clean Architecture", "SOLID", "CI/CD", "Observabilidade",
-        "Monitoramento em Tempo Real", "B3 Integration", "ETFs", "Mercado Financeiro",
-        "Pagamentos em Tempo Real", "Gestão de Ativos", "Compliance Automation",
-        "Java Spring Boot", "C# .NET Core", "NestJS", "Python", "Django", "RESTful APIs",
-        "GraphQL", "gRPC", "Messaging", "Message Queues", "Event Streaming"
+        "Java Spring", "Angular", "Micro-frontends", "Kafka", "Microsserviços", "Arquitetura Hexagonal",
+        "DDD", "TDD", "Clean Architecture", "SOLID", "Jenkins", "Kubernetes", "Docker", "Helm",
+        "CI/CD", "Observabilidade", "Monitoramento em Tempo Real", "B3 Integration", "ETFs",
+        "Mercado Financeiro", "Pagamentos em Tempo Real", "Gestão de Ativos", "Compliance Automation",
       ],
-      teamSize: 10,
-      scope:
-        "Sistemas críticos para clientes de diversos segmentos — BNP Paribas (pagamentos e gestão de ativos) e DGT (segurança pública com IA) —, processamento de 100M de mensagens/dia, contrato de R$ 24M+/ano, liderança técnica definindo arquitetura, processos e stack; web em React e Angular, microsserviços em Java Spring Boot, C# .NET Core, Nest e Django com REST, GraphQL, gRPC e mensageria.",
+      teamSize: 8,
+      scope: "Modernização de sistemas críticos BNPP Paribas, ecossistema de pagamentos e gestão de ativos com integração B3/global, liderança técnica completa definindo arquitetura, processos DevOps e padrões de qualidade",
     },
     {
       ...careerIdentity("itau", "pt-BR"),
@@ -283,15 +295,14 @@ export const resumeContent: ResumeContent = {
       technologies: [
         ".NET Core", "Java Spring Boot", "Angular", "Flutter", "AWS", "EC2", "S3", "Lambda", "RDS",
         "SQS", "SNS", "CloudWatch", "VPC", "IAM", "KMS", "Secrets Manager", "API Gateway",
-        "Arquitetura Hexagonal", "DDD", "TDD", "SOLID", "Clean Code", "Cypress",
-        "Testes Unitários", "Pipelines CI/CD", "Design System", "Microsserviços", "Mensageria",
-        "Observabilidade", "Micro-frontends", "IaC"
+        "Arquitetura Hexagonal", "DDD", "TDD", "SOLID", "Clean Code", "Cypress", "Testes Unitários",
+        "Pipelines CI/CD", "Design System", "Microsserviços", "Mensageria", "Observabilidade",
       ],
       teamSize: 9,
       scope: "Aplicações para gestão interna de ativos +R$ 100 bi, liderança técnica de time multidisciplinar, implementação de cultura de testes e padronização arquitetural, mentoria de devs júnior/pleno",
     },
     {
-      ...careerIdentity("pollux", "pt-BR"),
+      ...careerIdentity("zup", "pt-BR"),
       summary: "Atuação em múltiplos clientes com foco em modernização de sistemas, migração cloud e resolução de problemas críticos. Promoção de Junior para Pleno em apenas 3 meses devido a excelência técnica e impacto nas entregas. Experiência em saúde (prontuário eletrônico e previsão de consultas), financeiro (migração AWS), e esportes (entrega crítica em 2 semanas). Redução de custos de infraestrutura em 30-50%, melhoria de performance em até 200%, e entrega pontual em 80% dos projetos (20% no prazo).",
       highlights: [
         "Conduzi uma migração para AWS pública concluída em 3 meses, com prazo previsto de 6, entregando 2x de performance e 30% de redução de custo.",
@@ -385,13 +396,12 @@ export const resumeContent: ResumeContent = {
       scope: "Atuação em múltiplos clientes (saúde, financeiro, esportes) com modernização de sistemas, migração cloud, otimização de custos AWS, resolução de problemas críticos, e entrega de projetos sob prazos apertados com excelência técnica",
     },
     {
-      ...careerIdentity("consulting", "pt-BR"),
+      ...careerIdentity("contabilizei", "pt-BR"),
       summary:
-        "Transformação digital e reestruturação operacional de empresas através de automação de processos contábeis, gestão financeira estratégica e liderança de equipes. Atuação como ponte entre negócios e tecnologia, implementando soluções que reduziram custos operacionais em 83% e liberaram capital de giro para investimentos estratégicos.",
+        "Transformação digital e reestruturação operacional através de automação de processos contábeis e gestão financeira estratégica. Atuação como ponte entre negócios e tecnologia, implementando soluções que reduziram custos operacionais em 83% e liberaram capital de giro para investimentos estratégicos.",
       highlights: [
         "Reduzi o fechamento contábil de 30 para 5 dias (−83%), liberando 20+ pessoas para funções de maior valor agregado.",
-        "Economizei até R$ 1 milhão por ano em tributos com planejamento tributário e reclassificação contábil.",
-        "Aloquei R$ 2 milhões em investimentos de alta rentabilidade (12–15% a.a.) e eliminei 95% dos erros manuais de conciliação.",
+        "Implementei sistemas cloud integrados e dashboards em tempo real, aumentando a produtividade das equipes em 40% e viabilizando trabalho remoto.",
       ],
       caseStudies: [
         {
@@ -410,6 +420,41 @@ export const resumeContent: ResumeContent = {
             { label: "Multiplicador de Performance", value: "5x", icon: "performance" },
           ],
         },
+        {
+          title: "Transformação Digital e Trabalho Remoto",
+          challenge:
+            "Equipes presas a processos manuais, planilhas desconexas e comunicação fragmentada, com baixa produtividade, resistência à mudança tecnológica e impossibilidade de trabalho remoto mesmo para funções administrativas.",
+          solution:
+            "Liderei transformação digital completa com: (1) Implementação de sistemas cloud-based integrados; (2) Criação de dashboards unificados com KPIs em tempo real; (3) Automação de fluxos de aprovação e notificações; (4) Treinamentos intensivos em ferramentas digitais e novas metodologias; (5) Estabelecimento de cultura data-driven com reuniões baseadas em métricas; (6) Implementação gradual de trabalho remoto com ferramentas de colaboração.",
+          result:
+            "Modernização completa das operações, implementação bem-sucedida de trabalho remoto para funções administrativas, aumento de 40% na produtividade das equipes, melhoria no clima organizacional e atração de talentos pela flexibilidade oferecida.",
+          metrics: [
+            { label: "Aumento de Produtividade", value: "40%", icon: "performance" },
+            { label: "Funções Convertidas para Remoto", value: "Múltiplas áreas", icon: "people" },
+            { label: "Sistemas Implementados", value: "Cloud-based Integrados", icon: "performance" },
+          ],
+        },
+      ],
+      technologies: [
+        "Sistemas Contábeis Integrados",
+        "APIs de Integração",
+        "Dashboards Financeiros",
+        "Ferramentas de Automação",
+        "Plataformas Cloud",
+        "Sistemas de Gestão ERP",
+      ],
+      scope:
+        "Múltiplas empresas de diferentes portes e setores, com automação de processos contábeis, integração de sistemas e transformação digital",
+    },
+    {
+      ...careerIdentity("fcap", "pt-BR"),
+      summary:
+        "Consultoria contábil, tributária e financeira para empresas de diferentes portes: planejamento tributário estratégico, gestão de investimentos e estruturação de capital de giro. Atuação como Analista Contábil / Assistente, traduzindo operações em decisões financeiras mensuráveis.",
+      highlights: [
+        "Economizei até R$ 1 milhão por ano em tributos com planejamento tributário e reclassificação contábil.",
+        "Aloquei R$ 2 milhões em investimentos de alta rentabilidade (12–15% a.a.) e eliminei 95% dos erros manuais de conciliação.",
+      ],
+      caseStudies: [
         {
           title: "Planejamento Tributário Estratégico: Economia de R$ 1 Milhão",
           challenge:
@@ -438,32 +483,15 @@ export const resumeContent: ResumeContent = {
             { label: "Empresas com Gestão Profissional", value: "Múltiplas", icon: "people" },
           ],
         },
-        {
-          title: "Transformação Digital e Trabalho Remoto",
-          challenge:
-            "Equipes presas a processos manuais, planilhas desconexas e comunicação fragmentada, com baixa produtividade, resistência à mudança tecnológica e impossibilidade de trabalho remoto mesmo para funções administrativas.",
-          solution:
-            "Liderei transformação digital completa com: (1) Implementação de sistemas cloud-based integrados; (2) Criação de dashboards unificados com KPIs em tempo real; (3) Automação de fluxos de aprovação e notificações; (4) Treinamentos intensivos em ferramentas digitais e novas metodologias; (5) Estabelecimento de cultura data-driven com reuniões baseadas em métricas; (6) Implementação gradual de trabalho remoto com ferramentas de colaboração.",
-          result:
-            "Modernização completa das operações, implementação bem-sucedida de trabalho remoto para funções administrativas, aumento de 40% na produtividade das equipes, melhoria no clima organizacional e atração de talentos pela flexibilidade oferecida.",
-          metrics: [
-            { label: "Aumento de Produtividade", value: "40%", icon: "performance" },
-            { label: "Funções Convertidas para Remoto", value: "Múltiplas áreas", icon: "people" },
-            { label: "Sistemas Implementados", value: "Cloud-based Integrados", icon: "performance" },
-          ],
-        },
       ],
       technologies: [
         "Sistemas Contábeis Integrados",
-        "APIs de Integração",
         "Dashboards Financeiros",
         "Planilhas Avançadas (Macros/VBA)",
-        "Ferramentas de Automação",
-        "Plataformas Cloud",
         "Sistemas de Gestão ERP",
       ],
-      teamSize: 20,
-      scope: "Múltiplas empresas de diferentes portes e setores, com atuação em consultoria contábil, tributária, financeira e de gestão de pessoas",
+      scope:
+        "Múltiplas empresas de diferentes portes e setores, com atuação em consultoria contábil, tributária, financeira e planejamento de investimentos",
     },
   ],
   skillGroups: [

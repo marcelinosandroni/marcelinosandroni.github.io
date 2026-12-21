@@ -40,7 +40,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "Engenheiro de Software unindo quase 8 anos em arquiteturas distribuídas (Java, Spring, Angular, Kafka) a 15 anos de background corporativo e financeiro. ",
+      "Engenheiro de Software unindo mais de 7 anos em arquiteturas distribuídas (Java, Spring, Angular, Kafka) a mais de 15 anos de background corporativo e financeiro. ",
       "Atuo da concepção de ecossistemas cloud-native do zero ao desacoplamento de sistemas críticos. Foco na construção de microsserviços, micro-frontends e IA corporativa (Agentes/RAG), garantindo alta performance, escalabilidade e resiliência para sistemas de missão crítica, sob extrema cultura de testes e observabilidade.",
     ),
     metrics: metrics([

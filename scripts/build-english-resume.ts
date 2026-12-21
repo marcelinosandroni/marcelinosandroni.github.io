@@ -64,7 +64,6 @@ const TEXT_SHARED: ReadonlyArray<Rule> = [
       wrong. The levels themselves are the conventional English ones rather than
       literal ones: "Sênior" is Senior, "Pleno" is Full.
     */
-    { from: "Engenheiro de Software Sênior &amp; Tech Lead", to: "Senior Software Engineer &amp; Tech Lead" },
     /*
       The `<span` is load-bearing, not decoration.
       *
@@ -77,11 +76,12 @@ const TEXT_SHARED: ReadonlyArray<Rule> = [
       * document says.
       */
     { from: "Engenheiro de Software Sênior <span", to: "Senior Software Engineer <span" },
-    { from: "Engenheiro de Software Pleno <span", to: "Full Software Engineer <span" },
-    { from: "Analista Contábil &amp; Gestor Financeiro", to: "Accounting Analyst &amp; Finance Manager" },
-    /*
+    { from: "Desenvolvedor Web Full Stack <span", to: "Full Stack Web Developer <span" },
+    { from: "Analista Contábil / Assistente <span", to: "Accounting Analyst / Assistant <span" },
+    { from: "Analista Contábil <span", to: "Accounting Analyst <span" },
+        /*
       The company names are shortened to their first word, so the title line reads
-      "DGT", "BNP Paribas", "ITAÚ", "ZUP" and "Consultoria Corporativa". Brazilian
+      "DGT", "BNP Paribas", "ITAÚ", "ZUP", "Contabilizei" and "FCAP Contábil". Brazilian
       institutions keep their own names in English - an English reader knows Itaú,
       and translating it to "Itaú Bank" or "Itaú Corporation" says nothing they did
       not already assume.
@@ -192,6 +192,12 @@ const TEXT_EXPERIENCE: ReadonlyArray<Rule> = [
       to:
         "<strong>Corporate Engineering Edge:</strong> Team leadership and process redesign that cut the accounting close by 83%. Deep expertise in finance and tax rules, translated directly into software teams.",
     },
+    {
+      from:
+        "<strong>Base Contábil e Fechamento:</strong> Atuação como Assistente e Analista Contábil em rotinas de fechamento, conciliação e apuração, construindo a base técnica que sustentou a gestão financeira e a engenharia de domínio.",
+      to:
+        "<strong>Accounting Foundation and Close:</strong> Worked as Accounting Assistant and Analyst on close, reconciliation and tax calculation routines, building the technical foundation that later supported financial management and domain engineering.",
+    },
 ];
 
 /**
@@ -237,9 +243,9 @@ const TEXT_INVENTORY: ReadonlyArray<Rule> = [
 export const GENERAL_ONLY: ReadonlyArray<Rule> = [
   {
     from:
-      "<strong>Engenheiro Full Stack de verdade, </strong>unindo visão estratégica e análise de negócio à execução end-to-end em UI/UX, mobile, frontend, backend, DevOps, engenharia de dados e IA, com quase 8 anos em engenharia de software e 15 em governança financeira, criando soluções escaláveis e sistemas críticos que movimentam bilhões de reais.",
+      "<strong>Engenheiro Full Stack de verdade, </strong>unindo visão estratégica e análise de negócio à execução end-to-end em UI/UX, mobile, frontend, backend, DevOps, engenharia de dados e IA, com mais de 7 anos em engenharia de software e mais de 15 em governança financeira, criando soluções escaláveis e sistemas críticos que movimentam bilhões de reais.",
     to:
-      "<strong>A genuine full-stack engineer, </strong>pairing strategic vision and business analysis with end-to-end delivery across UI/UX, mobile, frontend, backend, DevOps, data engineering and AI. Almost eight years in software engineering and fifteen in financial governance, building scalable solutions and critical systems that move billions of reais.",
+      "<strong>A genuine full-stack engineer, </strong>pairing strategic vision and business analysis with end-to-end delivery across UI/UX, mobile, frontend, backend, DevOps, data engineering and AI. More than seven years in software engineering and more than fifteen in financial governance, building scalable solutions and critical systems that move billions of reais.",
   },
   /*
     The general résumé's four metrics.
@@ -333,7 +339,7 @@ export const TIMELINE_EN: ReadonlyArray<TimelineRole> = [
   { label: "ZUP", period: "Mar/2019 – Jun/2020 · Remoto", level: "Junior → Full", tone: TONES.lightest },
   { label: "ITAÚ", period: "Jul/2020 – Nov/2022 · Híbrido", level: "Full", tone: TONES.light },
   { label: "BNP Paribas", period: "Dez/2022 – Set/2025 · Híbrido", level: "Senior", tone: TONES.mid },
-  { label: "DGT", period: "Out/2025 – Set/2026 · Remoto", level: "Tech Lead", tone: TONES.dark },
+  { label: "DGT", period: "Out/2025 – Set/2026 · Remoto", level: "Senior", tone: TONES.dark },
 ];
 
 /**
@@ -348,8 +354,8 @@ export const TIMELINE_EN: ReadonlyArray<TimelineRole> = [
  *
  * `extraRules` is where a variant's own text goes. The shared rules cover what the
  * shell carries — headings, contact, education, the experience — and every variant
- * replaces the summary, the metrics, the inventory, the headline and, for four of
- * the five, the stack lines and bullets. Those are the phrases that differ between
+ * replaces the summary, the metrics, the inventory, the headline and, for five of
+ * the six, the stack lines and bullets. Those are the phrases that differ between
  * a variant and the general résumé, and they are passed in rather than added to
  * `TEXT` so a rule that cannot match is a missing translation and not a leftover.
  */

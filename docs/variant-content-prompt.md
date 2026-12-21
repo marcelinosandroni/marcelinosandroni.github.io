@@ -66,6 +66,7 @@ O build recusa um documento fora desta ordem:
 - `cargo`
 - `cargo`
 - `cargo`
+- `cargo`
 
 Os títulos são casados pelo **texto exato**, então renomear um quebra o build:
 
@@ -105,7 +106,7 @@ coluna é quanto o documento Java + Angular usa hoje — a folga que sobrou.
 | Cargo (headline) | **1** | **80** | 51 | The line under the name is the only sentence a recruiter is certain to read, and a two-line headline pushes everything below it down a line. |
 | Tagline | **1** | **120** | 77 | One sentence of positioning under the name. |
 | Contacto (cada linha) | **1** | **110** | 110 | Three fixed fields on one line, each field a single div so the label and its value stay together, and the three pairs distributed by space-between. |
-| Resumo Profissional | **5** | **540** | 473 | Five lines is what the summary is allowed to be on the page. |
+| Resumo Profissional | **5** | **540** | 483 | Five lines is what the summary is allowed to be on the page. |
 | Métrica - valor | **1** | **24** | 14 | A number and its unit. |
 | Métrica - destaque | **1** | **26** | 20 | The green label is the name of the achievement, not a sentence. |
 | Métrica - descrição | **2** | **64** | 60 | Two lines, in a card 43mm wide. |
@@ -134,15 +135,15 @@ coluna é quanto o documento Java + Angular usa hoje — a folga que sobrou.
 - O resumo profissional, em até 5 linhas.
 - As quatro métricas: valor, destaque verde e descrição.
 - O inventário de habilidades, um grupo por linha de 2.
-- A stack e os bullets de cada uma das cinco vagas — se a variante argumentar para outra stack.
+- A stack e os bullets de cada uma das seis vagas — se a variante argumentar para outra stack.
 
-### Não se mexe — é fixo em todos os cinco documentos
+### Não se mexe — é fixo em todos os seis cargos
 
-- Os seis campos de contacto — Localização, Email, WhatsApp, LinkedIn, Git, Portfólio. São fatos, iguais nos cinco documentos.
+- Os seis campos de contacto — Localização, Email, WhatsApp, LinkedIn, Git, Portfólio. São fatos, iguais nos seis documentos.
 - A barra da linha do tempo — é montada a partir das datas das vagas, não escrita.
 - As datas, as tenures, os títulos dos cargos e os nomes das empresas — são fatos, e existem em um lugar só. Uma variante que reescrevesse a própria vaga criaria um quinto lugar para uma data envelhecer.
-- O nível de cada cargo de engenharia — o build exige que toda vaga nomeie o nível (Sênior, Pleno, Sênior & Tech Lead).
-- Quantos bullets cada vaga tem — três, três, três, dois, um. É o que faz a página 2 ser escaneável.
+- O nível de cada cargo de engenharia — o build exige que toda vaga nomeie o nível (Sênior ou Full Stack Web Developer).
+- Quantos bullets cada vaga tem — três, três, três, dois, um, um. É o que faz a página 2 ser escaneável.
 - A ordem das seções — o build recusa um documento fora dela.
 - A formação e os idiomas — uma linha por item.
 - O cabeçalho, a tipografia e os espaçamentos.
@@ -157,11 +158,11 @@ FIXO         Linha 1   <titulo do cargo> | <empresa>          à direita: (N ano
 Bullets       o mais recente leva 3 · o seguinte 3 · o seguinte 3 · o seguinte 2 · o mais antigo 1
              <rótulo curto:> e depois a frase, justificado, 2 a 3 linhas   <- você escreve
 
-Título, empresa, datas e tenure são fixos e compartilhados pelos cinco documentos.
+Título, empresa, datas e tenure são fixos e compartilhados pelos seis cargos.
 A stack e os bullets são seus. O primeiro bullet de cada cargo começa com um <strong>rótulo curto:</strong>.
 Exemplo: <strong>Custódia Institucional Estratégica:</strong> Desenvolvimento full-stack de portal B2B…
 
-Regra do tudo-ou-nada: você declara as CINCO vagas ou nenhuma. Declarar três deixa
+Regra do tudo-ou-nada: você declara as SEIS vagas ou nenhuma. Declarar três deixa
 duas com o texto do currículo geral, e o documento passa a defender Node em três
 vagas e Spring em duas — o contrato de layout não pega isso, porque cada stack e cada
 bullet estão dentro dos limites individualmente.
@@ -181,7 +182,7 @@ Engenheiro de Software Sênior | Angular + Java + AI
 
 ### Resumo profissional
 
-> **Engenheiro de Software unindo quase 8 anos em arquiteturas distribuídas (Java, Spring, Angular, Kafka) a 15 anos de background corporativo e financeiro.** Atuo da concepção de ecossistemas cloud-native do zero ao desacoplamento de sistemas críticos. Foco na construção de microsserviços, micro-frontends e IA corporativa (Agentes/RAG), garantindo alta performance, escalabilidade e resiliência para sistemas de missão crítica, sob extrema cultura de testes e observabilidade.
+> **Engenheiro de Software unindo mais de 7 anos em arquiteturas distribuídas (Java, Spring, Angular, Kafka) a mais de 15 anos de background corporativo e financeiro.** Atuo da concepção de ecossistemas cloud-native do zero ao desacoplamento de sistemas críticos. Foco na construção de microsserviços, micro-frontends e IA corporativa (Agentes/RAG), garantindo alta performance, escalabilidade e resiliência para sistemas de missão crítica, sob extrema cultura de testes e observabilidade.
 
 ### As quatro métricas
 
@@ -224,7 +225,7 @@ Cada um destes já reprovou uma execução:
 - **Uma regra sem elemento** — se o gancho `data-rule` sumir, o build acusa a regra que parou de verificar alguma coisa.
 - **Uma vaga de engenharia sem nível** no título.
 - **Uma data fora de ordem** — as vagas são da mais recente para a mais antiga.
-- **Uma variante que declara só três das cinco vagas** — as outras duas ficam com o texto do currículo geral. Declare as cinco ou nenhuma.
+- **Uma variante que declara só três das seis vagas** — as outras três ficam com o texto do currículo geral. Declare as seis ou nenhuma.
 - **Um número de bullets que não bate com o da vaga** — a contagem é do documento, não da variante.
 - **Uma stack numa vaga que não tem linha de stack** — a vaga contábil não é de engenharia, e é de engenharia que uma stack é.
 - **Um texto em português no documento inglês**, pela lista de vestígios.
@@ -236,7 +237,7 @@ Cada um destes já reprovou uma execução:
 ```bash
 npm run resume:build-variants     # constrói e roda o contrato de layout
 npm run resume:measure -- resume-recruiter-pt-br-<sua-variante>.html
-npm run pdf:fixed:build          # gera e verifica os cinco PDFs
+npm run pdf:fixed:build          # gera e verifica todos os PDFs fixos
 ```
 
 Se o build reclamar de linhas ou caracteres, **o texto é que encurta** — a

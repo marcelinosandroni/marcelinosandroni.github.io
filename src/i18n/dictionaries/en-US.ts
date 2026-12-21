@@ -18,15 +18,15 @@
  */
 export const enUS = {
   metadata: {
-    title: "Marcelino Sandroni Dias | Senior Software Engineer & Tech Lead",
-    jobTitle: "Senior Software Engineer & Tech Lead",
+    title: "Marcelino Sandroni Dias | Senior Software Engineer",
+    jobTitle: "Senior Software Engineer",
     description:
-      "Senior Software Engineer and Tech Lead. Go, distributed systems, ClickHouse, Kafka and Kubernetes at fintech scale — R$ 24M/year in contract value rescued and 100M telemetry events a day.",
+      "Senior Software Engineer. Go, distributed systems, ClickHouse, Kafka and Kubernetes at fintech scale — R$ 24M/year in contract value rescued and 100M telemetry events a day.",
     siteName: "Marcelino Sandroni Dias",
     openGraphDescription:
-      "Senior Software Engineer & Tech Lead. Go, distributed systems and data platforms at fintech scale — R$ 24M/year rescued, 100M events/day.",
+      "Senior Software Engineer. Go, distributed systems and data platforms at fintech scale — R$ 24M/year rescued, 100M events/day.",
     structuredDataDescription:
-      "Senior software engineer and tech lead with six years of software engineering and fifteen years of corporate financial governance, working across distributed systems, data platforms and cloud infrastructure.",
+      "Senior software engineer with more than seven years of software engineering (2019–2026) and more than fifteen years of corporate financial governance (2003–2019), working across distributed systems, data platforms and cloud infrastructure.",
     /*
       Ordered by what the last three roles actually ran, not by how long the list
       can get. An ATS scores a candidate against the stack in the requisition, and
@@ -672,7 +672,7 @@ If you did not ask for it, ignore this message — nothing was changed.`,
   og: {
     monogram: "MSD",
     siteKicker: "// DOCUMENT OF RECORD",
-    alt: "Marcelino Sandroni Dias — Senior Software Engineer & Tech Lead",
+    alt: "Marcelino Sandroni Dias — Senior Software Engineer",
     articleAlt: "Blog article by Marcelino Sandroni Dias",
     /**
      * One entry per `ArticleCategory`. A category missing from this table still

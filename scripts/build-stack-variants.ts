@@ -181,7 +181,7 @@ function assertRoles(slug: string, html: string): void {
  * Every engineering title names one. The accounting title is a profession and has
  * no senior form, so it is matched separately where it is used.
  */
-const LEVEL = /\b(?:S(?:ê|e)nior|Pleno|Plen[oa]|J(?:ú|u)nior|Tech\s?Lead)\b/i;
+const LEVEL = /\b(?:S(?:ê|e)nior|Pleno|Plen[oa]|J(?:ú|u)nior|Tech\s?Lead|Full Stack Web Developer|Desenvolvedor Web Full Stack)\b/i;
 
 /**
  * The roles run newest first.

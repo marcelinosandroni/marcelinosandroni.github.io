@@ -39,7 +39,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "A software engineer drawing on almost eight years in distributed architectures (Java, Spring, Angular, Kafka) and fifteen in corporate and financial backgrounds. ",
+      "A software engineer drawing on more than seven years in distributed architectures (Java, Spring, Angular, Kafka) and more than fifteen in corporate and financial backgrounds. ",
       JAVA_SUMMARY_BODY,
     ),
     metrics: metrics([

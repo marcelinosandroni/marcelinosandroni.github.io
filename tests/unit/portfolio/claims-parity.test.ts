@@ -86,7 +86,9 @@ describe("career claims", () => {
     const finance = CAREER_CLAIMS.financeYears.value;
     const engineering = CAREER_CLAIMS.engineeringYears.value;
 
-    expect(finance + engineering).toBe(21);
+    expect(finance).toBe(16);
+    expect(engineering).toBe(7);
+    expect(finance + engineering).toBe(23);
   });
 
   it("renders every headline short enough to read in a glance", () => {

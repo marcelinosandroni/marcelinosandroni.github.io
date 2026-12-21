@@ -102,7 +102,7 @@ describe("the variant content brief", () => {
     */
     const brief = readFileSync(path, "utf8");
 
-    expect(brief).toContain("A stack e os bullets de cada uma das cinco vagas");
+    expect(brief).toContain("A stack e os bullets de cada uma das seis vagas");
     expect(brief).toContain("As datas, as tenures, os títulos dos cargos e os nomes das empresas");
     expect(brief).toContain("Quantos bullets cada vaga tem");
     expect(brief).toContain("tudo-ou-nada");
@@ -117,7 +117,7 @@ describe("the variant content brief", () => {
     const brief = readFileSync(path, "utf8");
 
     for (const refusal of [
-      "declara só três das cinco vagas",
+      "declara só três das seis vagas",
       "número de bullets que não bate",
       "stack numa vaga que não tem linha de stack",
       "Uma linha a mais",
@@ -136,7 +136,7 @@ describe("the variant content brief", () => {
     const brief = readFileSync(path, "utf8");
 
     expect(brief).toContain("Java + Angular");
-    expect(brief).toContain("unindo quase 8 anos");
+    expect(brief).toContain("unindo mais de 7 anos");
     expect(brief).toContain("Angular (8 ao 22)");
   });
 });

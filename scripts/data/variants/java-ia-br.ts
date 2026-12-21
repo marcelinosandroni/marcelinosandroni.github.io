@@ -41,8 +41,8 @@ export const variant: Variant = {
   
   sections: {
     summary: summary(
-      "Engenheiro de Software Sênior unindo 8 anos em engenharia end-to-end (Java, Spring, Kafka, Cloud) a 15 anos de background corporativo e financeiro. ",
-      "Com forte atuação em bancos e fintechs, traduzo visão de mercado e negócio em software liderando todo o ciclo — do discovery e refinamento à arquitetura e deploy em nuvem — desacoplando legados para microsserviços modernos e distribuídos, IA corporativa (Agentes, RAG, Spring AI) e interfaces web/mobile, com alta escala, resiliência, governança, compliance, testes e observabilidade.",
+      "Engenheiro de Software Sênior com mais de 7 anos em engenharia (Java, Spring, Kafka, Cloud) a mais de 15 anos de background corporativo e financeiro. ",
+      "Atuação em bancos e fintechs: traduzo visão de mercado e negócio em software liderando todo o ciclo — do discovery e refinamento à arquitetura e deploy em nuvem — desacoplando legados para microsserviços modernos e distribuídos, IA corporativa (Agentes, RAG, Spring AI) e interfaces web/mobile, com alta escala, resiliência, governança, compliance, testes e observabilidade.",
     ),
     metrics: metrics([
       ["+R$ 500 Bi", "Custódia & Liquidação", "Plataformas B2B globais elevando captação e retorno em +28%."],
@@ -54,7 +54,7 @@ export const variant: Variant = {
   roles: [
     {
       key: "dgt",
-      stack: "Java 21+, Spring Boot, Spring AI, LangChain4j, Angular, TypeScript, PostgreSQL, Redis, gRPC, K8s, Azure.",
+      stack: "Java 21+, Spring Boot, Spring AI, LangChain, Angular, TypeScript, PostgreSQL, Redis, gRPC, K8s, Azure.",
       bullets: [
         [
           "Liderança Técnica, Discovery & Alta Concorrência (Java 21+)",
@@ -72,7 +72,7 @@ export const variant: Variant = {
     },
     {
       key: "bnp-paribas",
-      stack: "Java (Spring Boot/Batch), Angular, Micro-frontends, Oracle SQL, Kafka, OAuth2/OIDC, K8s, Jenkins, Helm.",
+      stack: "Java (Spring Boot/Batch), Angular, Microfrontends, Oracle SQL, Kafka, OAuth2, K8s, Jenkins, Helm.",
       bullets: [
         [
           "Modernização de Legados, DDD & Qualidade (99%)",
@@ -121,12 +121,22 @@ export const variant: Variant = {
       ],
     },
     {
-      key: "consultoria",
+      key: "contabilizei",
       stack: null,
       bullets: [
         [
           "Gestão Financeira & Engenharia de Domínio",
           "Redução de 83% no fechamento mensal via Python/SQL e R$ 1,2M/ano em economia, traduzindo regras SOX e IFRS/CPC para sistemas e modelagem DDD.",
+        ],
+      ],
+    },
+    {
+      key: "fcap",
+      stack: null,
+      bullets: [
+        [
+          "Base Contábil e Fechamento",
+          "Atuação como Assistente e Analista Contábil em rotinas de fechamento, conciliação e apuração, construindo a base técnica que sustentou a gestão financeira e a engenharia de domínio.",
         ],
       ],
     },

@@ -40,7 +40,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "Engenheiro de Software unindo quase 8 anos em arquiteturas distribuídas (Java, Spring, React, Kafka) a 15 anos de background corporativo e financeiro. ",
+      "Engenheiro de Software unindo mais de 7 anos em arquiteturas distribuídas (Java, Spring, React, Kafka) a mais de 15 anos de background corporativo e financeiro. ",
       "Atuo da concepção de ecossistemas cloud-native do zero ao desacoplamento de sistemas críticos. Foco na construção de microsserviços, micro-frontends e IA corporativa (Agentes/RAG), garantindo alta performance, escalabilidade e resiliência para sistemas de missão crítica, sob extrema cultura de testes e observabilidade.",
     ),
     metrics: metrics([
@@ -85,7 +85,7 @@ export const variant: Variant = {
     },
     {
       key: "bnp-paribas",
-      stack: "Java (Spring Boot/Batch), React, Next.js, Micro-frontends, Oracle SQL, Kafka, OAuth2, K8s, Jenkins, Helm.",
+      stack: "Java (Spring Boot/Batch), React, Next, Microfrontends, Oracle SQL, Kafka, OAuth2, K8s, Jenkins, Helm.",
       bullets: [
         [
           "Modernização de Monolito Bancário",
@@ -134,13 +134,24 @@ export const variant: Variant = {
       ],
     },
     {
-      key: "consultoria",
+      key: "contabilizei",
       /* A stack is what an engineering job was; this one was not. */
       stack: null,
       bullets: [
         [
           "Diferencial em Engenharia Corporativa",
           "Liderança de equipes e redesenho de processos que reduziu o fechamento contábil em 83%. Profunda expertise em finanças e regras tributárias traduzidas diretamente para equipes de software.",
+        ],
+      ],
+    },
+    {
+      key: "fcap",
+      /* A stack is what an engineering job was; this one was not. */
+      stack: null,
+      bullets: [
+        [
+          "Base Contábil e Fechamento",
+          "Atuação como Assistente e Analista Contábil em rotinas de fechamento, conciliação e apuração, construindo a base técnica que sustentou a gestão financeira e a engenharia de domínio.",
         ],
       ],
     },

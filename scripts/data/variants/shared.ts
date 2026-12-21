@@ -26,9 +26,9 @@ export type { RoleContent };
 /*
   The career timeline - one bar, because the experience is one.
 
-  It restates the technology roles and nothing else. The fifteen years of finance
+  It restates the technology roles and nothing else. The more than fifteen years of finance
   before them are real and are in the document, but putting them on this bar would
-  squeeze six years of engineering into a twentieth of the width and turn the shape
+  squeeze seven years of engineering into a twentieth of the width and turn the shape
   into a claim that the bar contradicts.
 
   Ordered oldest first, because a timeline reads left to right and the career did
@@ -46,7 +46,7 @@ export const TIMELINE: ReadonlyArray<TimelineRole> = [
   { label: "ZUP", period: "Mar/2019 – Jun/2020 · Remoto", level: "Júnior → Pleno", tone: TONES.lightest },
   { label: "ITAÚ", period: "Jul/2020 – Nov/2022 · Híbrido", level: "Pleno", tone: TONES.light },
   { label: "BNP Paribas", period: "Dez/2022 – Set/2025 · Híbrido", level: "Sênior", tone: TONES.mid },
-  { label: "DGT", period: "Out/2025 – Set/2026 · Remoto", level: "Tech Lead", tone: TONES.dark },
+  { label: "DGT", period: "Out/2025 – Set/2026 · Remoto", level: "Sênior", tone: TONES.dark },
 ];
 
 /**
