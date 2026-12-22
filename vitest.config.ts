@@ -7,7 +7,14 @@ export default defineConfig({
     include: ["tests/unit/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["src/domain/**/*.ts", "src/application/**/*.ts"],
+      include: [
+      "src/domain/**/*.ts",
+      "src/application/**/*.ts",
+      "src/infrastructure/auth/**/*.ts",
+      "src/infrastructure/email/**/*.ts",
+      "src/infrastructure/supabase/server.ts",
+      "src/infrastructure/supabase/site-origin.ts",
+    ],
       /**
        * Type-declaration modules are excluded because they compile to nothing:
        * v8 reports them as 0% and the global threshold can therefore never be
@@ -21,7 +28,9 @@ export default defineConfig({
         "src/domain/portfolio/home-content.ts",
         "**/index.ts",
       ],
-      thresholds: { lines: 90, functions: 90, branches: 90, statements: 90 },
+      /* Gate de qualidade: 95% em todas as métricas (módulos de auth/email/supabase
+       * incluídos acima; foco, resume-audience e playback cobertos para fechar). */
+      thresholds: { lines: 95, functions: 95, branches: 95, statements: 95 },
     },
   },
 });

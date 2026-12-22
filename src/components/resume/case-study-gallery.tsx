@@ -94,6 +94,7 @@ export function CaseStudyGallery({
               aria-label={`${labels.open}: ${item.caption === "" ? item.alt : item.caption}`}
               className="block overflow-hidden rounded border border-border-subtle transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element -- author-supplied diagram of unknown dimensions, see the header comment */}
               <img
                 src={item.url}
                 alt={item.alt}
@@ -127,6 +128,7 @@ export function CaseStudyGallery({
           </div>
 
           <div className="flex min-h-0 flex-1 items-center justify-center py-space-md">
+            {/* eslint-disable-next-line @next/next/no-img-element -- same reason: the full-size view of the same author-supplied media */}
             <img
               src={media[open]?.url ?? ""}
               alt={media[open]?.alt ?? ""}

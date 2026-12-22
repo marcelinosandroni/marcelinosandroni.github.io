@@ -327,6 +327,9 @@ export class SupabaseResumeRepository implements ResumeRepository {
       kicker: "",
       title: "",
       note: "",
+      // Editorial, like the header copy: the typed catalog supplies the filter
+      // strip (see `HomeView`), so the row-sourced section carries an empty one.
+      filter: { label: "", levels: [] },
       clusters: withItems.map(({ cluster, items }) => ({
         id: text(cluster["slug"]),
         title: text(cluster["title"]),

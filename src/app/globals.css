@@ -498,7 +498,7 @@
      other component classes, and the build fails outright on one. */
   .language,
   .header-control {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center border border-border-subtle bg-surface-overlay px-2 py-1 font-label-mono text-label-mono text-text-secondary transition-colors;
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface-overlay px-2 py-1 font-label-mono text-label-mono text-text-secondary transition-colors;
   }
 
   /* The locale switcher carries a language pair, so it needs the room. */
@@ -564,7 +564,7 @@
      ========================================================================== */
 
   .header-control {
-    @apply inline-flex min-h-11 min-w-11 items-center justify-center border border-border-subtle bg-surface-overlay px-2 py-1 font-label-mono text-label-mono text-text-secondary transition-colors;
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface-overlay px-2 py-1 font-label-mono text-label-mono text-text-secondary transition-colors;
   }
 
   /* The hover is a fill, not just a colour change: at this size a border tint
@@ -1053,4 +1053,226 @@
   .msd-egg {
     display: none;
   }
+}
+
+/* ==========================================================================
+   HOME — EXECUTIVE LAYOUT (Stitch 9761118992003764298)
+   ==========================================================================
+   The scanline grid, hover glow and sweep are the three surface treatments the
+   reference uses across its bands. They read from theme tokens so the paper and
+   matrix themes recolor them rather than fighting a hardcoded lime.
+   ========================================================================== */
+
+.home-scanlines {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-primary-container) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary-container) 4%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.home-scan-sweep {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--color-primary-container) 5%, transparent),
+    transparent
+  );
+  animation: home-scan-sweep 8s linear infinite;
+}
+
+@keyframes home-scan-sweep {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(1000%);
+  }
+}
+
+.home-card {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.home-card:hover {
+  border-color: color-mix(in srgb, var(--color-primary-container) 50%, transparent);
+  box-shadow:
+    0 0 24px -2px color-mix(in srgb, var(--color-primary-container) 18%, transparent),
+    0 8px 30px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+.home-lime-glow {
+  box-shadow: 0 0 25px -4px color-mix(in srgb, var(--color-primary-container) 28%, transparent);
+}
+
+/*
+ * The fixed lead and the rotating phrase are separate blocks, so the lead's
+ * box depends only on the column and type scale — never on how long the
+ * current phrase is. The rotating block keeps an inline caret right after the
+ * last character.
+ */
+.hero-title-fixed,
+.hero-title-rotating {
+  display: block;
+}
+
+.hero-title-fixed {
+  /* Full width of the column: a stable box that the phrase cannot resize. */
+  width: 100%;
+}
+
+/*
+ * Reserve the tallest rotating phrase at every breakpoint so typing/erasing
+ * cannot change the heading height or push the rest of the hero. Line counts
+ * come from measuring every prefix (caret included) of all four closing
+ * phrases in both locales against the rendered block at 30px/36px/48px with
+ * leading-tight (1.25em per line). The em unit follows each breakpoint's
+ * font-size, so the reservation scales with the type instead of hardcoding px.
+ *
+ * The English phrases are longer than the Portuguese ones at the same width,
+ * hence the `:lang(en)` overrides (e.g. at 1440px the longest PT phrase fits
+ * one line while the longest EN phrase needs two).
+ *
+ * Each threshold keeps a safety margin for classic (non-overlay) scrollbars,
+ * which narrow the layout width without changing the viewport media query.
+ */
+.hero-title-rotating {
+  --hero-rotating-lines: 4;
+  min-height: calc(var(--hero-rotating-lines) * 1.25em);
+}
+
+@media (min-width: 280px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 3;
+  }
+}
+
+@media (min-width: 300px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 2;
+  }
+
+  :lang(en) .hero-title-rotating {
+    --hero-rotating-lines: 3;
+  }
+}
+
+@media (min-width: 375px) {
+  :lang(en) .hero-title-rotating {
+    --hero-rotating-lines: 2;
+  }
+}
+
+@media (min-width: 520px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 1;
+  }
+
+  :lang(en) .hero-title-rotating {
+    --hero-rotating-lines: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 2;
+  }
+
+  :lang(en) .hero-title-rotating {
+    --hero-rotating-lines: 2;
+  }
+}
+
+@media (min-width: 1300px) {
+  .hero-title-rotating {
+    --hero-rotating-lines: 1;
+  }
+}
+
+/*
+ * Floor for the whole heading (fixed lead + rotating phrase), kept so the h1
+ * never collapses below the original reservation. The rotating block above
+ * carries the live reservation; this floor is a no-op wherever the content is
+ * already taller, and never changes while the typewriter runs.
+ */
+.hero-title {
+  --hero-title-lines: 6;
+  min-height: calc(var(--hero-title-lines) * 1.25em);
+}
+
+@media (min-width: 360px) {
+  .hero-title {
+    --hero-title-lines: 5;
+  }
+}
+
+@media (min-width: 375px) {
+  .hero-title {
+    --hero-title-lines: 4;
+  }
+}
+
+@media (min-width: 405px) {
+  .hero-title {
+    --hero-title-lines: 3;
+  }
+}
+
+@media (min-width: 765px) {
+  .hero-title {
+    --hero-title-lines: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    --hero-title-lines: 4;
+  }
+}
+
+@media (min-width: 1110px) {
+  .hero-title {
+    --hero-title-lines: 3;
+  }
+}
+
+/* Keyboard card navigation: the current card, without touching layout. */
+[data-nav-card-current="true"] {
+  outline: 2px solid var(--color-primary-container);
+  outline-offset: 4px;
+  scroll-margin-top: 6rem;
+  scroll-margin-bottom: 1.5rem;
+}
+
+.home-caret {
+  animation: home-blink 0.9s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes home-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-scan-sweep,
+  .home-caret {
+    display: none;
+  }
+
+  .home-card:hover {
+    transform: none;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
 }

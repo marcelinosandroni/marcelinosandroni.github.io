@@ -47,7 +47,10 @@ export type IconName =
   | "arrow-down"
   | "arrow-right"
   | "arrow-back"
-  | "download";
+  | "download"
+  | "globe"
+  | "github"
+  | "sparkle";
 
 /**
  * Relative emphasis of a KPI statistic. Mirrors the reference KPI matrix, where
@@ -102,6 +105,15 @@ export type HomeHero = {
   headlineLead: string;
   headlineAccent: string;
   headlineTail: string;
+  /**
+   * The phrases the H1 typewriter cycles through after `headlineTail`.
+   *
+   * `headlineTail` stays first: it is the server-rendered sentence, the one a
+   * reader (and the reduced-motion reader) sees, and the one the metadata and
+   * the e2e contract quote. The alternates are the same promise restated for
+   * the rotation, so each one is a claim the résumé can back.
+   */
+  headlineAlternates: string[];
   /** Playfair role line (`.hero-title`). */
   role: string;
   narrative: string;
@@ -130,13 +142,21 @@ export type HomeHero = {
 
 export type HomeKpi = {
   id: string;
+  /** Eyebrow above the figure, e.g. `RETORNO DIRETO // ROI`. */
   label: string;
+  /** Audit badge, e.g. `01 / AUDIT`. */
+  index: string;
   value: string;
+  /** Unit suffix printed next to the figure, e.g. `/ano`. */
+  unit: string;
+  /** Card title — the outcome the figure buys. */
+  title: string;
   scale: StatScale;
   description: string;
+  /** The two-row proof strip under the card (label/value). */
+  facts: HomeFact[];
   icon: IconName;
   accent: AccentTone;
-  footnote: { label: string; value: string };
 };
 
 export type HomeSectionHeader = {
@@ -148,6 +168,10 @@ export type HomeSectionHeader = {
 
 export type HomeKpiSection = HomeSectionHeader & {
   id: string;
+  /** Second line of the heading, accented (Stitch reference: "Impacto real nos negócios"). */
+  titleAccent: string;
+  /** Audit note printed under the section note. */
+  audit: HomeFact;
   items: HomeKpi[];
 };
 
@@ -160,8 +184,19 @@ export type HomeStackCluster = {
   items: string[];
 };
 
+/**
+ * Maturity levels of the arsenal filter. The first entry (`all`) restores the
+ * neutral state; the rest dim the chips outside that level.
+ */
+export type HomeStackMaturity = {
+  id: string;
+  label: string;
+  hint: string;
+};
+
 export type HomeStackSection = HomeSectionHeader & {
   id: string;
+  filter: { label: string; levels: HomeStackMaturity[] };
   clusters: HomeStackCluster[];
 };
 
@@ -249,6 +284,28 @@ export type HomeContact = {
   };
   /** Pre-addressed email draft. See `whatsapp.message` for the placeholder rule. */
   brief: { ctaLabel: string; subject: string; bodyTemplate: string };
+  /**
+   * The structured briefing drawer (Stitch reference §10). Opened by the brief
+   * launcher; composes the email draft from five fields. Nothing is posted from
+   * the page — the drawer only builds the mailto and a copyable text.
+   */
+  briefing: {
+    title: string;
+    subtitle: string;
+    name: { label: string; placeholder: string };
+    contact: { label: string; placeholder: string };
+    type: { label: string; options: string[] };
+    scope: { label: string; placeholder: string };
+    timeline: { label: string; options: string[] };
+    response: HomeFact;
+    submitLabel: string;
+    copyLabel: string;
+    copiedLabel: string;
+    closeLabel: string;
+    textLabel: string;
+    /** Body template; `{name}`, `{contact}`, `{type}`, `{scope}`, `{timeline}`. */
+    template: string;
+  };
 };
 
 export type HomeFooter = {
@@ -282,11 +339,111 @@ export type HomeLeadershipSection = HomeSectionHeader & {
   items: HomeLeadershipPoint[];
 };
 
+/**
+ * One label/value pair — the "fact strip" the Stitch reference repeats under
+ * every card (`IMPACTO: R$ 24M/ano`, `LATÊNCIA: p99 < 10ms`). A pair, never a
+ * sentence: the strip is scanned, not read.
+ */
+export type HomeFact = { label: string; value: string };
+
+/** A numbered paragraph in the executive manifesto. */
+export type HomeManifestoParagraph = { index: string; text: string };
+
+export type HomeManifestoBlueprintStage = {
+  index: string;
+  name: string;
+  metric: string;
+  tag: string;
+};
+
+export type HomeManifestoSection = HomeSectionHeader & {
+  id: string;
+  /** Closing line of the heading, accented (Stitch reference: "arquitetura distribuída resiliente"). */
+  titleAccent: string;
+  paragraphs: HomeManifestoParagraph[];
+  convergence: { title: string; body: string; facts: HomeFact[] };
+  quote: { text: string; attribution: string };
+  blueprint: {
+    label: string;
+    volume: string;
+    stages: HomeManifestoBlueprintStage[];
+    flowLabel: string;
+    flow: string;
+  };
+};
+
+export type HomeAiCard = {
+  index: string;
+  title: string;
+  body: string;
+  tags: string[];
+};
+
+export type HomeAiParadigmSection = HomeSectionHeader & {
+  id: string;
+  /** Second line of the heading, accented (Stitch reference: "Contratos Rígidos, Telemetria & Swarms Autônomos"). */
+  titleAccent: string;
+  cards: HomeAiCard[];
+  code: {
+    caption: string;
+    filename: string;
+    stack: string;
+    /** Source lines, already translated for the locale (comments included). */
+    lines: string[];
+    status: HomeFact[];
+  };
+};
+
+export type HomePillar = {
+  id: string;
+  index: string;
+  kicker: string;
+  tag: string;
+  title: string;
+  body: string;
+  facts: HomeFact[];
+  icon: IconName;
+};
+
+export type HomeFullSpectrumSection = HomeSectionHeader & {
+  id: string;
+  pillars: HomePillar[];
+  cta: {
+    kicker: string;
+    title: string;
+    note: string;
+    primaryAction: HomeAction;
+    secondaryAction: HomeAction;
+  };
+};
+
+export type HomeCaseStudyBlock = { title: string; body: string };
+
+export type HomeCaseStudySection = HomeSectionHeader & {
+  id: string;
+  stats: { label: string; value: string; detail: string }[];
+  blocks: HomeCaseStudyBlock[];
+  panel: {
+    label: string;
+    status: string;
+    flowLabel: string;
+    before: HomeFact;
+    after: HomeFact;
+    note: string;
+    tags: string[];
+    facts: HomeFact[];
+  };
+};
+
 export type HomeContent = {
   locale: Locale;
   hero: HomeHero;
   kpis: HomeKpiSection;
+  manifesto: HomeManifestoSection;
   stack: HomeStackSection;
+  aiParadigm: HomeAiParadigmSection;
+  fullSpectrum: HomeFullSpectrumSection;
+  caseStudy: HomeCaseStudySection;
   trackRecord: HomeTrackRecordSection;
   leadership: HomeLeadershipSection;
   blog: HomeBlogSection;

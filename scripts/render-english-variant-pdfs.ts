@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { convertHtmlToPdf } from "./html-to-pdf";
@@ -17,10 +18,13 @@ import { VARIANTS_EN } from "./data/stack-variants.en";
  */
 async function main(): Promise<void> {
   for (const variant of VARIANTS_EN) {
+    const input = resolve(`resume-recruiter-en-us-${variant.slug}.html`);
+    const pages = (readFileSync(input, "utf8").match(/class="a4-page"/g) ?? []).length;
+
     await convertHtmlToPdf({
-      input: resolve(`resume-recruiter-en-us-${variant.slug}.html`),
+      input,
       output: resolve(`public/artifacts/fixed/resume-fixed-en-US-${variant.slug}.pdf`),
-      expectPages: 2,
+      expectPages: pages,
     });
   }
 }

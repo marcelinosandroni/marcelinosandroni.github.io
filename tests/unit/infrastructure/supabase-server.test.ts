@@ -1,4 +1,27 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("next/headers", () => ({
+  cookies: vi.fn(async () => ({
+    getAll: () => [{ name: "sb-a", value: "1" }],
+    set: () => {
+      throw new Error("Cookies can only be modified in a Server Action or Route Handler");
+    },
+  })),
+}));
+vi.mock("@supabase/ssr", () => ({
+  createServerClient: vi.fn(
+    (
+      _url: string,
+      _key: string,
+      opts: { cookies: { getAll: () => unknown; setAll: (v: unknown) => void } },
+    ) => {
+      // Drive both callbacks so getAll and setAll's try/catch are exercised.
+      opts.cookies.getAll();
+      opts.cookies.setAll([{ name: "sb-a", value: "1" }]);
+      return { __client: true };
+    },
+  ),
+}));
 
 import {
   SUPABASE_PUBLISHABLE_KEY_ENV,
@@ -10,6 +33,8 @@ import {
   requireSupabaseReadConfig,
   supabaseConfigFromEnv,
   supabaseReadConfigFromEnv,
+  supabaseRestBase,
+  createSupabaseServerClient,
 } from "@/infrastructure/supabase/server";
 import { getSiteOrigin } from "@/infrastructure/supabase/site-origin";
 
@@ -208,5 +233,37 @@ describe("supabase redirect origin", () => {
     for (const origin of origins) {
       expect(origin.endsWith("/")).toBe(false);
     }
+  });
+});
+
+describe("supabaseRestBase", () => {
+  it("appends /rest/v1 for a hosted HTTPS project", () => {
+    expect(supabaseRestBase(URL_VALUE)).toBe(`${URL_VALUE}/rest/v1`);
+  });
+
+  it("keeps a loopback HTTP stack as its own root", () => {
+    expect(supabaseRestBase("http://127.0.0.1:54330")).toBe("http://127.0.0.1:54330");
+    expect(supabaseRestBase("http://localhost:8000")).toBe("http://localhost:8000");
+  });
+
+  it("keeps a URL that already carries /rest/v1", () => {
+    expect(supabaseRestBase(`${URL_VALUE}/rest/v1`)).toBe(`${URL_VALUE}/rest/v1`);
+  });
+
+  it("returns the root for an unparseable URL rather than throwing", () => {
+    // isLoopbackHttp's try/catch: an http:// value whose URL cannot be parsed
+    // must not crash a content read — it falls through to the appended base.
+    expect(supabaseRestBase("http://[bad-host")).toBe("http://[bad-host/rest/v1");
+  });
+});
+
+describe("createSupabaseServerClient", () => {
+  it("builds a per-call client and swallows a throwing cookie write", async () => {
+    process.env.SUPABASE_URL = URL_VALUE;
+    process.env.SUPABASE_SECRET_KEY = SECRET_VALUE;
+
+    // store.set throws (Server Component); setAll's try/catch must swallow it
+    // and the client must still be returned.
+    await expect(createSupabaseServerClient()).resolves.toEqual({ __client: true });
   });
 });

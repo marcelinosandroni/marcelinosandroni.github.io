@@ -6,7 +6,7 @@ Senior Software Engineer
 
 EXECUTIVE SUMMARY
 
-Senior Full Stack Software Engineer and Tech Lead with 6 years of software engineering (2021–2026), on top of 15 years of corporate financial governance (2005–2020). Expert in translating complex corporate financial rules into scalable web architectures and high-volume distributed systems. I work end-to-end (Backend, Frontend, Mobile, and DevOps) to build robust products that maximize financial profitability, scale with the company, and solve real operational pain points without system disruption. Measured results: R$ 24M/year in contract value rescued from cancellation, 100M telemetry events/day ingested, deploy time cut from 4h to 15min. Acting as a technical reference, I combine technical rigor, mentoring, and the use of Artificial Intelligence to accelerate deliveries with clean and sustainable code.
+Senior Software Engineer with more than 7 years of software engineering (2019–2026), on top of more than 15 years of corporate financial governance (2003–2019). Expert in translating complex corporate financial rules into scalable web architectures and high-volume distributed systems. I work end-to-end (Backend, Frontend, Mobile, and DevOps) to build robust products that maximize financial profitability, scale with the company, and solve real operational pain points without system disruption. Measured results: R$ 24M/year in contract value rescued from cancellation, 100M telemetry events/day ingested, deploy time cut from 4h to 15min. Acting as a technical reference, I combine technical rigor, mentoring, and the use of Artificial Intelligence to accelerate deliveries with clean and sustainable code.
 
 CORE SKILLS & SOFTWARE ARCHITECTURE
 
@@ -24,48 +24,57 @@ Security & Testing: TDD, Cypress, Playwright, K6. OAuth 2.0 (PKCE), OIDC, JWT, X
 
 PROFESSIONAL EXPERIENCE
 
-DGT | Senior Software Engineer & Tech Lead
+DGT - Tecnologias e Soluções | Senior Software Engineer
 Oct/2025 – Sep/2026
 
-Modernized legacy systems and orchestrated high-volume microservices in C# (.NET), Go, and Node.js with CQRS and Event-Driven architecture, ingesting 100 million telemetry events per day.
+Rescued a R$ 24M/year (R$ 2M/month) contract in Florianópolis, lifting license-plate recognition accuracy from <60% to 100% and removing the cancellation risk.
 
-Architected RabbitMQ messaging (Topic Exchanges), Circuit Breaker, and DLQs for the 10 million messages/day carried by the broker layer.
+Multiplied throughput 10x on 100 million telemetry events/day by migrating MySQL to ClickHouse with Databricks ETL and Go/.NET microservices.
 
-Spearheaded DevOps/SRE culture, zero-downtime CI/CD, Kubernetes with Helm/HPA, and IaC using Terraform — deploy time from 4h to 15min.
+Architected RabbitMQ messaging (Topic Exchanges), Circuit Breaker and DLQs for the 10 million messages/day carried by the broker layer.
 
-Developed reactive architectures in Angular and React Native with Micro-frontends and Core Web Vitals optimization.
+Led 10 people (Dev, QA, BA, PO, PM) and cut development time by 40% with a design system and shared libraries.
 
 BNP Paribas | Senior Software Engineer
 Dec/2022 – Sep/2025
 
-Led web development for the financial sector in Angular, React, and Next.js with complex state management.
+Modernized critical COBOL, VB and C# legacy systems to Java Spring and Angular with hexagonal architecture, microservices, Kafka and 95%+ test coverage.
 
-Designed DDD microservices in Java (Spring Boot) and C# (.NET Core) ensuring ACID transactions.
+Grew assets under management 45% in 1 year, with settlement moving from D+1 to real time and uptime from 95% to 100%.
 
-Provisioned cloud infrastructure (AWS/Azure) via Terraform, optimizing costs and secure networks.
+Created opportunities in the order of R$ 50 million and automated manual processes, saving R$ 500 thousand per year.
 
-ITAÚ | Full Software Engineer
+Itaú Unibanco | Full Stack Web Developer
 Jul/2020 – Nov/2022
 
-Built the asset-management platform operating on +R$ 100 billion in custody, integrated with B3.
+Built the asset-management platform operating on +R$ 100 billion in custody, integrated with B3 and providing a unified real-time view.
 
 Drove the adoption of Clean Code and TDD, increasing test coverage and mitigating security vulnerabilities.
 
-Developed highly available microservices in C# and Java integrated with message brokers.
+Developed highly available microservices in C# and Java integrated with message brokers, plus Angular, React and Flutter interfaces.
 
-ZUP | Full Software Engineer
+Zup Innovation | Full Stack Web Developer
 Mar/2019 – Jun/2020
 
-Architected microservices and serverless applications in TypeScript (NestJS), exposing RESTful and GraphQL APIs.
+Led a public AWS migration completed in 3 months (against a 6-month plan), delivering 2x performance and 30% cost reduction.
 
-Created dynamic, market-driven interfaces for startups using React and Flutter.
+Cut one client's monthly AWS cost by 50% through invoice auditing, autoscaling and migration of workloads to spot instances.
 
-Consultoria | Accounting Analyst & Finance Manager
-Jul/2003 – Dec/2018 (15 years and 6 months)
+Fixed messaging and data-integrity failures in healthcare, raising accuracy to 100% and forecast reliability from 0% to 40%.
 
-Led financial and accounting teams, providing strategic business consulting and financial analysis focused on corporate governance and compliance.
+Contabilizei | Accounting Analyst
+Jan/2014 – Feb/2019
 
-Drove the automation of technological processes in operational areas, consolidating the business vision foundation later applied to Information Technology.
+Cut the accounting close from 30 days to 5 days (−83%), freeing 20+ people for higher-value work.
+
+Implemented integrated cloud systems and real-time dashboards, raising team productivity by 40% and enabling remote work.
+
+FCAP Contábil | Accounting Analyst / Assistant
+Jul/2003 – Nov/2013
+
+Saved up to R$ 1 million per year in taxes through advanced tax planning and strategic accounting reclassification.
+
+Allocated R$ 2 million into high-yield investments (12–15% p.a.) and eliminated 95% of manual reconciliation errors.
 
 EDUCATION & CERTIFICATIONS
 

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { convertHtmlToPdf } from "./html-to-pdf";
@@ -28,16 +29,14 @@ import { variants } from "./data/stack-variants.br";
  */
 async function main(): Promise<void> {
   for (const variant of variants) {
+    const input = resolve(`resume-recruiter-pt-br-${variant.slug}.html`);
+    const pages = (readFileSync(input, "utf8").match(/class="a4-page"/g) ?? []).length;
+
     await convertHtmlToPdf({
-      input: resolve(`resume-recruiter-pt-br-${variant.slug}.html`),
+      input,
       output: resolve(`public/artifacts/fixed/resume-fixed-pt-BR-${variant.slug}.pdf`),
-      /*
-        The set is two A4 sheets and always has been - page one sells the profile,
-        page two carries the experience. Asserting it here rather than only in
-        `verify-fixed-artifacts.ts` means the document that broke it is the one named
-        in the error, instead of a filename in a list.
-      */
-      expectPages: 2,
+      /* The PDF has to agree with the paginator that laid the HTML out. */
+      expectPages: pages,
     });
   }
 }

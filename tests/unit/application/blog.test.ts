@@ -158,7 +158,7 @@ describe("GetArticle", () => {
 });
 
 describe("FallbackArticleRepository", () => {
-  let onFallback: ReturnType<typeof vi.fn>;
+  let onFallback: ReturnType<typeof vi.fn<(error: unknown) => void>>;
 
   beforeEach(() => {
     onFallback = vi.fn();

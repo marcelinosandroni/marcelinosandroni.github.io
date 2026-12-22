@@ -186,7 +186,7 @@ export const articlesEnUS: BlogArticle[] = [
     body: [
       {
         type: "paragraph",
-        text: "I spent 15 years closing books, auditing controls and defending financial statements before I wrote a line of software. What changed in my engineering was not what I expected: not syntax, not frameworks. It was the inability to stop separating real technical improvement from hidden cost.",
+        text: "I spent more than 15 years closing books, auditing controls and defending financial statements before I wrote a line of software. What changed in my engineering was not what I expected: not syntax, not frameworks. It was the inability to stop separating real technical improvement from hidden cost.",
       },
       { type: "heading", level: 2, text: "Accounting already had the answer" },
       {
@@ -241,7 +241,7 @@ export const articlesEnUS: BlogArticle[] = [
     body: [
       {
         type: "paragraph",
-        text: "My 21 years of career — 15 in corporate financial governance, 6 in software engineering — left me with one criterion for judging any change: what it does to the balance sheet. The arrival of AI agents in software delivery passes that criterion without difficulty, which is why I find the discussion unproductive when it drifts from the useful question. Nobody has to believe that agents write code. The question is what happens to the act of review once the amount of plausible code stops being the scarce resource.",
+        text: "My more than 23 years of career — more than 15 in corporate financial governance, more than 7 in software engineering — left me with one criterion for judging any change: what it does to the balance sheet. The arrival of AI agents in software delivery passes that criterion without difficulty, which is why I find the discussion unproductive when it drifts from the useful question. Nobody has to believe that agents write code. The question is what happens to the act of review once the amount of plausible code stops being the scarce resource.",
       },
       {
         type: "paragraph",
@@ -326,7 +326,7 @@ export const articlesEnUS: BlogArticle[] = [
       },
       {
         type: "paragraph",
-        text: "The arithmetic is simple: 15 years taught me to read a financial statement, 6 years taught me to read code. The combination makes me skeptical of any promise that technical work no longer requires judgment. It now requires more judgment per line of code, which is why the next decade belongs to whoever knows what not to review.",
+        text: "The arithmetic is simple: more than 15 years taught me to read a financial statement, more than 7 years taught me to read code. The combination makes me skeptical of any promise that technical work no longer requires judgment. It now requires more judgment per line of code, which is why the next decade belongs to whoever knows what not to review.",
       },
       {
         type: "callout",

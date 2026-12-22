@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { HomeView } from "@/components/home/home-view";
-import { AdminEditIndicator } from "@/components/admin/admin-edit-indicator";
 import { toLocale } from "@/domain/i18n";
 import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
 import { getHomeContent } from "@/infrastructure/content/home";

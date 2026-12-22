@@ -39,7 +39,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "A software engineer drawing on almost eight years in distributed architectures (Node.js, TypeScript, Go, Kafka) and fifteen in corporate and financial backgrounds. ",
+      "A software engineer drawing on more than seven years in distributed architectures (Node.js, TypeScript, Go, Kafka) and more than fifteen in corporate and financial backgrounds. ",
       "I work from the conception of cloud-native ecosystems to decoupling critical systems. Focused on building microservices, micro-frontends and corporate AI (agents/RAG), delivering high performance, scalability and resilience for mission-critical systems, under an uncompromising testing and observability culture.",
     ),
     metrics: metrics([
@@ -88,7 +88,7 @@ export const variant: Variant = {
     },
     {
       key: "itau",
-      stack: "Node.js (NestJS), TypeScript, Angular, React, PostgreSQL, Redis, Kafka, AWS (EKS, SQS), K8s, Terraform.",
+      stack: "Node.js (NestJS), TypeScript, Angular, React, Postgres, Redis, Kafka, AWS (EKS, SQS), K8s, Terraform.",
       bullets: [
         [
           "Strategic Institutional Custody (+R$ 100 Bn)",
@@ -119,12 +119,22 @@ export const variant: Variant = {
       ],
     },
     {
-      key: "consultoria",
+      key: "contabilizei",
       stack: null,
       bullets: [
         [
           "Corporate Engineering Edge",
           "Team leadership and process redesign that cut the accounting close by 83%. Deep expertise in finance and tax rules, translated directly into software teams.",
+        ],
+      ],
+    },
+    {
+      key: "fcap",
+      stack: null,
+      bullets: [
+        [
+          "Accounting Foundation and Close",
+          "Worked as Accounting Assistant and Analyst on close, reconciliation and tax calculation routines, building the technical foundation that later supported financial management and domain engineering.",
         ],
       ],
     },

@@ -1,28 +1,48 @@
 /**
- * Lista de projetos da vitrine.
+ * Vitrine de projetos: dois blocos, mesma linguagem visual.
  *
- * Componente de servidor: recebe os dados tipados de `projetos.data.ts` e
- * renderiza os cards. Não lê `searchParams`, então a rota continua pré-renderizável
- * (ISR) — diferente do problema P1.1 do /resumo, que lia `?stack` server-side
- * e forçava renderização dinâmica.
+ * - **Destaque** (6/6): os projetos marcados com `destaque` — dois cartões
+ *   grandes, mesma altura.
+ * - **Outros projetos** (2×2): o restante, grade uniforme de duas colunas.
+ *
+ * Componente de servidor: recebe os dados tipados de `projetos.data.ts` e o
+ * dicionário já resolvido pelo chamador. Não lê `searchParams`, então a rota
+ * continua pré-renderizável (ISR).
  */
 
 import type { Locale } from "@/domain/i18n";
 
+import { ProjetoCard, type ProjetoCardLabels } from "@/components/projetos/ProjetoCard";
 import { PROJETOS, type Projeto } from "@/domain/projetos";
-import { ProjetoCard } from "@/components/projetos/ProjetoCard";
+import type { Dictionary } from "@/i18n";
 
 interface ProjetosListProps {
   locale: Locale;
+  isDev: boolean;
+  t: Dictionary;
+}
+
+function SectionHeading({ id, title }: { id: string; title: string }): React.ReactNode {
+  return (
+    <div className="mb-space-xl flex items-center gap-space-lg">
+      <h2
+        id={id}
+        className="shrink-0 font-headline-lg text-headline-lg text-text-primary"
+      >
+        {title}
+      </h2>
+      <div aria-hidden="true" className="h-px flex-1 bg-border-subtle" />
+    </div>
+  );
 }
 
 /**
- * Lista completa dos projetos, dividida em destaque e restante.
+ * Lista completa dos projetos no ar, dividida em destaque e restante.
  *
- * Sempre renderiza todos os projetos do idioma; o parâmetro `foco` opcional
- * destaca um só (usado quando o leitor chega de um link direto).
+ * Sempre renderiza todos os projetos do idioma — não há filtro, busca nem
+ * contador: a vitrine é a lista.
  */
-export function ProjetosList({ locale }: ProjetosListProps): React.ReactNode {
+export function ProjetosList({ locale, isDev, t }: ProjetosListProps): React.ReactNode {
   const projetos: readonly Projeto[] = PROJETOS.filter(
     (p: Projeto) => p.locale === locale,
   );
@@ -33,34 +53,56 @@ export function ProjetosList({ locale }: ProjetosListProps): React.ReactNode {
     (p: Projeto) => !p.destaque,
   );
 
+  const labels: ProjetoCardLabels = {
+    dominioProprio: t.projetos.dominioProprio,
+    stackLabel: t.projetos.stackLabel,
+    ctaAcessar: t.projetos.ctaAcessar,
+    ctaGithub: t.projetos.ctaGithub,
+    accessGitHub: t.projetos.accessGitHub,
+    acessar: t.projetos.acessar,
+  };
+
   return (
-    <section className="mt-space-xl">
-      <div className="flex flex-col gap-space-xl">
-        {destaques.length > 0 && (
-          <div>
-            <h2 className="text-heading-md font-heading-bold text-text-primary">
-              Destaque
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
-              {destaques.map((projeto: Projeto) => (
-                <ProjetoCard key={projeto.id} projeto={projeto} />
-              ))}
-            </div>
+    <>
+      {destaques.length > 0 && (
+        <section
+          aria-labelledby="destaque-heading"
+          className="border-t border-border-subtle py-space-2xl"
+        >
+          <SectionHeading id="destaque-heading" title={t.projetos.destaque} />
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+            {destaques.map((projeto: Projeto) => (
+              <ProjetoCard
+                key={projeto.id}
+                projeto={projeto}
+                isDev={isDev}
+                variant="destaque"
+                labels={labels}
+              />
+            ))}
           </div>
-        )}
-        {outros.length > 0 && (
-          <div>
-            <h2 className="text-heading-md font-heading-bold text-text-primary">
-              Outros projetos
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
-              {outros.map((projeto: Projeto) => (
-                <ProjetoCard key={projeto.id} projeto={projeto} />
-              ))}
-            </div>
+        </section>
+      )}
+
+      {outros.length > 0 && (
+        <section
+          aria-labelledby="outros-projetos-heading"
+          className="pb-space-2xl pt-space-md lg:pb-space-3xl"
+        >
+          <SectionHeading id="outros-projetos-heading" title={t.projetos.outros} />
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+            {outros.map((projeto: Projeto) => (
+              <ProjetoCard
+                key={projeto.id}
+                projeto={projeto}
+                isDev={isDev}
+                variant="outro"
+                labels={labels}
+              />
+            ))}
           </div>
-        )}
-      </div>
-    </section>
+        </section>
+      )}
+    </>
   );
 }

@@ -1,0 +1,267 @@
+name: CI Dev
+
+# Roda em push para a branch develop. Executa verify → e2e-dev → cleanup-branches
+# → release-dev. Os testes E2E rodam contra dev.marcelinosandroni.com (VM local
+# atrás do Caddy) para garantir que o ambiente dev está saudável antes de qualquer
+# promoção para main. O release-dev gera versão patch/minor sem GitHub Release.
+#
+# Tudo acontece em develop. Nada é promovido para main sem pedido explícito
+# do usuário.
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-dev-${{ github.head_ref || github.ref }}
+  # Não cancela: um push novo durante o deploy-dev mataria o build no meio e
+  # deixaria o .next servido quebrado. O deploy tem seu próprio grupo serial.
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Lint commit messages
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            pnpm run lint:commit -- --from origin/${{ github.base_ref }} --to HEAD
+          else
+            BEFORE="${{ github.event.before }}"
+            case "$BEFORE" in
+              0000*) FROM="HEAD^" ;;
+              *) FROM="$BEFORE" ;;
+            esac
+            pnpm run lint:commit -- --from "$FROM" --to HEAD
+          fi
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      # `tsc` do projeto exclui scripts/**, e é justamente ali que moram os
+      # geradores de PDF e de variantes. Sem este passo, um erro de tipo neles
+      # só aparecia quando alguém rodava o script.
+      - name: Typecheck scripts
+        run: pnpm run typecheck:scripts
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Unit tests
+        # `test:unit` sem `--coverage` roda os testes mas ignora os thresholds
+        # do vitest.config.ts — ou seja, o gate de 95% existiria no papel. Este
+        # é o passo que faz o gate valer.
+        run: pnpm run test:unit:coverage
+
+      - name: Build
+        run: pnpm run build
+        env:
+          NEXT_PUBLIC_FEATURE_WHATSAPP: "on"
+          NEXT_PUBLIC_FEATURE_RESUME_DOWNLOAD: "on"
+
+  e2e-dev:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # O e2e-dev bate na URL pública (config sem webServer), então um build
+      # local aqui só gastava 2-3 min de runner do GitHub sem ser usado.
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E tests against dev environment
+        run: npx playwright test --config playwright.config.dev.ts tests/e2e/dev-environment.spec.ts
+        env:
+          # Playwright testa contra o deployed dev, não localhost
+          BASE_URL: "https://dev.marcelinosandroni.com"
+
+      - name: Upload report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-dev
+          path: playwright-report/
+          retention-days: 7
+
+  # ── CD: publica o develop na EC2 ──────────────────────────────────────────
+  # Roda no runner self-hosted da própria VM (label `portfolio-dev`), porque é a
+  # única máquina que alcança o checkout servido pela unit
+  # `portfolio-dev.service`. O deploy acontece DEPOIS do release-dev de
+  # propósito: assim o build carrega o `package.json` já bumpado e a versão
+  # exibida em dev.marcelinosandroni.com bate com a tag `dev-vX.Y.Z`.
+  deploy-dev:
+    needs: [verify, release-dev]
+    if: github.event_name == 'push'
+    runs-on: [self-hosted, portfolio-dev]
+    # Nunca cancela um deploy no meio: o build escreve no .next que o site serve.
+    concurrency:
+      group: portfolio-dev-deploy
+      cancel-in-progress: false
+    timeout-minutes: 30
+
+    steps:
+      # Sem actions/checkout: o deploy usa o checkout canônico
+      # (~/marcelinosandroni.github.io), que é de onde o server.js é servido.
+      # Isso reaproveita node_modules e mantém o caminho da unit estável.
+      - name: Sync the develop tip into the serving checkout
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          git fetch --prune origin develop
+          git checkout -f develop
+          git reset --hard origin/develop
+          git log --oneline -1
+
+      - name: Install dependencies
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Build and restart the dev server
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          bash scripts/deploy-dev.sh
+        env:
+          # systemctl --user dentro do serviço do runner precisa do runtime dir
+          XDG_RUNTIME_DIR: /run/user/1000
+
+      - name: Verify the served version matches the repo
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          EXPECTED=$(node -p "require('./package.json').version")
+          echo "versão no package.json: $EXPECTED"
+          if ! curl -fsS https://dev.marcelinosandroni.com/pt-br | grep -Fq "$EXPECTED"; then
+            echo "::error::dev.marcelinosandroni.com não está servindo a versão $EXPECTED"
+            exit 1
+          fi
+          echo "dev servindo $EXPECTED"
+
+      - name: Smoke test the freshly deployed dev
+        run: |
+          cd "$HOME/marcelinosandroni.github.io"
+          BASE_URL=https://dev.marcelinosandroni.com CI=1 \
+            npx playwright test --config playwright.config.dev.ts \
+            tests/e2e/dev-environment.spec.ts --reporter=line
+
+      - name: Dump the dev server log on failure
+        if: failure()
+        run: tail -n 80 /opt/dev/logs/portfolio-dev.log || true
+
+  cleanup-branches:
+    needs: [verify, e2e-dev, deploy-dev]
+    # Só depois de um push (merge em develop). Em pull_request a branch remota é
+    # a cabeça do próprio PR: apagá-la fecharia o PR antes de alguém mergear.
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Delete temporary branches (not develop or main)
+        run: |
+          # Lista todas as branches remotas exceto develop e main
+          git branch -r | grep -v 'origin/HEAD' | grep -v 'origin/develop' | grep -v 'origin/main' | sed 's/origin\///' | while read branch; do
+            echo "Deletando branch temporária: $branch"
+            git push origin --delete "$branch" 2>/dev/null || true
+          done
+          echo "Cleanup concluído. Apenas develop e main permanecem."
+
+  # Gera versão automaticamente em develop (patch/minor) após CI passar.
+  # Só roda em push direto (merge de PR), não em pull_request.
+  # NÃO cria GitHub Release. NÃO envia nada para main.
+  # breaking changes em develop geram minor (nunca major) — dev só tem
+  # implementações novas e correções.
+  release-dev:
+    needs: [verify, e2e-dev]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # A action lê o .releaserc.json padrão; copiamos o config de dev
+      # sobre ele para que o semantic-release use branches: ["develop"].
+      - name: Use dev release config
+        run: cp .releaserc.dev.json .releaserc.json
+
+      - name: Determine dev version
+        id: release
+        uses: cycjimmy/semantic-release-action@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Summary
+        if: steps.release.outputs.new_release_version != ''
+        env:
+          VERSION: ${{ steps.release.outputs.new_release_version }}
+        run: |
+          {
+            echo "## Dev version \`v${VERSION}\`"
+            echo ""
+            echo "Versão gerada automaticamente na branch \`develop\`."
+            echo "Nenhum GitHub Release foi criado (isso só acontece em main)."
+            echo ""
+            echo "Tag criada: \`dev-v${VERSION}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

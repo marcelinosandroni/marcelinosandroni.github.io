@@ -1,87 +1,97 @@
 import { SectionHeading } from "@/components/ui";
 import { SectionShell } from "@/components/home/section-shell";
-import { ACCENT_TEXT, Icon } from "@/components/ui/icon";
-import type { AccentTone, HomeKpi, HomeKpiSection } from "@/domain/portfolio";
+import type { HomeKpi, HomeKpiSection } from "@/domain/portfolio";
+
 export interface KpiSectionProps {
   section: HomeKpiSection;
 }
 
 /**
- * Static hover-accent map.
+ * Executive KPI grid (Stitch Redesign §1 "Matriz de Resultados Auditáveis").
  *
- * Written out rather than interpolated because Tailwind extracts class names
- * statically: a `group-hover:${...}` template would compile to nothing and the
- * hover state would silently never apply.
- */
-const HOVER_ACCENT = {
-  primary: "group-hover:text-primary-container",
-  secondary: "group-hover:text-secondary",
-  tertiary: "group-hover:text-tertiary",
-} as const satisfies Record<AccentTone, string>;
-
-/**
- * Executive KPI grid (DESIGN.md §8.2).
- *
- * Each card is a claim plus its proof: the monumental statistic is the claim and
- * the footer strip is the measurement. Stat scale is a data decision
- * (`scale: "monumental" | "headline"`) so a numeric metric reads at 48px and a
- * qualitative one at 32px — the eye finds the number that matters instead of
- * scanning four equally loud values.
+ * Each card is an audited claim: eyebrow (label) + audit badge (index), the
+ * monumental figure with its unit, the outcome title, the narrative and a
+ * two-row proof strip. Stat scale is a data decision (`scale: "monumental" |
+ * "headline"`) so a numeric metric reads at 48px and a qualitative one at 32px.
  */
 export function KpiSection({ section }: KpiSectionProps) {
   return (
-    <SectionShell id={section.id} surface="raised" artwork={{ section: "kpis", placement: "corner-bottom-left" }}>
-      <div className="space-y-space-xl">
-        <SectionHeading
-          id={`${section.id}-heading`}
-          kicker={section.kicker}
-          title={section.title}
-          note={section.note}
-        />
+    <SectionShell
+      id={section.id}
+      surface="base"
+      artwork={{ section: "kpis", placement: "corner-bottom-left" }}
+    >
+      <SectionHeading
+        id={`${section.id}-heading`}
+        kicker={section.kicker}
+        title={section.title}
+        titleAccent={section.titleAccent}
+        note={section.note}
+        noteFooter={
+          <p className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-text-muted">
+            <span className="font-semibold text-secondary">{section.audit.label}</span>
+            <span>{section.audit.value}</span>
+          </p>
+        }
+      />
 
-        <div className="grid grid-cols-1 gap-space-lg md:grid-cols-2 lg:grid-cols-4">
-          {section.items.map((kpi) => (
-            <KpiCard key={kpi.id} kpi={kpi} />
-          ))}
-        </div>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {section.items.map((kpi) => (
+          <KpiCard key={kpi.id} kpi={kpi} />
+        ))}
       </div>
     </SectionShell>
   );
 }
 
 function KpiCard({ kpi }: { kpi: HomeKpi }) {
-  const accent = ACCENT_TEXT[kpi.accent];
   const isMonumental = kpi.scale === "monumental";
 
   return (
-    <article
-      className="group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-raised p-space-lg shadow-lg transition-shadow duration-300 hover:shadow-primary-container/5"
-    >
-      <div className="space-y-space-md">
-        <div className="flex items-center justify-between gap-space-sm">
-          <span className="font-label-mono text-label-mono uppercase text-text-muted">
+    <article className="home-card group flex flex-col justify-between rounded-xl border border-border-subtle bg-surface-overlay p-6">
+      <div>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <span className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-text-muted">
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
             {kpi.label}
           </span>
-          <Icon name={kpi.icon} size={20} className={`shrink-0 ${accent}`} />
+          <span className="shrink-0 rounded border border-primary-container/20 bg-primary-container/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-primary-container">
+            {kpi.index}
+          </span>
         </div>
 
-        <p
-          className={`font-extrabold tracking-tight text-text-primary transition-colors duration-300 ${HOVER_ACCENT[kpi.accent]} ${
-            isMonumental
-              ? "font-metric-stat text-metric-stat-mobile md:text-metric-stat"
-              : "font-headline-lg text-headline-lg"
-          }`}
-        >
-          {kpi.value}
+        <p className="flex flex-wrap items-baseline gap-1.5">
+          <span
+            className={`font-extrabold tracking-tight text-text-primary transition-colors group-hover:text-primary-container ${
+              isMonumental ? "font-mono text-3xl lg:text-4xl" : "text-3xl lg:text-4xl"
+            }`}
+          >
+            {kpi.value}
+          </span>
+          <span className="font-sans text-lg font-normal text-primary-container">{kpi.unit}</span>
         </p>
 
-        <p className="font-body-sm text-body-sm text-text-secondary">{kpi.description}</p>
+        <h3 className="mb-2 mt-3 text-base font-bold tracking-tight text-text-primary transition-colors group-hover:text-primary-container">
+          {kpi.title}
+        </h3>
+
+        <p className="mb-4 font-sans text-xs leading-relaxed text-text-muted">{kpi.description}</p>
       </div>
 
-      <div className="mt-space-md flex items-center justify-between gap-space-sm rounded bg-surface-overlay/50 p-space-xs font-label-mono text-label-mono text-text-muted">
-        <span className="truncate">{kpi.footnote.label}</span>
-        <span className={`shrink-0 text-[10px] font-bold ${accent}`}>{kpi.footnote.value}</span>
-      </div>
+      <dl className="space-y-1.5 border-t border-border-subtle/60 pt-4 font-mono text-[10px]">
+        {kpi.facts.map((fact, index) => (
+          <div key={fact.label} className="flex items-center justify-between gap-3">
+            <dt className="truncate text-text-muted">{fact.label}</dt>
+            <dd
+              className={`shrink-0 font-semibold ${
+                index === kpi.facts.length - 1 ? "text-primary-container" : "text-text-primary"
+              }`}
+            >
+              {fact.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </article>
   );
 }

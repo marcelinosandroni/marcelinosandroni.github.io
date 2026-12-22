@@ -18,15 +18,15 @@
  */
 export const enUS = {
   metadata: {
-    title: "Marcelino Sandroni Dias | Senior Software Engineer & Tech Lead",
-    jobTitle: "Senior Software Engineer & Tech Lead",
+    title: "Marcelino Sandroni Dias | Senior Software Engineer",
+    jobTitle: "Senior Software Engineer",
     description:
-      "Senior Software Engineer and Tech Lead. Go, distributed systems, ClickHouse, Kafka and Kubernetes at fintech scale — R$ 24M/year in contract value rescued and 100M telemetry events a day.",
+      "Senior Software Engineer. Go, distributed systems, ClickHouse, Kafka and Kubernetes at fintech scale — R$ 24M/year in contract value rescued and 100M telemetry events a day.",
     siteName: "Marcelino Sandroni Dias",
     openGraphDescription:
-      "Senior Software Engineer & Tech Lead. Go, distributed systems and data platforms at fintech scale — R$ 24M/year rescued, 100M events/day.",
+      "Senior Software Engineer. Go, distributed systems and data platforms at fintech scale — R$ 24M/year rescued, 100M events/day.",
     structuredDataDescription:
-      "Senior software engineer and tech lead with six years of software engineering and fifteen years of corporate financial governance, working across distributed systems, data platforms and cloud infrastructure.",
+      "Senior software engineer with more than seven years of software engineering (2019–2026) and more than fifteen years of corporate financial governance (2003–2019), working across distributed systems, data platforms and cloud infrastructure.",
     /*
       Ordered by what the last three roles actually ran, not by how long the list
       can get. An ATS scores a candidate against the stack in the requisition, and
@@ -111,7 +111,8 @@ export const enUS = {
     experience: "Experience",
     skills: "Skills",
     education: "Education",
-    home: "Overview",
+    home: "Agent",
+    talkToAgent: "Talk to the Agent",
     arsenal: "Stack",
     trackRecord: "Track record",
     blog: "Writing",
@@ -215,7 +216,7 @@ export const enUS = {
   },
   contact: {
       briefNote:
-        "WhatsApp opens the conversation with the context already suggested; email opens a filled-in draft. Nothing is sent from this page and there is no form to submit.",
+        "WhatsApp opens the conversation with the context already suggested; email opens the structured brief, which composes the filled-in draft. Nothing is sent from this page.",
   },
   boot: {
     skip: "Skip intro",
@@ -671,7 +672,7 @@ If you did not ask for it, ignore this message — nothing was changed.`,
   og: {
     monogram: "MSD",
     siteKicker: "// DOCUMENT OF RECORD",
-    alt: "Marcelino Sandroni Dias — Senior Software Engineer & Tech Lead",
+    alt: "Marcelino Sandroni Dias — Senior Software Engineer",
     articleAlt: "Blog article by Marcelino Sandroni Dias",
     /**
      * One entry per `ArticleCategory`. A category missing from this table still
@@ -689,13 +690,18 @@ If you did not ask for it, ignore this message — nothing was changed.`,
   projetos: {
     title: "Projects",
     subtitle: "Selected work — systems I built, shipped and measured.",
-    heroTitle: "Projetos",
-    heroSubtitle: "Selecionados",
-    destaque: "Destaque",
-    outros: "Outros projetos",
-    accessGitHub: "Repositório GitHub do {nome}",
-    acessar: "Acessar {nome} no próprio domínio",
-    semDominio: "Sem domínio próprio",
+    heroTitle: "Projects",
+    heroSubtitle: "Selected",
+    kicker: "// PROJECTS",
+    destaque: "Featured",
+    outros: "Other projects",
+    stackLabel: "STACK",
+    dominioProprio: "Custom domain",
+    ctaAcessar: "Open",
+    ctaGithub: "GitHub",
+    accessGitHub: "GitHub repository of {nome}",
+    acessar: "Open {nome} on its own domain",
+    semDominio: "No custom domain",
   },
 };
 

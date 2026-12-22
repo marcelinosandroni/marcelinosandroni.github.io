@@ -4,5 +4,6 @@ export {
   PROJETOS_DESTAQUE,
   type Projeto,
   buscarProjeto,
+  dominioProjeto,
   projetosPorLocale,
 } from "./projetos.data";

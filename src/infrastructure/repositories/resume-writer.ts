@@ -418,9 +418,7 @@ export type ExperienceEditorDocument = {
  * different moments, which is how a technology ends up in a profile the owner
  * just removed it from.
  */
-export async function readStackProfileEditor(
-  locale: Locale,
-): Promise<StackProfileSummary[] | null> {
+export async function readStackProfileEditor(): Promise<StackProfileSummary[] | null> {
   const config = supabaseReadConfigFromEnv();
 
   if (!config.configured) {

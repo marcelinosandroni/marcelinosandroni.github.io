@@ -50,7 +50,18 @@ test.describe("Home executive overview", () => {
   test("renders every configured section exactly once, each with its own anchor", async ({ page }) => {
     await page.goto("/en-us");
 
-    for (const id of ["top", "kpis", "arsenal", "experience", "blog", "contact"]) {
+    for (const id of [
+      "top",
+      "kpis",
+      "arquitetura",
+      "arsenal",
+      "ia-producao",
+      "full-spectrum",
+      "estudo-de-caso",
+      "leadership",
+      "blog",
+      "contact",
+    ]) {
       await expect(page.locator(`#${id}`), id).toHaveCount(1);
     }
   });
@@ -75,9 +86,10 @@ test.describe("Home executive overview", () => {
     await page.goto("/en-us");
 
     await expect(page.locator("#kpis article")).toHaveCount(4);
-    await expect(page.locator("#kpis")).toContainText("R$ 24M/YEAR");
-    await expect(page.locator("#kpis")).toContainText("-83%");
-    await expect(page.locator("#kpis")).toContainText("21 years");
+    await expect(page.locator("#kpis")).toContainText("R$ 24M");
+    await expect(page.locator("#kpis")).toContainText("100M+");
+    await expect(page.locator("#kpis")).toContainText("-95%");
+    await expect(page.locator("#kpis")).toContainText("+10x");
   });
 
   test("states both career periods, and leads the hero with the claims", async ({ page }) => {
@@ -92,52 +104,31 @@ test.describe("Home executive overview", () => {
      * then the figures that answer whether to keep reading. The combined total
      * still appears on the KPI tile, labelled as combined.
      */
-    await expect(hero).toContainText("2005");
-    await expect(hero).toContainText("2021");
-    await expect(hero).toContainText(/fifteen years/i);
-    await expect(hero).toContainText(/six years/i);
+    await expect(hero).toContainText(/more than fifteen years/i);
+    await expect(hero).toContainText(/more than seven years/i);
 
-    // The proof band: three claims, each with the scope that makes it defensible.
-    await expect(hero.locator("li")).toHaveCount(3);
-    await expect(hero).toContainText("R$ 24M/yr");
-    await expect(hero).toContainText("100M msgs/day");
-    await expect(hero).toContainText("15min");
+    // The Stitch 469b hero carries no proof band — the figures belong to the KPI
+    // matrix that the "About" button scrolls to — and its channel row lists the
+    // three reachable profiles plus the availability line.
+    await expect(hero.locator("li")).toHaveCount(0);
+    await expect(hero.getByRole("link", { name: /github/i })).toBeVisible();
+    await expect(hero.getByRole("link", { name: /linkedin/i })).toBeVisible();
+    await expect(hero.getByRole("link", { name: /e-mail/i })).toBeVisible();
+    await expect(hero).toContainText("Engagement: CLT / PJ · Remote");
   });
 
-  test("groups the arsenal into exactly the four required categories", async ({ page }) => {
+  test("groups the arsenal into exactly the six strategic fronts", async ({ page }) => {
     await page.goto("/en-us");
 
     const titles = page.locator("#arsenal h3");
 
-    await expect(titles).toHaveCount(4);
+    await expect(titles).toHaveCount(6);
     await expect(titles.nth(0)).toHaveText("Frontend & UI");
-    await expect(titles.nth(1)).toHaveText("Backend Core");
-    await expect(titles.nth(2)).toHaveText("DevOps & Cloud");
-    await expect(titles.nth(3)).toHaveText("Artificial Intelligence");
-  });
-
-  test("renders the track record from the resume, with every impact badge", async ({ page }) => {
-    await page.goto("/en-us");
-
-    await expect(page.locator("#experience article")).toHaveCount(5);
-    await expect(page.locator("#experience")).toContainText("DGT");
-    await expect(page.locator("#experience")).toContainText("ITAÚ");
-    await expect(page.locator("#experience")).toContainText("R$ 24M/YEAR SAVED");
-    await expect(page.locator("#experience")).toContainText("+R$ 100B UNDER CUSTODY");
-  });
-
-  /**
-   * The compression rule, asserted on rendered output: three bullets per
-   * employer, so the track record cannot grow back into a text wall.
-   */
-  test("keeps the track record to three bullets per employer", async ({ page }) => {
-    await page.goto("/en-us");
-
-    const rows = page.locator("#experience article");
-
-    for (let index = 0; index < (await rows.count()); index += 1) {
-      await expect(rows.nth(index).locator("li"), `row ${index}`).toHaveCount(3);
-    }
+    await expect(titles.nth(1)).toHaveText("Backend Core & Execution");
+    await expect(titles.nth(2)).toHaveText("Architecture, APIs & Messaging");
+    await expect(titles.nth(3)).toHaveText("Data & High-Volume Stores");
+    await expect(titles.nth(4)).toHaveText("DevOps, Cloud & SRE");
+    await expect(titles.nth(5)).toHaveText("Artificial Intelligence & GenAI");
   });
 
   test("carries no fiction naming anywhere in the rendered home", async ({ page }) => {
@@ -150,12 +141,12 @@ test.describe("Home executive overview", () => {
     }
   });
 
-  test("localizes the track record annotations", async ({ page }) => {
+  test("localizes the case study band", async ({ page }) => {
     await page.goto("/pt-br");
 
-    await expect(page.locator("#experience article")).toHaveCount(5);
-    await expect(page.locator("#experience")).toContainText("R$ 24M/ANO SALVOS");
-    await expect(page.locator("#experience")).toContainText("+R$ 100 BI EM CUSTÓDIA");
+    await expect(page.locator("#estudo-de-caso")).toContainText("Estudo de Caso Real: BNP Paribas");
+    await expect(page.locator("#estudo-de-caso")).toContainText("+45%");
+    await expect(page.locator("#estudo-de-caso")).toContainText("D+1 → Tempo Real");
   });
 
   test("exposes a contact channel and a brief launcher", async ({ page }) => {
@@ -256,7 +247,7 @@ test.describe("Home executive overview", () => {
 
     const html = await page.content();
 
-    expect(html).toContain("DGT");
+    expect(html).toContain("DGT - Tecnologias e Soluções");
     expect(html).toContain("ClickHouse");
   });
 
@@ -359,5 +350,37 @@ test.describe("Home executive overview", () => {
     await expect(skip).toHaveCount(1);
     await skip.focus();
     await expect(skip).toBeVisible();
+  });
+
+  /**
+   * The Stitch reference's three surface treatments: the hero scanline grid with
+   * its ambient sweep, the pill kicker opening every band, and the hover-glow
+   * card treatment on the KPI, track-record and blog tiles.
+   */
+  test("applies the executive surface treatments to the home bands", async ({ page }) => {
+    await page.goto("/en-us");
+
+    await expect(page.locator("#top")).toHaveClass(/home-scanlines/);
+    await expect(page.locator("#top .home-scan-sweep")).toHaveAttribute("aria-hidden", "true");
+
+    for (const id of [
+      "kpis",
+      "arquitetura",
+      "arsenal",
+      "ia-producao",
+      "full-spectrum",
+      "estudo-de-caso",
+      "leadership",
+      "blog",
+      "contact",
+    ]) {
+      await expect(page.locator(`#${id} [data-section-kicker]`), id).toHaveCount(1);
+    }
+
+    await expect(page.locator("#kpis article.home-card")).toHaveCount(4);
+    await expect(page.locator("#full-spectrum article.home-card")).toHaveCount(6);
+    await expect(page.locator("#estudo-de-caso article.home-card")).toHaveCount(3);
+    await expect(page.locator("#blog article.home-card")).toHaveCount(4);
+    await expect(page.locator("#contact .home-card.home-scanlines")).toHaveCount(1);
   });
 });

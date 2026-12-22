@@ -40,7 +40,7 @@ export const variant: Variant = {
   ],
   sections: {
     summary: summary(
-      "Engenheiro de Software unindo 8 anos em arquiteturas distribuídas (C#, .NET, Angular, Kafka) a 15 anos de background corporativo e financeiro. ",
+      "Engenheiro de Software unindo mais de 7 anos em arquiteturas distribuídas (C#, .NET, Angular, Kafka) a mais de 15 anos de background corporativo e financeiro. ",
       "Atuo da concepção de ecossistemas cloud-native do zero ao desacoplamento de sistemas críticos. Foco em microsserviços, micro-frontends e IA corporativa (Semantic Kernel/RAG), garantindo performance, escalabilidade e resiliência para aplicações de missão crítica, sob extrema cultura de observabilidade e testes automatizados.",
     ),
     metrics: metrics([
@@ -120,13 +120,24 @@ export const variant: Variant = {
       ],
     },
     {
-      key: "consultoria",
+      key: "contabilizei",
       /* A stack is what an engineering job was; this one was not. */
       stack: null,
       bullets: [
         [
           "Diferencial em Engenharia Corporativa",
           "Liderança de equipes e redesenho de processos que reduziu o fechamento contábil em 83%. Profunda expertise financeira (DDD) traduzida para software.",
+        ],
+      ],
+    },
+    {
+      key: "fcap",
+      /* A stack is what an engineering job was; this one was not. */
+      stack: null,
+      bullets: [
+        [
+          "Base Contábil e Fechamento",
+          "Atuação como Assistente e Analista Contábil em rotinas de fechamento, conciliação e apuração, construindo a base técnica que sustentou a gestão financeira e a engenharia de domínio.",
         ],
       ],
     },

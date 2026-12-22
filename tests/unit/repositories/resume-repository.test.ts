@@ -258,7 +258,16 @@ describe("the fallback résumé repository", () => {
 
     const repository = new FallbackResumeRepository(
       stub({ readHomeStack: async () => null }),
-      stub({ readHomeStack: async () => ({ id: "x", kicker: "", title: "", note: "", clusters: [] }) }),
+      stub({
+        readHomeStack: async () => ({
+          id: "x",
+          kicker: "",
+          title: "",
+          note: "",
+          filter: { label: "", levels: [] },
+          clusters: [],
+        }),
+      }),
       (error) => reasons.push(error.message),
     );
 

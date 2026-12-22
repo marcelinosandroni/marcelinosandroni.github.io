@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs";
 import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { chromium } from "playwright";
+import { chromium } from "@playwright/test";
 
 /**
  * Renders a print-designed HTML file to a real, text-based PDF.

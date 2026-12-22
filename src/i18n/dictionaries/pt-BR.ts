@@ -10,15 +10,15 @@ import type { Dictionary } from "./en-US";
  */
 export const ptBR: Dictionary = {
   metadata: {
-    title: "Marcelino Sandroni Dias | Engenheiro de Software Sênior & Tech Lead",
-    jobTitle: "Engenheiro de Software Sênior & Tech Lead",
+    title: "Marcelino Sandroni Dias | Engenheiro de Software Sênior",
+    jobTitle: "Engenheiro de Software Sênior",
     description:
-      "Engenheiro de Software Sênior e Tech Lead. Go, sistemas distribuídos, ClickHouse, Kafka e Kubernetes em escala fintech — R$ 24M/ano em contrato resgatado e 100M de eventos de telemetria por dia.",
+      "Engenheiro de Software Sênior. Go, sistemas distribuídos, ClickHouse, Kafka e Kubernetes em escala fintech — R$ 24M/ano em contrato resgatado e 100M de eventos de telemetria por dia.",
     siteName: "Marcelino Sandroni Dias",
     openGraphDescription:
-      "Engenheiro de Software Sênior & Tech Lead. Go, sistemas distribuídos e plataformas de dados em escala fintech — R$ 24M/ano resgatados, 100M eventos/dia.",
+      "Engenheiro de Software Sênior. Go, sistemas distribuídos e plataformas de dados em escala fintech — R$ 24M/ano resgatados, 100M eventos/dia.",
     structuredDataDescription:
-      "Engenheiro de software sênior e tech lead com seis anos de engenharia de software e quinze anos de governança financeira corporativa, atuando em sistemas distribuídos, plataformas de dados e infraestrutura em nuvem.",
+      "Engenheiro de software sênior com mais de sete anos de engenharia de software (2019–2026) e mais de quinze anos de governança financeira corporativa (2003–2019), atuando em sistemas distribuídos, plataformas de dados e infraestrutura em nuvem.",
     keywords: [
       "Marcelino Sandroni Dias",
       "Engenheiro de Software",
@@ -95,7 +95,8 @@ export const ptBR: Dictionary = {
     experience: "Experiência",
     skills: "Habilidades",
     education: "Formação",
-    home: "Visão geral",
+    home: "Agente",
+    talkToAgent: "Falar com o Agente",
     arsenal: "Stack",
     trackRecord: "Trajetória",
     blog: "blog",
@@ -198,7 +199,7 @@ export const ptBR: Dictionary = {
   },
   contact: {
       briefNote:
-        "O WhatsApp abre a conversa com o contexto já sugerido; o e-mail abre um rascunho preenchido. Nada é enviado a partir desta página e não há formulário para preencher.",
+        "O WhatsApp abre a conversa com o contexto já sugerido; o e-mail abre o briefing estruturado, que monta o rascunho preenchido. Nada é enviado a partir desta página.",
   },
   boot: {
     skip: "Pular introdução",
@@ -629,7 +630,7 @@ Se você não pediu este link, ignore esta mensagem — nada foi alterado.`,
   og: {
     monogram: "MSD",
     siteKicker: "// DOCUMENTO OFICIAL",
-    alt: "Marcelino Sandroni Dias — Engenheiro de Software Sênior & Tech Lead",
+    alt: "Marcelino Sandroni Dias — Engenheiro de Software Sênior",
     articleAlt: "Artigo do blog por Marcelino Sandroni Dias",
     categories: {
       "distributed-systems": "Sistemas Distribuídos",
@@ -644,8 +645,13 @@ Se você não pediu este link, ignore esta mensagem — nada foi alterado.`,
     subtitle: "Trabalhos selecionados — sistemas que construí, entreguei e mensurei.",
     heroTitle: "Projetos",
     heroSubtitle: "Selecionados",
+    kicker: "// PROJETOS",
     destaque: "Destaque",
     outros: "Outros projetos",
+    stackLabel: "STACK",
+    dominioProprio: "Domínio próprio",
+    ctaAcessar: "Acessar",
+    ctaGithub: "GitHub",
     accessGitHub: "Repositório GitHub do {nome}",
     acessar: "Acessar {nome} no próprio domínio",
     semDominio: "Sem domínio próprio",

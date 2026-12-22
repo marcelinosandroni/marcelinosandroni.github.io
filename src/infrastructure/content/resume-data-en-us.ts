@@ -1,4 +1,5 @@
 import type { ResumeContent } from "@/domain/resume/types";
+import { careerIdentity } from "@/domain/portfolio/career-history";
 import { SITE_OWNER } from "@/domain/site/site-info";
 
 /**
@@ -25,13 +26,10 @@ export const resumeContentEnUs: ResumeContent = {
     linkedin: "linkedin.com/in/marcelinosandroni",
   },
   summary:
-    "15 years of corporate financial governance (2005–2020) plus 6 years of software engineering (2021–2026): 21 years of combined expertise. Senior Software Engineer and Tech Lead working end to end across backend, frontend, mobile and DevOps. I translate complex corporate financial rules into scalable web architectures and high-volume distributed systems — with measured results of R$ 24 million/year, 100 million messages/day and 10x throughput gains. I work as a technical reference point: architecture, multidisciplinary team leadership, mentoring and AI-assisted automation to ship faster with clean, sustainable code.",
+    "More than 15 years of corporate financial governance (2003–2019) plus more than 7 years of software engineering (2019–2026): more than 22 years of combined expertise. Senior Software Engineer working end to end across backend, frontend, mobile and DevOps. I translate complex corporate financial rules into scalable web architectures and high-volume distributed systems — with measured results of R$ 24 million/year, 100 million messages/day and 10x throughput gains. I work as a technical reference point: architecture, multidisciplinary team leadership, mentoring and AI-assisted automation to ship faster with clean, sustainable code.",
   experiences: [
     {
-      company: "DGT",
-      role: "Senior Software Engineer & Tech Lead",
-      period: "Oct/2025 – Sep/2026",
-      location: "Remote",
+      ...careerIdentity("dgt", "en-US"),
       summary:
         "Technical leadership in the restructuring and modernization of critical legacy systems for AI-powered public security monitoring, processing 100 million messages daily. Strategic role as the bridge between business and technology, with the autonomy to define architecture, processes and the technology stack, saving contracts worth R$ 2M/month by delivering 100% accuracy across facial recognition and crime prevention systems.",
       highlights: [
@@ -129,10 +127,7 @@ export const resumeContentEnUs: ResumeContent = {
         "Critical public security systems with AI, processing 100M messages/day, R$ 24M+/year government contracts, cross-cutting technical leadership defining architecture, processes and stack for multiple projects",
     },
     {
-      company: "BNP Paribas",
-      role: "Senior Software Engineer",
-      period: "Dec/2022 – Sep/2025",
-      location: "Remote",
+      ...careerIdentity("bnp", "en-US"),
       summary:
         "Technical leadership in the modernization of critical legacy systems for BNPP Paribas, the bank's largest client, recreating the payments ecosystem and integrating with consolidated systems. Involved from planning through delivery, focusing on scalable distributed systems with Java Spring, an Angular microfrontend, Kafka messaging and complete DevOps (Kubernetes, Jenkins, Helm). Delivery of new applications for asset management with investment funds in the primary/wholesale market, integrating B3, US/European ETFs and large banks/brokers.",
       highlights: [
@@ -230,10 +225,7 @@ export const resumeContentEnUs: ResumeContent = {
         "modernization of critical BNPP Paribas systems, payments ecosystem and asset management with B3/global integration, complete technical leadership defining architecture, DevOps processes and quality standards",
     },
     {
-      company: "ITAÚ",
-      role: "Full Software Engineer",
-      period: "Jul/2020 – Nov/2022",
-      location: "Hybrid",
+      ...careerIdentity("itau", "en-US"),
       summary:
         "Technical leadership in the development of applications for internal management of wholesale market assets, controlling more than R$ 100 billion in assets of large investors and clients. Control and investment ecosystem with intelligence and insights, B3 integration, national and international assets. Worked with a team of 9 people (6 developers, Tech Lead, PO, PM) on technical process improvements, code review, versioning, and mentoring of junior and mid-level developers in front end, back end and mobile.",
       highlights: [
@@ -329,10 +321,7 @@ export const resumeContentEnUs: ResumeContent = {
         "Applications for internal management of assets over R$ 100 billion, multidisciplinary team technical leadership, implementation of a testing culture and architectural standardization, mentoring of junior and mid-level developers",
     },
     {
-      company: "ZUP",
-      role: "Full Software Engineer",
-      period: "Mar/2019 – Jun/2020",
-      location: "Remote",
+      ...careerIdentity("zup", "en-US"),
       summary:
         "Work across multiple clients focused on system modernization, cloud migration and resolution of critical problems. Promoted from Junior to Mid-level in just 3 months due to technical excellence and impact on delivery. Experience in healthcare (electronic medical records and appointment forecasting), finance (AWS migration) and sports (critical delivery in 2 weeks). 30-50% reduction in infrastructure costs, performance improvements of up to 200%, and on-time delivery on 80% of projects (20% delivered early).",
       highlights: [
@@ -428,16 +417,12 @@ export const resumeContentEnUs: ResumeContent = {
         "Work across multiple clients (healthcare, finance, sports) covering system modernization, cloud migration, AWS cost optimization, resolution of critical problems, and project delivery under tight deadlines with technical excellence",
     },
     {
-      company: "Consultoria",
-      role: "Accounting Analyst & Finance Manager",
-      period: "Jul/2003 – Dec/2018",
-      location: "São Paulo",
+      ...careerIdentity("contabilizei", "en-US"),
       summary:
-        "Digital transformation and operational restructuring of companies through accounting process automation, strategic financial management and team leadership. Acted as the bridge between business and technology, implementing solutions that reduced operating costs by 83% and released working capital for strategic investments.",
+        "Digital transformation and operational restructuring through accounting process automation and strategic financial management. Acted as the bridge between business and technology, implementing solutions that reduced operating costs by 83% and released working capital for strategic investments.",
       highlights: [
         "Cut the accounting close from 30 days to 5 days (−83%), freeing 20+ people for higher-value work.",
-        "Saved up to R$ 1 million per year in taxes through advanced tax planning and strategic accounting reclassification.",
-        "Allocated R$ 2 million into high-yield investments (12–15% p.a.) and eliminated 95% of manual reconciliation errors.",
+        "Implemented integrated cloud systems and real-time dashboards, raising team productivity by 40% and enabling remote work.",
       ],
       caseStudies: [
         {
@@ -456,6 +441,41 @@ export const resumeContentEnUs: ResumeContent = {
             { label: "Performance Multiplier", value: "5x", icon: "performance" },
           ],
         },
+        {
+          title: "Digital Transformation and Remote Work",
+          challenge:
+            "Teams stuck to manual processes, disconnected spreadsheets and fragmented communication, with low productivity, resistance to technological change and impossibility of remote work even for administrative functions.",
+          solution:
+            "I led complete digital transformation with: (1) Implementation of integrated cloud-based systems; (2) Creation of unified dashboards with real-time KPIs; (3) Automation of approval flows and notifications; (4) Intensive training in digital tools and new methodologies; (5) Establishment of a data-driven culture with metrics-based meetings; (6) Gradual implementation of remote work with collaboration tools.",
+          result:
+            "Complete operations modernization, successful remote work implementation for administrative functions, 40% increase in team productivity, improved organizational climate, and talent attraction through the flexibility offered.",
+          metrics: [
+            { label: "Productivity Increase", value: "40%", icon: "performance" },
+            { label: "Functions Converted to Remote", value: "Multiple areas", icon: "people" },
+            { label: "Systems Implemented", value: "Integrated Cloud-based", icon: "performance" },
+          ],
+        },
+      ],
+      technologies: [
+        "Integrated Accounting Systems",
+        "Integration APIs",
+        "Financial Dashboards",
+        "Automation Tools",
+        "Cloud Platforms",
+        "ERP Management Systems",
+      ],
+      scope:
+        "Multiple companies of different sizes and sectors, with accounting process automation, systems integration and digital transformation",
+    },
+    {
+      ...careerIdentity("fcap", "en-US"),
+      summary:
+        "Accounting, tax and financial consulting for companies of different sizes: strategic tax planning, investment management and working capital structuring. Serving as Accounting Analyst / Assistant, translating operations into measurable financial decisions.",
+      highlights: [
+        "Saved up to R$ 1 million per year in taxes through advanced tax planning and strategic accounting reclassification.",
+        "Allocated R$ 2 million into high-yield investments (12–15% p.a.) and eliminated 95% of manual reconciliation errors.",
+      ],
+      caseStudies: [
         {
           title: "Strategic Tax Planning: R$ 1 Million Savings",
           challenge:
@@ -484,33 +504,15 @@ export const resumeContentEnUs: ResumeContent = {
             { label: "Companies with Professional Management", value: "Multiple", icon: "people" },
           ],
         },
-        {
-          title: "Digital Transformation and Remote Work",
-          challenge:
-            "Teams stuck to manual processes, disconnected spreadsheets and fragmented communication, with low productivity, resistance to technological change and impossibility of remote work even for administrative functions.",
-          solution:
-            "I led complete digital transformation with: (1) Implementation of integrated cloud-based systems; (2) Creation of unified dashboards with real-time KPIs; (3) Automation of approval flows and notifications; (4) Intensive training in digital tools and new methodologies; (5) Establishment of a data-driven culture with metrics-based meetings; (6) Gradual implementation of remote work with collaboration tools.",
-          result:
-            "Complete operations modernization, successful remote work implementation for administrative functions, 40% increase in team productivity, improved organizational climate, and talent attraction through the flexibility offered.",
-          metrics: [
-            { label: "Productivity Increase", value: "40%", icon: "performance" },
-            { label: "Functions Converted to Remote", value: "Multiple areas", icon: "people" },
-            { label: "Systems Implemented", value: "Integrated Cloud-based", icon: "performance" },
-          ],
-        },
       ],
       technologies: [
         "Integrated Accounting Systems",
-        "Integration APIs",
         "Financial Dashboards",
         "Advanced Spreadsheets (Macros/VBA)",
-        "Automation Tools",
-        "Cloud Platforms",
         "ERP Management Systems",
       ],
-      teamSize: 20,
       scope:
-        "Multiple companies of different sizes and sectors, acting in accounting, tax, financial and people management consulting",
+        "Multiple companies of different sizes and sectors, acting in accounting, tax, financial and investment planning consulting",
     },
   ],
   skillGroups: [

@@ -41,7 +41,7 @@ export const variant: Variant = {
 
   sections: {
     summary: summary(
-      "Senior Software Engineer combining 8 years in end-to-end engineering (Java, Spring, Kafka, Cloud) with 15 years of corporate and financial background. ",
+      "Senior Software Engineer combining more than seven years in engineering (Java, Spring, Kafka, Cloud) with more than fifteen years of corporate and financial background. ",
       "With strong experience in banks and fintechs, I translate market and business vision into software across the full lifecycle — from discovery to cloud deployment — decoupling legacy systems into distributed microservices, enterprise AI (Agents, RAG, Spring AI), and web/mobile apps with high scale, resilience, governance, compliance, testing, and observability.",
     ),
     metrics: metrics([
@@ -54,7 +54,7 @@ export const variant: Variant = {
   roles: [
     {
       key: "dgt",
-      stack: "Java 21+, Spring Boot, Spring AI, LangChain4j, Angular, TypeScript, PostgreSQL, Redis, gRPC, K8s, Azure.",
+      stack: "Java 21+, Spring Boot, Spring AI, LangChain, Angular, TypeScript, PostgreSQL, Redis, gRPC, K8s, Azure.",
       bullets: [
         [
           "Technical Leadership, Discovery & High Concurrency (Java 21+)",
@@ -72,7 +72,7 @@ export const variant: Variant = {
     },
     {
       key: "bnp-paribas",
-      stack: "Java (Spring Boot/Batch), Angular, Micro-frontends, Oracle SQL, Kafka, OAuth2/OIDC, K8s, Jenkins, Helm.",
+      stack: "Java (Spring Boot/Batch), Angular, Microfrontends, Oracle SQL, Kafka, OAuth2, K8s, Jenkins, Helm.",
       bullets: [
         [
           "Legacy Modernization, DDD & Quality (99%)",
@@ -121,12 +121,22 @@ export const variant: Variant = {
       ],
     },
     {
-      key: "consultoria",
+      key: "contabilizei",
       stack: null,
       bullets: [
         [
           "Financial Management & Domain Engineering",
           "83% reduction in monthly closing time via Python/SQL and BRL 1.2M/year in cost savings, translating SOX and IFRS/CPC rules into software systems and DDD modeling.",
+        ],
+      ],
+    },
+    {
+      key: "fcap",
+      stack: null,
+      bullets: [
+        [
+          "Accounting Foundation and Close",
+          "Worked as Accounting Assistant and Analyst on close, reconciliation and tax calculation routines, building the technical foundation that later supported financial management and domain engineering.",
         ],
       ],
     },

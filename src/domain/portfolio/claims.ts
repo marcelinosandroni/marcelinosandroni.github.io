@@ -188,7 +188,7 @@ deployAfterMinutes: {
 
   /** Years in corporate financial governance before engineering. */
   financeYears: {
-    value: 15,
+    value: 16,
     unit: "years",
     scope: {
       "en-US": "years in corporate financial governance",
@@ -199,7 +199,7 @@ deployAfterMinutes: {
 
   /** Years writing software, which is what the market actually prices. */
   engineeringYears: {
-    value: 6,
+    value: 7,
     unit: "years",
     scope: {
       "en-US": "years writing software",

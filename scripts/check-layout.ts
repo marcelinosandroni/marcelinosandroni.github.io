@@ -1,4 +1,4 @@
-import { chromium } from "playwright";
+import { chromium } from "@playwright/test";
 import { promises as fs } from "node:fs";
 import { LAYOUT_RULES } from "./data/resume-layout-rules";
 

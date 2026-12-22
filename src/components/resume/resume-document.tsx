@@ -1,11 +1,12 @@
 import { CaseStudyGallery } from "@/components/resume/case-study-gallery";
 import { SiteHeader } from "@/components/site/site-header";
+import { primarySections } from "@/components/site/primary-nav";
 import { Icon } from "@/components/ui/icon";
 import { CONTENT_PERIOD, SITE_VERSION } from "@/domain/site/site-info";
-import { blogPath, homePath, resumePath } from "@/domain/site/routes";
+import { homePath } from "@/domain/site/routes";
 import { toWhatsAppHref } from "@/domain/portfolio";
 import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
-import type { Locale } from "@/domain/i18n";
+import { DEFAULT_LOCALE, toLocale, toLocaleSegment, type Locale } from "@/domain/i18n";
 import type { ResumeContent, ResumeExperience, ResumeEducation } from "@/domain/resume/types";
 
 import { getDictionary, type Dictionary } from "@/i18n";
@@ -67,16 +68,7 @@ export async function ResumeDocument({
    * is reached by scrolling, so it is not a nav entry — otherwise "Overview"
    * would appear twice with two different targets.
    */
-  const sections = [
-    { key: "overview", label: t.nav.home, href: homePath(locale) },
-    { key: "contact", label: t.nav.contact, href: homePath(locale) },
-    { key: "stack", label: t.nav.arsenal, href: "#skills" },
-    { key: "experience", label: t.nav.experience, href: "#experience" },
-    { key: "resume", label: t.nav.resume, href: "#summary" },
-    { key: "projects", label: t.nav.projects, href: `/${locale}/projects` },
-    { key: "writing", label: t.nav.blog, href: blogPath(locale) },
-    { key: "cheatsheet", label: "Cheatsheet", href: `/${locale}/cheatsheet` },
-  ];
+  const sections = primarySections(locale, t);
 
   return (
     <>
@@ -105,6 +97,7 @@ export async function ResumeDocument({
         locale={locale}
         t={t}
         sections={sections}
+        activeKey="resume"
         brandHref={homePath(locale)}
       />
 
@@ -355,7 +348,7 @@ function ResumeSkills({ resume, t, locale }: { resume: ResumeContent; t: Diction
               {group.skills.map((skill) => (
                 <a
                   key={skill.label}
-                  href={skill.cheatsheetSlug ? `/${locale}/cheatsheet#${skill.cheatsheetSlug}` : `/${locale}/cheatsheet`}
+                  href={skill.cheatsheetSlug ? `https://cheatsheet.dev.marcelinosandroni.com/${toLocaleSegment(toLocale(locale) ?? DEFAULT_LOCALE)}#${skill.cheatsheetSlug}` : `https://cheatsheet.dev.marcelinosandroni.com/${toLocaleSegment(toLocale(locale) ?? DEFAULT_LOCALE)}`}
                   title={skill.description ?? skill.label}
                   className="rounded border border-border-subtle bg-surface-overlay px-2 py-0.5 font-label-mono text-[10px] uppercase text-text-secondary transition-colors hover:border-primary-container hover:text-primary-container"
                 >

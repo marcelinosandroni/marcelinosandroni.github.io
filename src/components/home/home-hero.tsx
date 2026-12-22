@@ -1,7 +1,6 @@
-import { ChannelLink, StatusPill } from "@/components/ui";
+import { HeroHeadline } from "@/components/home/hero-headline";
 import { Icon } from "@/components/ui/icon";
 import type { HomeHero } from "@/domain/portfolio";
-import { getClaim } from "@/domain/portfolio/claims";
 import { isFeatureEnabled, visibleChannels } from "@/domain/feature-flags/feature-flags";
 import type { Locale } from "@/domain/i18n";
 import type { Dictionary } from "@/i18n";
@@ -17,21 +16,49 @@ export interface HomeHeroSectionProps {
 /**
  * Hero — the only section with a `<h1>`, and the LCP element (DESIGN.md §11).
  *
- * The full name is rendered as a mono kicker *inside* the heading rather than as
- * a separate element: it keeps a single, correctly-outlined `<h1>` while making
- * the name the first thing a reader's eye lands on.
+ * Laid out after the Stitch reference (screen 469b87e3): eyebrow pill, the
+ * typewriter headline, the narrative, the two CTAs (WhatsApp primary, "Sobre"
+ * jumping to the KPI matrix), then the channel row ending in the availability
+ * line — seven-column pitch on the left, five-column portrait card on the right,
+ * both sitting on the scanline grid with a single ambient sweep travelling down.
  *
- * ## Why the proof band sits between the role and the narrative
- *
- * Because those three lines are the only part of the page a hiring manager is
- * guaranteed to read. Everything below the fold is opt-in; this is not. The role
- * line says what he is, the proof says what he has done, and only then does the
- * narrative ask for the attention that a paragraph of prose has to earn.
- *
- * The figures resolve from the claims module at render time, so what the hero
- * promises and what the document of record says are the same numbers.
+ * The earlier build also carried a role line and a three-figure proof band in
+ * this block. The reference has neither: those figures live in the KPI matrix
+ * that "Sobre" scrolls to, and the role is in the `<title>` and the portrait
+ * card. Keeping them here pushed the CTAs below the fold.
  */
-export function HomeHeroSection({ hero, t, locale }: HomeHeroSectionProps) {
+export function HomeHeroSection({ hero, t }: HomeHeroSectionProps) {
+  const whatsapp = hero.channels.find((channel) => channel.id === "whatsapp");
+  const primary =
+    whatsapp !== undefined && isFeatureEnabled("whatsapp")
+      ? {
+          label: "WhatsApp",
+          href: whatsapp.href,
+          icon: "whatsapp" as const,
+          external: true,
+          shortcut: "w" as string | undefined,
+        }
+      : {
+          ...hero.primaryAction,
+          external: false,
+          shortcut: undefined as string | undefined,
+        };
+
+  /*
+   * WhatsApp is the primary button when enabled, so it leaves the channel row —
+   * the reference lists only GitHub, LinkedIn and E-mail there. When the flag is
+   * off, `visibleChannels` drops the number from the row as well: no `wa.me` URL
+   * may be published while the feature is disabled.
+   */
+  const rowChannels = visibleChannels(hero.channels, { enabled: false, icon: "whatsapp" });
+
+  /*
+   * The HUD reads `[ MARCELINO SANDRONI ]`: the reference prints the first two
+   * names, and the full legal name stays on the wordmark's accessible name and
+   * the resume.
+   */
+  const portraitName = hero.name.split(" ").slice(0, 2).join(" ");
+
   return (
     <section
       id="top"
@@ -39,18 +66,20 @@ export function HomeHeroSection({ hero, t, locale }: HomeHeroSectionProps) {
       /*
        * `overflow-x-clip` contains the decorative backdrops below.
        *
-       * They are 24rem and 20rem blurred circles anchored to the viewport
-       * edges, so on a 390px phone the left one lands at 25% + 384px and pushed
-       * the whole document 92px wider than the screen — a horizontal scrollbar
-       * on the most common device width there is.
+       * They are blurred circles anchored to the viewport edges, so on a 390px
+       * phone the left one pushed the whole document wider than the screen — a
+       * horizontal scrollbar on the most common device width there is.
        *
        * Clipping is the correct tool rather than `overflow-hidden`: it contains
        * the decoration without creating a scroll container, so it cannot break
        * `position: sticky` further down the page.
        */
-      className="relative w-full overflow-x-clip bg-surface-base"
+      className="home-scanlines relative w-full overflow-x-clip border-b border-border-subtle bg-surface-base py-8 md:py-12 lg:py-14"
     >
-      <div className="mx-auto w-full max-w-[1320px] px-margin py-space-2xl md:px-margin-tablet lg:px-margin-desktop lg:py-space-2xl">
+      {/* Ambient scan sweep — a single band travelling down the scanline grid. */}
+      <div aria-hidden="true" className="home-scan-sweep" />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-2 sm:px-6 lg:px-8 lg:py-4">
         {/* Diffused radial backdrops — atmospheric depth only, never a hard edge. */}
         <div
           aria-hidden="true"
@@ -61,113 +90,93 @@ export function HomeHeroSection({ hero, t, locale }: HomeHeroSectionProps) {
           className="pointer-events-none absolute bottom-10 right-10 -z-10 h-80 w-80 rounded-full bg-secondary/5 blur-3xl"
         />
 
-        <div className="grid grid-cols-1 items-center gap-space-xl lg:grid-cols-12 lg:gap-space-2xl">
-          <div className="flex flex-col space-y-space-lg lg:col-span-7">
-            <StatusPill label={hero.statusPill} />
-
-            <h1
-              id="hero-heading"
-              className="font-display-hero text-display-hero-mobile font-extrabold tracking-tight text-text-primary md:text-display-hero"
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 xl:gap-16">
+          <div className="space-y-6 lg:col-span-7">
+            {/* Eyebrow tag */}
+            <span
+              data-hero-eyebrow=""
+              className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-raised px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-text-muted"
             >
-              <span className="mb-space-sm block font-label-mono text-label-mono uppercase tracking-widest text-secondary md:text-label-mono">
-                {hero.name}
-              </span>
-              {hero.headlineLead}{" "}
-              <span className="text-primary-container">{hero.headlineAccent}</span>{" "}
-              {hero.headlineTail}
-            </h1>
+              <span aria-hidden="true" className="msd-pulse h-1.5 w-1.5 rounded-full bg-text-muted" />
+              {hero.statusPill}
+            </span>
 
-            <p className="font-editorial-quote text-editorial-quote hero-title italic text-text-secondary">
-              {hero.role}
-            </p>
+            <HeroHeadline
+              name={hero.name}
+              lead={`${hero.headlineLead} ${hero.headlineAccent}`}
+              tail={hero.headlineTail}
+              alternates={hero.headlineAlternates}
+            />
 
-            {/*
-              The proof band. Three claims, each with the scope that makes it
-              defensible, resolved from the claims module so the hero cannot quote
-              a figure the resume and the PDF contradict.
-            */}
-            {/*
-              Restored on 2026-11-30: the band was commented out mid-iteration
-              and left that way, which broke the home-overview contract the
-              repository itself asserts (the hero opens with the three claims)
-              and pushed the only numbers a hiring manager is guaranteed to
-              read below the fold, into the KPI section. The figures resolve
-              from the claims module, so restoring the band cannot make the
-              hero disagree with the résumé or the PDF.
-            */}
-            <ul
-              className="grid grid-cols-1 gap-x-space-lg gap-y-space-md border-y border-border-subtle py-space-md sm:grid-cols-3"
-              aria-label={t.hero.proofLabel}
-            >
-              {hero.proof.map((item) => {
-                const claim = getClaim(item.id, locale);
-
-                return (
-                  <li key={item.id} className="flex flex-col gap-space-xs">
-                    <span className="font-display-lg text-display-lg font-extrabold leading-none text-primary-container">
-                      {claim.display}
-                    </span>
-                    <span className="font-label-mono text-label-mono uppercase tracking-wider text-text-muted">
-                      {item.label}
-                    </span>
-                    <span className="text-body-sm text-body-sm text-text-secondary">
-                      {claim.scope}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <p className="max-w-2xl font-body-lg text-body-lg text-text-secondary">
+            <p className="max-w-2xl font-sans text-base font-normal leading-relaxed text-text-secondary sm:text-lg">
               {hero.narrative}
             </p>
 
-            <div className="flex flex-wrap items-center gap-space-md pt-space-sm">
-              <a href={hero.primaryAction.href} className="button button-primary">
-                {hero.primaryAction.icon ? (
-                  <Icon name={hero.primaryAction.icon} size={20} />
+            {/* The two CTAs of the reference: WhatsApp (primary) and "Sobre". */}
+            <div className="flex flex-wrap items-center gap-4 pt-3">
+              <a
+                href={primary.href}
+                data-shortcut={primary.shortcut}
+                {...(primary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="button button-primary rounded-lg px-6 py-3.5 text-sm font-extrabold"
+              >
+                {primary.icon ? <Icon name={primary.icon} size={18} /> : null}
+                {primary.label}
+                {primary.shortcut ? (
+                  <kbd className="ml-0.5 rounded border border-on-primary-container/25 bg-on-primary-container/15 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                    {primary.shortcut.toUpperCase()}
+                  </kbd>
                 ) : null}
-                {hero.primaryAction.label}
               </a>
-              <a href={hero.secondaryAction.href} className="button button-quiet">
+              <a
+                href={hero.secondaryAction.href}
+                data-shortcut="j"
+                className="button button-quiet rounded-lg px-5 py-3.5 text-sm font-semibold"
+              >
                 {hero.secondaryAction.label}
-                <Icon name="arrow-down" size={18} />
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="rounded border border-border-subtle bg-surface-raised px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-text-secondary">
+                    J
+                  </kbd>
+                  <kbd className="rounded border border-border-subtle bg-surface-raised px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-text-secondary">
+                    ↓
+                  </kbd>
+                </span>
               </a>
-              {/*
-                The PDF download used to live here too. It is now only on the
-                full resume page (/[locale]/resume), which is where a visitor
-                goes when they actually want the document. Two entrances to the
-                same 200KB download was a decision the visitor had to make
-                before they knew what they were getting.
-              */}
+              {/* The PDF download lives on /[locale]/resume, not in the hero. */}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-space-lg gap-y-space-sm pt-space-md font-label-mono text-label-mono text-text-muted">
-              <span className="flex items-center gap-space-xs">
-                <Icon name="verified" size={16} className="text-secondary" />
-                <span className="text-text-secondary">{hero.availability}</span>
-              </span>
-              <span className="flex flex-wrap items-center gap-space-md">
-                {visibleChannels(hero.channels, {
-                  enabled: isFeatureEnabled("whatsapp"),
-                  icon: "whatsapp",
-                }).map((channel) => (
-                  <ChannelLink
+            {/* Discreet channel row: GitHub · LinkedIn · E-mail | Modalidades */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border-subtle/60 pt-4 font-mono text-xs text-text-muted">
+              <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {rowChannels.map((channel) => (
+                  <a
                     key={channel.id}
-                    label={channel.label}
-                    value={channel.value}
                     href={channel.href}
-                    icon={channel.icon}
-                    external={channel.external}
-                    opensInNewTabLabel={t.a11y.opensInNewTab}
-                  />
+                    {...(channel.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-text-secondary transition-colors hover:text-primary-container"
+                  >
+                    <span aria-hidden="true" className="text-text-muted">
+                      ↗
+                    </span>
+                    {channel.label}
+                    {channel.external ? (
+                      <span className="sr-only"> ({t.a11y.opensInNewTab})</span>
+                    ) : null}
+                  </a>
                 ))}
               </span>
+              <span aria-hidden="true" className="hidden text-text-muted/50 sm:inline">
+                |
+              </span>
+              <span className="text-text-secondary">{hero.availability}</span>
             </div>
           </div>
 
-          <div className="flex justify-center lg:col-span-5">
-            <PortraitFrame portrait={hero.portrait} />
+          <div className="flex flex-col items-center justify-center lg:col-span-5">
+            <PortraitFrame portrait={hero.portrait} name={portraitName} />
           </div>
         </div>
       </div>

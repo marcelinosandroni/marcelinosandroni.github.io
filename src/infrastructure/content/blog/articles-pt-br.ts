@@ -201,7 +201,7 @@ export const articlesPtBR: BlogArticle[] = [
     body: [
       {
         type: "paragraph",
-        text: "Passei 15 anos fechando livros, auditando controles e defendendo demonstrativos financeiros. Só depois fui escrever software. E o que mudou na minha engenharia não foi o que eu esperava: não foi sintaxe, nem framework. Foi a incapacidade de separar o que é melhoria técnica do que é custo escondido.",
+        text: "Passei mais de 15 anos fechando livros, auditando controles e defendendo demonstrativos financeiros. Só depois fui escrever software. E o que mudou na minha engenharia não foi o que eu esperava: não foi sintaxe, nem framework. Foi a incapacidade de separar o que é melhoria técnica do que é custo escondido.",
       },
       { type: "heading", level: 2, text: "A contabilidade já tinha a resposta" },
       {
@@ -262,7 +262,7 @@ export const articlesPtBR: BlogArticle[] = [
     body: [
       {
         type: "paragraph",
-        text: "Meus 21 anos de carreira — 15 em governança financeira corporativa e 6 em engenharia de software — me deram um critério único para julgar qualquer mudança: o que ela altera no balanço. A entrada dos agentes de IA na entrega de software passa por esse critério sem dificuldade, e é por isso que acho a discussão improdutiva quando ela sai da pergunta útil. Ninguém precisa acreditar que agentes escrevem código. A pergunta é o que acontece com a atividade de revisão quando a quantidade de código plausível deixa de ser o recurso escasso.",
+        text: "Meus mais de 23 anos de carreira — mais de 15 em governança financeira corporativa e mais de 7 em engenharia de software — me deram um critério único para julgar qualquer mudança: o que ela altera no balanço. A entrada dos agentes de IA na entrega de software passa por esse critério sem dificuldade, e é por isso que acho a discussão improdutiva quando ela sai da pergunta útil. Ninguém precisa acreditar que agentes escrevem código. A pergunta é o que acontece com a atividade de revisão quando a quantidade de código plausível deixa de ser o recurso escasso.",
       },
       {
         type: "paragraph",
@@ -347,7 +347,7 @@ export const articlesPtBR: BlogArticle[] = [
       },
       {
         type: "paragraph",
-        text: "A soma é simples: 15 anos me ensinaram a ler demonstrativo, 6 anos a ler código. A combinação me faz desconfiar de qualquer promessa de que a atividade técnica deixou de exigir julgamento. Ela passou a exigir mais julgamento por unidade de código, e é por isso que a próxima década vai pertencer a quem sabe escolher o que revisar.",
+        text: "A soma é simples: mais de 15 anos me ensinaram a ler demonstrativo, mais de 7 anos a ler código. A combinação me faz desconfiar de qualquer promessa de que a atividade técnica deixou de exigir julgamento. Ela passou a exigir mais julgamento por unidade de código, e é por isso que a próxima década vai pertencer a quem sabe escolher o que revisar.",
       },
       {
         type: "callout",

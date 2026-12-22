@@ -1,5 +1,6 @@
 import { isLocale, type Locale } from "@/domain/i18n";
 import { isPresenceSessionId, type PresenceSessionId } from "@/domain/presence/presence";
+import type { RateLimitPolicy } from "@/domain/rate-limit/rate-limit";
 
 /**
  * The conversation contract.
@@ -593,11 +594,19 @@ export function autoReplyDecision(conversation: Conversation, now: number): Auto
  * Rate limits
  * ---------------------------------------------------------------------- */
 
-export type RateLimitPolicy = {
-  /** How many messages are allowed inside one window. */
-  readonly limit: number;
-  readonly windowMs: number;
-};
+
+/*
+ * The rule lives in `domain/rate-limit` now — the copilot, the click counter and
+ * the presence heartbeat need the same sliding window, and none of them should
+ * import the chat's message contract to get it. Re-exported here so every import
+ * that already points at this module keeps working.
+ */
+export {
+  type RateLimitDecision,
+  type RateLimitObservation,
+  type RateLimitPolicy,
+  evaluateRateLimit,
+} from "@/domain/rate-limit/rate-limit";
 
 /**
  * The visitor's limit: five messages a minute.
@@ -617,59 +626,6 @@ export const VISITOR_RATE_LIMIT: RateLimitPolicy = { limit: 5, windowMs: 60_000 
  * message is better than writing a thousand of them.
  */
 export const OWNER_RATE_LIMIT: RateLimitPolicy = { limit: 60, windowMs: 60_000 };
-
-export type RateLimitDecision =
-  | { readonly allowed: true; readonly remaining: number }
-  | { readonly allowed: false; readonly retryAfterSeconds: number };
-
-/**
- * What the repository observed for this session in the current window.
- *
- * `count` is **already scoped to the window** — the port asks for the messages
- * since `now - windowMs` and counts those — so the limit is a sliding window
- * rather than a bucket that refills on a boundary. `oldestAt` is the oldest of
- * those counted messages, because that is the one that leaves the window first
- * and therefore the one `Retry-After` has to be computed from.
- *
- * It is nullable because a count with no timestamps cannot produce a meaningful
- * wait, and guessing a short one would let a client hammer a rate limiter that is
- * working perfectly well.
- */
-export type RateLimitObservation = {
-  readonly count: number;
-  readonly oldestAt: number | null;
-};
-
-/**
- * The limit itself, as a pure function.
- *
- * A window that slides, evaluated against the current time — not a fixed window
- * that resets on the minute, because a fixed window lets a client send twice the
- * limit across a boundary and is trivially timed by anyone who reads this file.
- *
- * The retry is clamped to a second. Through the real port the wait is always
- * positive, since a message old enough to have left the window is not counted at
- * all — so the clamp exists for the case the arithmetic cannot otherwise catch: a
- * writer and a reader whose clocks disagree, where the oldest "recent" message is
- * dated in the future. `Retry-After: 0` there would invite an immediate retry,
- * which is the opposite of what the caller needs told.
- */
-export function evaluateRateLimit(
-  policy: RateLimitPolicy,
-  observation: RateLimitObservation,
-  now: number,
-): RateLimitDecision {
-  if (observation.count < policy.limit) {
-    return { allowed: true, remaining: policy.limit - observation.count };
-  }
-
-  const waitMs =
-    observation.oldestAt === null
-      ? policy.windowMs
-      : observation.oldestAt + policy.windowMs - now;
-
-  return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil(waitMs / 1000)) };
-}
 
 /* -------------------------------------------------------------------------
  * The request contract

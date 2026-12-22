@@ -1,4 +1,5 @@
 import type { ResumeContent } from "@/domain/resume/types";
+import { careerIdentity } from "@/domain/portfolio/career-history";
 import { SITE_OWNER } from "@/domain/site/site-info";
 
 export const resumeContent: ResumeContent = {
@@ -12,13 +13,10 @@ export const resumeContent: ResumeContent = {
     linkedin: "linkedin.com/in/marcelinosandroni",
   },
   summary:
-    "15 anos de governança financeira corporativa (2005–2020) somados a 6 anos de engenharia de software (2021–2026): 21 anos de expertise combinada. Engenheiro de Software Sênior e Tech Lead com atuação de ponta a ponta em backend, frontend, mobile e DevOps. Traduzo regras corporativas financeiras complexas em arquiteturas web escaláveis e sistemas distribuídos de alta volumetria — com resultados medidos de R$ 24 milhões/ano, 100 milhões de mensagens/dia e ganho de 10x em performance. Atuo como referência técnica: arquitetura, liderança de times multidisciplinares, mentoria e automação com IA para acelerar entregas com código limpo e sustentável.",
+    "Mais de 15 anos de governança financeira corporativa (2003–2019) somados a mais de 7 anos de engenharia de software (2019–2026): mais de 22 anos de expertise combinada. Engenheiro de Software Sênior com atuação de ponta a ponta em backend, frontend, mobile e DevOps. Traduzo regras corporativas financeiras complexas em arquiteturas web escaláveis e sistemas distribuídos de alta volumetria — com resultados medidos de R$ 24 milhões/ano, 100 milhões de mensagens/dia e ganho de 10x em performance. Atuo como referência técnica: arquitetura, liderança de times multidisciplinares, mentoria e automação com IA para acelerar entregas com código limpo e sustentável.",
   experiences: [
     {
-      company: "DGT",
-      role: "Engenheiro de Software Sênior & Tech Lead",
-      period: "Out/2025 – Set/2026",
-      location: "Remoto",
+      ...careerIdentity("dgt", "pt-BR"),
       summary: "Liderança técnica na reestruturação e modernização de sistemas críticos legados para monitoramento de segurança pública com IA, processando 100 milhões de mensagens diárias. Atuação estratégica como ponte entre negócios e tecnologia, com autonomia para definir arquitetura, processos e stack tecnológica, salvando contratos de R$ 2M/mês através de entrega de assertividade de 100% em sistemas de reconhecimento facial e prevenção criminal.",
       highlights: [
         "Resgatei contrato de R$ 24M/ano (R$ 2M/mês) em Florianópolis, elevando a assertividade do reconhecimento de placas de <60% para 100% e eliminando o risco de cancelamento.",
@@ -114,10 +112,7 @@ export const resumeContent: ResumeContent = {
       scope: "Sistemas críticos de segurança pública com IA, processamento de 100M de mensagens/dia, contratos governamentais de R$ 24M+/ano, liderança técnica transversal definindo arquitetura, processos e stack para múltiplos projetos",
     },
     {
-      company: "BNP Paribas",
-      role: "Engenheiro de Software Sênior",
-      period: "Dez/2022 – Set/2025",
-      location: "Remoto",
+      ...careerIdentity("bnp", "pt-BR"),
       summary: "Liderança técnica na modernização de sistemas legados críticos do BNPP Paribas, maior cliente do banco, recriando ecossistema de pagamentos e integração com sistemas consolidados. Atuação desde planejamento até entrega, focando em sistemas distribuídos escaláveis com Java Spring, Angular microfrontend, mensageria Kafka e DevOps completo (Kubernetes, Jenkins, Helm). Entrega de novas aplicações para gerenciamento de ativos com fundos de investimento no mercado primário/atacado, integrando B3, ETFs EUA/Europa e grandes bancos/corretoras.",
       highlights: [
         "Aumentei em 45% os ativos sob gestão em 1 ano, com liquidação migrando de D+1 para tempo real e uptime de 95% para 100%.",
@@ -213,10 +208,7 @@ export const resumeContent: ResumeContent = {
       scope: "Modernização de sistemas críticos BNPP Paribas, ecossistema de pagamentos e gestão de ativos com integração B3/global, liderança técnica completa definindo arquitetura, processos DevOps e padrões de qualidade",
     },
     {
-      company: "ITAÚ",
-      role: "Engenheiro de Software Pleno & Tech Lead",
-      period: "Jul/2020 – Nov/2022",
-      location: "Híbrido",
+      ...careerIdentity("itau", "pt-BR"),
       summary: "Liderança técnica no desenvolvimento de aplicações para gestão interna de ativos do mercado de atacado, controlando +R$ 100 bilhões em ativos de grandes investidores e clientes. Ecossistema de controle e investimento com inteligência e insights, integração B3, assets nacionais e internacionais. Atuação com time de 9 pessoas (6 devs, Tech Lead, PO, PM) em melhorias de processos técnicos, code review, versionamento, e mentoria de níveis júnior/pleno em front, back e mobile.",
       highlights: [
         "Desenhei a plataforma de gestão de ativos que opera +R$ 100 bilhões em custódia, com integração B3 e visão unificada em tempo real.",
@@ -310,10 +302,7 @@ export const resumeContent: ResumeContent = {
       scope: "Aplicações para gestão interna de ativos +R$ 100 bi, liderança técnica de time multidisciplinar, implementação de cultura de testes e padronização arquitetural, mentoria de devs júnior/pleno",
     },
     {
-      company: "ZUP",
-      role: "Engenheiro de Software Pleno",
-      period: "Mar/2019 – Jun/2020",
-      location: "Remoto",
+      ...careerIdentity("zup", "pt-BR"),
       summary: "Atuação em múltiplos clientes com foco em modernização de sistemas, migração cloud e resolução de problemas críticos. Promoção de Junior para Pleno em apenas 3 meses devido a excelência técnica e impacto nas entregas. Experiência em saúde (prontuário eletrônico e previsão de consultas), financeiro (migração AWS), e esportes (entrega crítica em 2 semanas). Redução de custos de infraestrutura em 30-50%, melhoria de performance em até 200%, e entrega pontual em 80% dos projetos (20% no prazo).",
       highlights: [
         "Conduzi uma migração para AWS pública concluída em 3 meses, com prazo previsto de 6, entregando 2x de performance e 30% de redução de custo.",
@@ -407,16 +396,12 @@ export const resumeContent: ResumeContent = {
       scope: "Atuação em múltiplos clientes (saúde, financeiro, esportes) com modernização de sistemas, migração cloud, otimização de custos AWS, resolução de problemas críticos, e entrega de projetos sob prazos apertados com excelência técnica",
     },
     {
-      company: "Consultoria",
-      role: "Analista Contábil & Gestor Financeiro",
-      period: "Jul/2003 – Dez/2018",
-      location: "São Paulo",
+      ...careerIdentity("contabilizei", "pt-BR"),
       summary:
-        "Transformação digital e reestruturação operacional de empresas através de automação de processos contábeis, gestão financeira estratégica e liderança de equipes. Atuação como ponte entre negócios e tecnologia, implementando soluções que reduziram custos operacionais em 83% e liberaram capital de giro para investimentos estratégicos.",
+        "Transformação digital e reestruturação operacional através de automação de processos contábeis e gestão financeira estratégica. Atuação como ponte entre negócios e tecnologia, implementando soluções que reduziram custos operacionais em 83% e liberaram capital de giro para investimentos estratégicos.",
       highlights: [
         "Reduzi o fechamento contábil de 30 para 5 dias (−83%), liberando 20+ pessoas para funções de maior valor agregado.",
-        "Economizei até R$ 1 milhão por ano em tributos com planejamento tributário e reclassificação contábil.",
-        "Aloquei R$ 2 milhões em investimentos de alta rentabilidade (12–15% a.a.) e eliminei 95% dos erros manuais de conciliação.",
+        "Implementei sistemas cloud integrados e dashboards em tempo real, aumentando a produtividade das equipes em 40% e viabilizando trabalho remoto.",
       ],
       caseStudies: [
         {
@@ -435,6 +420,41 @@ export const resumeContent: ResumeContent = {
             { label: "Multiplicador de Performance", value: "5x", icon: "performance" },
           ],
         },
+        {
+          title: "Transformação Digital e Trabalho Remoto",
+          challenge:
+            "Equipes presas a processos manuais, planilhas desconexas e comunicação fragmentada, com baixa produtividade, resistência à mudança tecnológica e impossibilidade de trabalho remoto mesmo para funções administrativas.",
+          solution:
+            "Liderei transformação digital completa com: (1) Implementação de sistemas cloud-based integrados; (2) Criação de dashboards unificados com KPIs em tempo real; (3) Automação de fluxos de aprovação e notificações; (4) Treinamentos intensivos em ferramentas digitais e novas metodologias; (5) Estabelecimento de cultura data-driven com reuniões baseadas em métricas; (6) Implementação gradual de trabalho remoto com ferramentas de colaboração.",
+          result:
+            "Modernização completa das operações, implementação bem-sucedida de trabalho remoto para funções administrativas, aumento de 40% na produtividade das equipes, melhoria no clima organizacional e atração de talentos pela flexibilidade oferecida.",
+          metrics: [
+            { label: "Aumento de Produtividade", value: "40%", icon: "performance" },
+            { label: "Funções Convertidas para Remoto", value: "Múltiplas áreas", icon: "people" },
+            { label: "Sistemas Implementados", value: "Cloud-based Integrados", icon: "performance" },
+          ],
+        },
+      ],
+      technologies: [
+        "Sistemas Contábeis Integrados",
+        "APIs de Integração",
+        "Dashboards Financeiros",
+        "Ferramentas de Automação",
+        "Plataformas Cloud",
+        "Sistemas de Gestão ERP",
+      ],
+      scope:
+        "Múltiplas empresas de diferentes portes e setores, com automação de processos contábeis, integração de sistemas e transformação digital",
+    },
+    {
+      ...careerIdentity("fcap", "pt-BR"),
+      summary:
+        "Consultoria contábil, tributária e financeira para empresas de diferentes portes: planejamento tributário estratégico, gestão de investimentos e estruturação de capital de giro. Atuação como Analista Contábil / Assistente, traduzindo operações em decisões financeiras mensuráveis.",
+      highlights: [
+        "Economizei até R$ 1 milhão por ano em tributos com planejamento tributário e reclassificação contábil.",
+        "Aloquei R$ 2 milhões em investimentos de alta rentabilidade (12–15% a.a.) e eliminei 95% dos erros manuais de conciliação.",
+      ],
+      caseStudies: [
         {
           title: "Planejamento Tributário Estratégico: Economia de R$ 1 Milhão",
           challenge:
@@ -463,32 +483,15 @@ export const resumeContent: ResumeContent = {
             { label: "Empresas com Gestão Profissional", value: "Múltiplas", icon: "people" },
           ],
         },
-        {
-          title: "Transformação Digital e Trabalho Remoto",
-          challenge:
-            "Equipes presas a processos manuais, planilhas desconexas e comunicação fragmentada, com baixa produtividade, resistência à mudança tecnológica e impossibilidade de trabalho remoto mesmo para funções administrativas.",
-          solution:
-            "Liderei transformação digital completa com: (1) Implementação de sistemas cloud-based integrados; (2) Criação de dashboards unificados com KPIs em tempo real; (3) Automação de fluxos de aprovação e notificações; (4) Treinamentos intensivos em ferramentas digitais e novas metodologias; (5) Estabelecimento de cultura data-driven com reuniões baseadas em métricas; (6) Implementação gradual de trabalho remoto com ferramentas de colaboração.",
-          result:
-            "Modernização completa das operações, implementação bem-sucedida de trabalho remoto para funções administrativas, aumento de 40% na produtividade das equipes, melhoria no clima organizacional e atração de talentos pela flexibilidade oferecida.",
-          metrics: [
-            { label: "Aumento de Produtividade", value: "40%", icon: "performance" },
-            { label: "Funções Convertidas para Remoto", value: "Múltiplas áreas", icon: "people" },
-            { label: "Sistemas Implementados", value: "Cloud-based Integrados", icon: "performance" },
-          ],
-        },
       ],
       technologies: [
         "Sistemas Contábeis Integrados",
-        "APIs de Integração",
         "Dashboards Financeiros",
         "Planilhas Avançadas (Macros/VBA)",
-        "Ferramentas de Automação",
-        "Plataformas Cloud",
         "Sistemas de Gestão ERP",
       ],
-      teamSize: 20,
-      scope: "Múltiplas empresas de diferentes portes e setores, com atuação em consultoria contábil, tributária, financeira e de gestão de pessoas",
+      scope:
+        "Múltiplas empresas de diferentes portes e setores, com atuação em consultoria contábil, tributária, financeira e planejamento de investimentos",
     },
   ],
   skillGroups: [
