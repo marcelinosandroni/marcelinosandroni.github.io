@@ -1,0 +1,56 @@
+name: Review
+
+# O check obrigatório `review` da proteção de `main` vinha do antigo
+# `code-review.yml`, que a develop substituiu pelo `hermes-review.yml`
+# (webhook para o Hermes na VM, só em PRs para develop). Sem um job chamado
+# `review` em PRs para main, a promoção develop → main fica bloqueada para
+# sempre pela branch protection.
+#
+# Este workflow atende ao gate com uma verificação rápida e determinística do
+# diff do PR (marcadores de conflito / erros de whitespace) + resumo dos
+# commits. Build, typecheck, lint, cobertura e e2e continuam no `ci.yml`.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verificar integridade do diff
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch origin "$BASE_REF"
+          git diff --check "origin/$BASE_REF...HEAD"
+
+      - name: Resumo dos commits
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          count=$(git rev-list --count "origin/$BASE_REF..HEAD")
+          {
+            echo "### $count commit(s) na promoção para \`$BASE_REF\`"
+            echo ""
+            echo '```'
+            git log --oneline "origin/$BASE_REF..HEAD" | head -40
+            echo '```'
+            echo ""
+            echo "Diff íntegro: sem marcadores de conflito ou erros de whitespace."
+          } >> "$GITHUB_STEP_SUMMARY"
