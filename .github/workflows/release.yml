@@ -82,15 +82,16 @@ jobs:
           persist-credentials: true
 
       - name: Setup pnpm
+        # No `version:` pin here: pnpm/action-setup reads
+        # `packageManager` from package.json (pnpm@12.15.0). A second pin
+        # made the action fail with "Multiple versions of pnpm specified"
+        # before the release job could even install dependencies.
         uses: pnpm/action-setup@v4
-
-        with:
-          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "lts/*"
           cache: pnpm
 
       - name: Install dependencies
