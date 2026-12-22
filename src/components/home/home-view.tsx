@@ -24,6 +24,7 @@ import { isFeatureEnabled } from "@/domain/feature-flags/feature-flags";
 import { SITE_OWNER } from "@/domain/site/site-info";
 import { getDictionary } from "@/i18n";
 import { getHomeContent } from "@/infrastructure/content/home";
+import { reconcileHomeStack } from "@/domain/portfolio/home-stack";
 
 export interface HomeViewProps {
   locale: Locale;
@@ -80,9 +81,7 @@ export async function HomeView({
   */
   const home = {
     ...typed,
-    stack: stack === null || stack === undefined
-      ? typed.stack
-      : { ...typed.stack, clusters: stack.clusters, filter: typed.stack.filter },
+    stack: reconcileHomeStack(typed.stack, stack),
   };
 
   const sections = primarySections(locale, t);
