@@ -31,7 +31,7 @@ export const variant: Variant = {
     ],
     [
       "Bancos &amp; Dados",
-      "PostgreSQL (pgvector), Oracle, SQL Server, MySQL, MongoDB, Redis, Elasticsearch, ClickHouse, Cassandra, DynamoDB, CosmosDB, Neo4j, Snowflake, Databricks, BigQuery, ETL/ELT, OpenSearch, Qdrant, Milvus.",
+      "PostgreSQL (pgvector), Oracle, MySQL, MongoDB, Redis, Elasticsearch, ClickHouse, Cassandra, DynamoDB, CosmosDB, Neo4j, Snowflake, Databricks, BigQuery, ETL/ELT, OpenSearch, Qdrant.",
     ],
     [
       "Frontend &amp; UI Architecture",
@@ -94,15 +94,15 @@ export const variant: Variant = {
       bullets: [
         [
           "Custódia Institucional Estratégica (+R$ 500 Bi)",
-          "Atuação ponta a ponta em squad de 15 engenheiros arquitetando e escalando plataforma B2B conectada à B3, com infraestrutura cloud-native na AWS, APIs reativas em Java (WebFlux) e painéis Angular.",
+          "Atuação ponta a ponta em squad de 15 engenheiros na plataforma B2B conectada à B3 (AWS cloud-native, APIs reativas Java/WebFlux, painéis Angular).",
         ],
         [
           "Resolução de Crises & Concorrência Distribuída",
-          "Diagnóstico e resolução de gargalos severos de concorrência no Kafka sob alta volatilidade de mercado em menos de 24h, aplicando política estrita de idempotência transacional e locking distribuído em Redis.",
+          "Diagnóstico e resolução de gargalos no Kafka sob alta volatilidade em menos de 24h, aplicando idempotência transacional e locking distribuído em Redis.",
         ],
         [
-          "Engenharia de Qualidade & Automação E2E",
-          "Mentoria e automação de testes de contrato, integração e E2E no CI/CD (JUnit 5, TestContainers, Cypress), blindando regras críticas contra regressões.",
+          "Qualidade & E2E",
+          "Mentoria e testes de contrato, integração e E2E no CI/CD (JUnit 5, TestContainers, Cypress).",
         ],
       ],
     },
@@ -135,8 +135,8 @@ export const variant: Variant = {
       stack: null,
       bullets: [
         [
-          "Base Contábil e Fechamento",
-          "Atuação como Assistente e Analista Contábil em rotinas de fechamento, conciliação e apuração, construindo a base técnica que sustentou a gestão financeira e a engenharia de domínio.",
+          "Base Contábil",
+          "Fechamento, conciliação e apuração — base da gestão financeira e engenharia de domínio.",
         ],
       ],
     },
