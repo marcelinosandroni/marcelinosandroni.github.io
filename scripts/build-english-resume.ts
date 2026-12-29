@@ -76,7 +76,7 @@ const TEXT_SHARED: ReadonlyArray<Rule> = [
       * document says.
       */
     { from: "Engenheiro de Software Sênior <span", to: "Senior Software Engineer <span" },
-    { from: "Desenvolvedor Web Full Stack <span", to: "Full Stack Web Developer <span" },
+    { from: "Engenheiro de Software Pleno <span", to: "Mid-Level Software Engineer <span" },
     { from: "Analista Contábil / Assistente <span", to: "Accounting Analyst / Assistant <span" },
     { from: "Analista Contábil <span", to: "Accounting Analyst <span" },
         /*
@@ -100,6 +100,11 @@ const TEXT_SHARED: ReadonlyArray<Rule> = [
     {
       from: "Habilidades Técnicas &amp; Arquitetura de Software",
       to: "Technical Skills &amp; Software Architecture",
+    },
+    // Header tagline
+    {
+      from: "Engenharia que conecta sistemas distribuídos, produto e resultado financeiro.",
+      to: "Engineering that connects distributed systems, product, and financial results.",
     },
 ];
 

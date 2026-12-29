@@ -31,7 +31,7 @@ export const variant: Variant = {
     ],
     [
       "Databases &amp; Data",
-      "PostgreSQL (pgvector), Oracle, SQL Server, MySQL, MongoDB, Redis, Elasticsearch, ClickHouse, Cassandra, DynamoDB, CosmosDB, Neo4j, Snowflake, Databricks, BigQuery, ETL/ELT, OpenSearch",
+      "PostgreSQL (pgvector), Oracle, MySQL, MongoDB, Redis, Elasticsearch, ClickHouse, Cassandra, DynamoDB, CosmosDB, Neo4j, Snowflake, Databricks, BigQuery, ETL/ELT, OpenSearch, Qdrant",
     ],
     [
       "Frontend &amp; UI Architecture",
@@ -94,15 +94,15 @@ export const variant: Variant = {
       bullets: [
         [
           "Strategic Institutional Custody (+BRL 500B)",
-          "End-to-end execution within a 15-engineer squad architecting and scaling a B2B platform connected to B3, featuring cloud-native infrastructure on AWS, reactive Java APIs (WebFlux), and Angular dashboards.",
+          "End-to-end in a 15-engineer squad on the B2B platform connected to B3 (AWS cloud-native, reactive Java/WebFlux APIs, Angular dashboards).",
         ],
         [
-          "Crisis Resolution & Distributed Concurrency",
-          "Diagnosis and resolution of severe Kafka concurrency bottlenecks under high market volatility in under 24 hours, applying strict transactional idempotency policies and distributed locking in Redis.",
+          "Crisis Resolution & Concurrency",
+          "Diagnosis and resolution of Kafka bottlenecks under high volatility in under 24h, applying transactional idempotency and distributed locking in Redis.",
         ],
         [
-          "Quality Engineering & E2E Automation",
-          "Mentoring and automation of contract, integration, and E2E testing in CI/CD (JUnit 5, TestContainers, Cypress), safeguarding critical business rules against regressions.",
+          "Quality & E2E",
+          "Mentoring and contract, integration, and E2E testing in CI/CD (JUnit 5, TestContainers, Cypress).",
         ],
       ],
     },
@@ -135,8 +135,8 @@ export const variant: Variant = {
       stack: null,
       bullets: [
         [
-          "Accounting Foundation and Close",
-          "Worked as Accounting Assistant and Analyst on close, reconciliation and tax calculation routines, building the technical foundation that later supported financial management and domain engineering.",
+          "Accounting Foundation",
+          "Close, reconciliation and taxes — finance foundation and domain engineering.",
         ],
       ],
     },
