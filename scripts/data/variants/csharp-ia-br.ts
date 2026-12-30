@@ -92,16 +92,16 @@ export const variant: Variant = {
       stack: "C# (.NET), Java (Spring WebFlux), Angular, TypeScript, PostgreSQL, Redis, Kafka, AWS, K8s, Terraform.",
       bullets: [
         [
-          "Custódia Institucional Estratégica (+R$ 100 Bi)",
-          "Orquestração conjunta (squad de 15 engenheiros) desenhando e sustentando plataforma B2B conectada à B3, com arquitetura cloud-native (AWS), APIs em .NET Core/Java e painéis Angular.",
+          "Custódia Institucional Estratégica",
+          "Squad de 15 engenheiros na plataforma B2B conectada à B3 (AWS cloud-native, APIs Java reativas, painéis Angular).",
         ],
         [
-          "Gestão de Crises e Resiliência",
-          "Resolução de gargalos de concorrência no Kafka sob alta volatilidade em menos de 24h, aplicando estrita idempotência transacional.",
+          "Resolução de Crises & Concorrência",
+          "Gargalos no Kafka sob alta volatilidade resolvidos em menos de 24h com idempotência transacional e locking em Redis.",
         ],
         [
-          "Aumento de 8x na Qualidade",
-          "Mentoria técnica e automação E2E (CI/CD), blindando o ecossistema contra regressões críticas.",
+          "Qualidade & E2E",
+          "Mentoria e testes de contrato, integração e E2E no CI/CD (JUnit 5, TestContainers, Cypress).",
         ],
       ],
     },
@@ -124,8 +124,8 @@ export const variant: Variant = {
       stack: null,
       bullets: [
         [
-          "Diferencial em Engenharia Corporativa",
-          "Liderança de equipes e redesenho de processos que reduziu fechamento contábil em 83%. Profunda expertise em finanças e regras tributárias traduzidas diretamente para equipes de software.",
+          "Gestão Financeira & Engenharia de Domínio",
+          "Redução de 83% no fechamento contábil via Python/SQL e R$ 1,2M/ano em economia; regras financeiras e tributárias traduzidas para software.",
         ],
       ],
     },
@@ -134,8 +134,8 @@ export const variant: Variant = {
       stack: null,
       bullets: [
         [
-          "Base Contábil e Fechamento",
-          "Atuação como Assistente e Analista Contábil em rotinas de fechamento, conciliação e apuração, construindo a base técnica que sustentou a gestão financeira e a engenharia de domínio.",
+          "Base Contábil",
+          "Fechamento, conciliação e apuração — base da gestão financeira e engenharia de domínio.",
         ],
       ],
     },

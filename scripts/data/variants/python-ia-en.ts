@@ -92,16 +92,16 @@ export const variant: Variant = {
       stack: "Python (FastAPI), Node.js, Go, Angular, PostgreSQL, Redis, Kafka, AWS (EKS, SQS), K8s, Terraform.",
       bullets: [
         [
-          "Strategic Institutional Custody (+R$ 100 Bn)",
-          "Worked in a 15-engineer squad designing and maintaining a B2B platform connected to B3, featuring cloud-native AWS architecture, high-availability Python/Node.js APIs, and Angular dashboards.",
+          "Strategic Institutional Custody",
+          "15-engineer squad on the B2B platform connected to B3 (cloud-native AWS, reactive Java APIs, Angular dashboards).",
         ],
         [
-          "Crisis Management &amp; Concurrency",
-          "Resolved Kafka concurrency bottlenecks under high volatility in under 24h, applying strict transactional idempotency policies and distributed locking in Redis.",
+          "Crisis Resolution & Concurrency",
+          "Kafka bottlenecks under high volatility fixed in under 24h with transactional idempotency and Redis distributed locking.",
         ],
         [
-          "Quality &amp; E2E Automation",
-          "Technical mentorship and test automation (Pytest, Jest, TestContainers, and Cypress) integrated into CI/CD, shielding the ecosystem against critical regressions.",
+          "Quality & E2E",
+          "Mentoring and contract, integration and E2E testing in CI/CD (JUnit 5, TestContainers, Cypress).",
         ],
       ],
     },
@@ -124,8 +124,8 @@ export const variant: Variant = {
       stack: null,
       bullets: [
         [
-          "Engineering &amp; Data Differentiator",
-          "Team leadership and process automation with Python and SQL that reduced accounting close time by 83%, translating complex financial and tax rules into software.",
+          "Financial Management & Domain Engineering",
+          "83% reduction in accounting close via Python/SQL and BRL 1.2M/yr in savings; finance and tax rules translated into software.",
         ],
       ],
     },
@@ -134,8 +134,8 @@ export const variant: Variant = {
       stack: null,
       bullets: [
         [
-          "Accounting Foundation and Close",
-          "Worked as Accounting Assistant and Analyst on close, reconciliation and tax calculation routines, building the technical foundation that later supported financial management and domain engineering.",
+          "Accounting Foundation",
+          "Close, reconciliation and taxes — finance foundation and domain engineering.",
         ],
       ],
     },
